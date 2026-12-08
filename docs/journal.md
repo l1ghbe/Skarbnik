@@ -18,6 +18,14 @@ Decision: PR-only `main` with green CI required; AI review advisory, not blockin
 Verify: `dotnet test --solution Skarbnik.slnx` → 4 passed; adding a Corporate reference to Identity makes the boundary test fail with "Skarbnik.Identity must not reference: Skarbnik.Corporate". On GitHub: a PR shows `CI passed` and a Claude review comment.
 Learned: the boundary test uses `Assembly.GetReferencedAssemblies()`, which lists only assemblies the compiled code actually uses — an unused `ProjectReference` is not a violation, real usage is. A tag like `@v7` can be moved by its owner; a commit SHA cannot.
 
+## 2026-12-08 — 0.4 Demo hosting
+
+What: ADR-002 — the demo runs on one Hetzner Cloud VPS (EU) with the same Docker Compose file as local, Caddy in front for TLS, CD from `main` via GHCR + SSH. SPEC §8, §16 (3.3) and §18 updated.
+Why: SPEC §16 step 0.4 — the host shapes the deployment files written in step 0.2, so it must be known before them.
+Decision: VPS + Compose (≈€6/month, always on, internal-only DB network) over Fly.io (fallback; 3-machine free plan, separate config), Railway (less predictable bill), Render (free tier sleeps, free Postgres expires) and Azure Container Apps (always-on cost ~$40+).
+Verify: read `docs/adr/002-demo-hosting.md`; prices were checked on 2026-12-08 and must be re-checked at purchase.
+Learned: "free tier" platforms usually save money by stopping idle containers — exactly what breaks a live, push-based demo. TLS at Caddy and routing at YARP are separate jobs: Caddy only gets certificates and forwards bytes.
+
 ## 2026-12-08 — 0.2 Docker Compose: postgres, redis, api, gateway
 
 What: `/health/live` and `/health/ready` (PostgreSQL `SELECT 1`, Redis `PING`, 3 s timeout each) in the API; YARP routes `/api`, `/hubs`, `/health` to the API and the gateway serves the built SPA with an `index.html` fallback; `deploy/api.Dockerfile`, `deploy/gateway.Dockerfile` (multi-stage, chiseled non-root runtime); `deploy/docker-compose.yml` with an internal-only `backend` network for Postgres and Redis, read-only containers, dropped capabilities; Postgres init script creating the least-privilege `skarbnik_app` role; CI job `compose` that builds the stack and checks readiness through the gateway.
