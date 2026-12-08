@@ -2,6 +2,7 @@
   <Folder Name="/src/">
     <Project Path="src/Api/Skarbnik.Api.csproj" />
     <Project Path="src/Gateway/Skarbnik.Gateway.csproj" />
+    <Project Path="src/Migrator/Skarbnik.Migrator.csproj" />
   </Folder>
   <Folder Name="/src/Modules/">
     <Project Path="src/Modules/Core/Skarbnik.Core.csproj" />
@@ -11,6 +12,7 @@
   </Folder>
   <Folder Name="/tests/">
     <Project Path="tests/Architecture.Tests/Skarbnik.Architecture.Tests.csproj" />
+    <Project Path="tests/Corporate.Tests/Skarbnik.Corporate.Tests.csproj" />
   </Folder>
   <Folder Name="/solution items/">
     <File Path="Directory.Build.props" />

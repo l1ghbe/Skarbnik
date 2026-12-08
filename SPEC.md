@@ -392,6 +392,7 @@ Measure, don't guess: a `/docs/perf.md` page records how each budget was measure
 /src/Modules/Corporate/  invoices, cash, FX exposure
 /src/Modules/Identity/
 /src/Modules/FxRates/    NBP ingestion (hosted worker in MVP; extractable service later)
+/src/Migrator/          one-off job: applies migrations as DB owner, grants app role, seeds demo data
 /tests/                  per project + Architecture.Tests + e2e
 /web/                    React app (features/, grid/, ui/, api/ generated client)
 /deploy/                 docker-compose.yml, Dockerfiles, demo deployment config
