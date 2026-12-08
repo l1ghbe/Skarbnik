@@ -12,6 +12,7 @@
   </Folder>
   <Folder Name="/tests/">
     <Project Path="tests/Architecture.Tests/Skarbnik.Architecture.Tests.csproj" />
+    <Project Path="tests/Core.Tests/Skarbnik.Core.Tests.csproj" />
     <Project Path="tests/Corporate.Tests/Skarbnik.Corporate.Tests.csproj" />
   </Folder>
   <Folder Name="/solution items/">

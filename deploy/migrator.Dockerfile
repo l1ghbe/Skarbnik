@@ -1,4 +1,4 @@
-# Skarbnik migrator image: applies migrations and (from step 1.1b) seeds demo data, then exits.
+# Skarbnik migrator image: applies migrations and seeds demo data, then exits.
 # Build context: repository root.
 FROM mcr.microsoft.com/dotnet/sdk:10.0 AS build
 WORKDIR /src
@@ -13,7 +13,8 @@ COPY src/Modules/Core/ src/Modules/Core/
 COPY src/Modules/Corporate/ src/Modules/Corporate/
 RUN dotnet publish src/Migrator/Skarbnik.Migrator.csproj -c Release --no-restore -o /app
 
-FROM mcr.microsoft.com/dotnet/runtime:10.0-noble-chiseled AS runtime
+# "-extra" adds tzdata (Europe/Warsaw business date, SPEC §6.1) and ICU.
+FROM mcr.microsoft.com/dotnet/runtime:10.0-noble-chiseled-extra AS runtime
 WORKDIR /app
 COPY --from=build /app .
 USER $APP_UID

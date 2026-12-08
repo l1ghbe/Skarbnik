@@ -1,12 +1,14 @@
 // Skarbnik migrator: a one-off job that runs before the API (AGENTS.md §5, SPEC §16 step 1.1).
 // It connects as the database owner, applies EF Core migrations, grants the app role data access,
-// and prints row counts. Demo data seeding is added in step 1.1b.
+// re-seeds the demo data when Seed__DemoData=true (SPEC F9), and prints row counts.
 using Microsoft.EntityFrameworkCore;
 using Skarbnik.Core.Tenancy;
+using Skarbnik.Core.Time;
 using Skarbnik.Corporate.Infrastructure.Persistence;
 using Skarbnik.Migrator;
 
 const string ConnectionVariable = "ConnectionStrings__Migrator";
+const string SeedVariable = "Seed__DemoData";
 
 var connectionString = Environment.GetEnvironmentVariable(ConnectionVariable);
 if (string.IsNullOrWhiteSpace(connectionString))
@@ -28,6 +30,13 @@ await corporate.Database.MigrateAsync(ct);
 
 await DatabaseGrants.GrantDataAccessAsync(corporate, CorporateDbContext.Schema, ct);
 Console.WriteLine($"corporate: data access granted to {DatabaseGrants.AppRole}");
+
+if (string.Equals(Environment.GetEnvironmentVariable(SeedVariable), "true", StringComparison.OrdinalIgnoreCase))
+{
+    var today = new WarsawBusinessClock(TimeProvider.System).Today;
+    await DemoSeeder.SeedAsync(corporate, today, ct);
+    Console.WriteLine($"corporate: demo data re-seeded for business date {today:yyyy-MM-dd}");
+}
 
 Console.WriteLine(
     $"corporate rows: counterparties={await corporate.Counterparties.CountAsync(ct)}, " +
