@@ -115,11 +115,77 @@ jobs:
             exit 1
           fi
 
+  compose:
+    name: Compose smoke (health through gateway)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Create throwaway deploy/.env
+        run: |
+          {
+            echo "POSTGRES_PASSWORD=$(openssl rand -hex 24)"
+            echo "APP_DB_PASSWORD=$(openssl rand -hex 24)"
+            echo "REDIS_PASSWORD=$(openssl rand -hex 24)"
+          } > deploy/.env
+
+      - name: Build and start the stack
+        run: docker compose -f deploy/docker-compose.yml up -d --build --wait --wait-timeout 240
+
+      - name: /health/ready is Healthy through the gateway
+        run: |
+          for i in $(seq 1 30); do
+            code=$(curl -s -o body.txt -w '%{http_code}' http://127.0.0.1:8080/health/ready || true)
+            if [ "$code" = "200" ]; then break; fi
+            sleep 2
+          done
+          echo "HTTP ${code}: $(cat body.txt 2>/dev/null)"
+          test "$code" = "200"
+          grep -qx Healthy body.txt
+
+      - name: Gateway serves the SPA
+        run: curl -fsS http://127.0.0.1:8080/ | grep -q '<div id="root">'
+
+      - name: Postgres and Redis are not published to the host
+        run: |
+          for svc in postgres redis; do
+            cid=$(docker compose -f deploy/docker-compose.yml ps -q "$svc")
+            ports=$(docker inspect --format '{{json .NetworkSettings.Ports}}' "$cid")
+            echo "$svc: $ports"
+            # A published port has a HostPort binding; an internal-only one maps to null.
+            if echo "$ports" | grep -q '"HostPort"'; then
+              echo "::error::$svc is published to the host"
+              exit 1
+            fi
+          done
+
+      - name: The API connects as the least-privilege role
+        run: |
+          docker compose -f deploy/docker-compose.yml exec -T postgres \
+            psql -U skarbnik_owner -d skarbnik -tAc \
+            "SELECT count(*) FROM pg_stat_activity WHERE usename = 'skarbnik_app'" | tee app_conns.txt
+          test "$(tr -d '[:space:]' < app_conns.txt)" -ge 1
+          docker compose -f deploy/docker-compose.yml exec -T postgres \
+            psql -U skarbnik_owner -d skarbnik -tAc \
+            "SELECT rolsuper OR rolcreatedb OR rolcreaterole FROM pg_roles WHERE rolname = 'skarbnik_app'" | tee app_role.txt
+          test "$(tr -d '[:space:]' < app_role.txt)" = "f"
+
+      - name: Logs on failure
+        if: failure()
+        run: docker compose -f deploy/docker-compose.yml logs --no-color
+
+      - name: Tear down
+        if: always()
+        run: docker compose -f deploy/docker-compose.yml down -v
+
   ci-passed:
     # Single stable check name for branch protection; fails if any job above failed or was cancelled.
     name: CI passed
     if: always()
-    needs: [backend, frontend, policy]
+    needs: [backend, frontend, policy, compose]
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
