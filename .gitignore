@@ -1,0 +1,27 @@
+# .NET
+bin/
+obj/
+*.user
+*.rsuser
+.vs/
+TestResults/
+*.trx
+coverage/
+
+# Node / web (see also web/.gitignore)
+node_modules/
+dist/
+
+# Secrets and local config — never commit (AGENTS.md §1.2)
+.env
+.env.*
+!.env.example
+appsettings.*.local.json
+*.pfx
+*.key
+
+# Editors / OS
+.idea/
+.vscode/*
+!.vscode/extensions.json
+.DS_Store

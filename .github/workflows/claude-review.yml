@@ -1,0 +1,64 @@
+# Advisory AI code review on every pull request (ADR-003).
+# The review is a second pair of eyes; it is not a required check, and the owner decides on merge.
+name: Claude review
+
+on:
+  pull_request:
+    types: [opened, synchronize, ready_for_review, reopened]
+
+permissions: {}
+
+concurrency:
+  group: claude-review-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  review:
+    name: Claude review
+    # Skip drafts, PRs from forks (no secrets there) and Dependabot (it has its own secret store).
+    if: >-
+      github.event.pull_request.draft == false &&
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      github.actor != 'dependabot[bot]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 1
+          persist-credentials: false
+
+      - uses: anthropics/claude-code-action@d305b0f28abc435c6c13fb5a49abec683fbfc74f # v1
+        with:
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          use_sticky_comment: true
+          claude_args: |
+            --allowedTools "mcp__github_inline_comment__create_inline_comment,Bash(gh pr comment:*),Bash(gh pr diff:*),Bash(gh pr view:*),Read,Glob,Grep"
+          prompt: |
+            REPO: ${{ github.repository }}
+            PR NUMBER: ${{ github.event.pull_request.number }}
+
+            You are the code reviewer for Skarbnik. Read AGENTS.md (authoritative rules) and SPEC.md
+            (what to build) first, then review only the changes in this pull request (`gh pr diff`).
+
+            Check, in this order of priority:
+            1. Correctness bugs: wrong logic, unhandled edge cases, broken error handling.
+            2. Security (AGENTS.md §3, SPEC §11): missing authorization policy, unvalidated input,
+               secrets in code or logs, string-built SQL, tokens in browser storage, weakened checks.
+            3. Money and time rules (SPEC §5.3, §6.1): float/double for money, rounding, UTC vs business dates.
+            4. Architecture (ADR-001): module boundaries, Core staying domain-agnostic, AG Grid Community only.
+            5. Tests: new behaviour or formulas without tests, tests that do not assert anything real.
+            6. Spec drift: code that does something SPEC.md does not say, or docs not updated with the change.
+
+            Rules for your comments:
+            - Report only real problems. Do not comment on formatting or anything the linters already enforce.
+            - Use an inline comment for each specific issue; start it with [blocking] or [suggestion]
+              and explain the concrete failure scenario.
+            - Do not invent problems to have something to say. Do not praise.
+            - Finish with one summary comment (gh pr comment): a verdict line
+              "Verdict: no blocking issues" or "Verdict: N blocking issue(s)", then a short list.
+            - Write in English.
