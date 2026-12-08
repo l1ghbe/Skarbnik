@@ -393,7 +393,8 @@ Measure, don't guess: a `/docs/perf.md` page records how each budget was measure
 /tests/                  per project + Architecture.Tests + e2e
 /web/                    React app (features/, grid/, ui/, api/ generated client)
 /deploy/                 docker-compose.yml, Dockerfiles, demo deployment config
-/.github/workflows/      ci.yml (build, test, lint, gitleaks), codeql.yml
+/.github/workflows/      ci.yml (build, test, lint, gitleaks), claude-review.yml (advisory AI review), codeql.yml
+/.github/dependabot.yml  weekly dependency update PRs
 /docs/journal.md         step-by-step log written by agents (see AGENTS.md §9)
 ```
 
@@ -406,10 +407,10 @@ Each slice ends with something that **runs and can be shown**, so the last finis
 |---|---|
 | 0.1 Solution and folders per §15, .NET + Vite projects build | `dotnet build` and `npm run build` pass |
 | 0.2 Docker Compose: postgres, redis, api, gateway | `docker compose up` → `/health/ready` returns healthy through the gateway |
-| 0.3 CI: build + tests + lint + gitleaks on every push | green check on GitHub |
+| 0.3 CI on every PR and push to `main`: build + tests + lint + typecheck + gitleaks + vulnerable packages; advisory Claude review on PRs; `main` protected (PR + green CI required) — ADR-003 | green `CI passed` check on a PR; a direct push to `main` is rejected |
 | 0.4 Choose the demo host (§18.1) | decision recorded as ADR-002 |
 
-**Checkpoint 0:** the empty system starts with one command and CI is green.
+**Checkpoint 0:** the empty system starts with one command, CI is green, and changes reach `main` only through reviewed pull requests.
 
 ### Slice 1 — "See the money"
 | Step | Result you can check |

@@ -52,6 +52,8 @@ This file is the constitution of the Skarbnik repo. Read it fully before any cha
 ## 6. Workflow
 
 - Branch per change; Conventional Commits (`feat:`, `fix:`, `test:`, `docs:`, `chore:`, `refactor:`).
+- Every change reaches `main` through a pull request (ADR-003); direct pushes to `main` are blocked. Merge (squash) only when the `CI passed` check is green.
+- The Claude review on a PR is advisory. Fix or explicitly answer every `[blocking]` comment before merging; it never replaces the owner's understanding of the change.
 - Before declaring a task done, run: backend tests, frontend tests, lint, type-check, and the architecture tests. Report what you ran and the result. If something could not be run, say so plainly.
 - Do not mark work done with failing or skipped tests.
 - Update docs touched by the change (`SPEC.md`, `/docs/*`, README) in the same change.
