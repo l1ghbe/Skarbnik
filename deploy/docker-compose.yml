@@ -49,7 +49,7 @@ services:
     restart: unless-stopped
 
   # One-off job: applies migrations as the database owner, grants the app role data access,
-  # then exits. The API starts only after it succeeded (AGENTS.md §5).
+  # re-seeds demo data, then exits. The API starts only after it succeeded (AGENTS.md §5).
   migrator:
     <<: *hardening
     restart: "no"
@@ -59,6 +59,8 @@ services:
     image: ghcr.io/l1ghbe/skarbnik-migrator:${TAG:-local}
     environment:
       ConnectionStrings__Migrator: Host=postgres;Database=skarbnik;Username=skarbnik_owner;Password=${POSTGRES_PASSWORD}
+      # Demo only: replace the demo tenant's data on every start (SPEC F9). Never set for real data.
+      Seed__DemoData: "true"
     depends_on:
       postgres:
         condition: service_healthy

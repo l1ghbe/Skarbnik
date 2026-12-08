@@ -175,7 +175,7 @@ jobs:
             "SELECT rolsuper OR rolcreatedb OR rolcreaterole FROM pg_roles WHERE rolname = 'skarbnik_app'" | tee app_role.txt
           test "$(tr -d '[:space:]' < app_role.txt)" = "f"
 
-      - name: Migrations applied; the app role can read data but not change the schema
+      - name: Migrations applied, demo data seeded; the app role can read data but not change the schema
         run: |
           compose="docker compose -f deploy/docker-compose.yml"
           $compose logs --no-color migrator
@@ -186,7 +186,10 @@ jobs:
           tables=$(as_app "SELECT count(*) FROM information_schema.tables WHERE table_schema = 'corporate' AND table_name <> '__ef_migrations_history'")
           echo "corporate tables: ${tables}"
           test "${tables}" -ge 4
-          as_app "SELECT count(*) FROM corporate.invoices"
+          invoices=$(as_app "SELECT count(*) FROM corporate.invoices")
+          echo "demo invoices: ${invoices}"
+          test "${invoices}" -ge 1800
+          test "${invoices}" -le 2200
           if as_app "CREATE TABLE corporate.should_fail (i int)" 2>/dev/null; then
             echo "::error::skarbnik_app was able to create a table"
             exit 1
