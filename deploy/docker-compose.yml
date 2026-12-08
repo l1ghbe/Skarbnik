@@ -2,6 +2,7 @@
 #   cp deploy/.env.example deploy/.env   # then fill in the passwords
 #   docker compose -f deploy/docker-compose.yml up -d --build
 #   curl http://127.0.0.1:8080/health/ready   → Healthy
+# Required variables use ${VAR:?}: compose refuses to start if deploy/.env does not set them.
 name: skarbnik
 
 x-hardening: &hardening
@@ -19,8 +20,8 @@ services:
     environment:
       POSTGRES_DB: skarbnik
       POSTGRES_USER: skarbnik_owner
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in deploy/.env}
-      APP_DB_PASSWORD: ${APP_DB_PASSWORD:?Set APP_DB_PASSWORD in deploy/.env}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?}
+      APP_DB_PASSWORD: ${APP_DB_PASSWORD:?}
     volumes:
       - postgres-data:/var/lib/postgresql
       - ./postgres/init:/docker-entrypoint-initdb.d:ro
@@ -35,7 +36,7 @@ services:
   redis:
     image: redis:8-alpine
     environment:
-      REDIS_PASSWORD: ${REDIS_PASSWORD:?Set REDIS_PASSWORD in deploy/.env}
+      REDIS_PASSWORD: ${REDIS_PASSWORD:?}
       REDISCLI_AUTH: ${REDIS_PASSWORD}
     # No persistence: Redis is a cache and message bus here, Postgres is the system of record.
     command: ["sh", "-c", "exec redis-server --requirepass \"$$REDIS_PASSWORD\" --save '' --appendonly no"]
