@@ -265,7 +265,7 @@ Every formula above gets a **unit test with hand-computed expected values** befo
 | API client | Generated from OpenAPI (no hand-written DTO drift) |
 | Tests | xUnit, Testcontainers (real Postgres/Redis), Vitest + Testing Library, Playwright (e2e smoke) |
 | Observability | OpenTelemetry (traces, metrics, logs), structured logging (Serilog) |
-| Infra | Docker Compose (local), GitHub Actions (CI), container deploy for the demo |
+| Infra | Docker Compose (local and demo), GitHub Actions (CI/CD), GHCR images; demo on one EU VPS behind Caddy (ADR-002) |
 
 ### 8.1 AG Grid: Community only
 Not available in Community: row grouping/aggregation, pivoting, master/detail, server-side row model, Excel export, range selection, integrated charts. **Do not import any `ag-grid-enterprise` package** (CI check). Replacements:
@@ -410,7 +410,7 @@ Each slice ends with something that **runs and can be shown**, so the last finis
 | 0.1 Solution and folders per §15, .NET + Vite projects build | `dotnet build` and `npm run build` pass |
 | 0.2 Docker Compose: postgres, redis, api, gateway | `docker compose up` → `/health/ready` returns healthy through the gateway |
 | 0.3 CI on every PR and push to `main`: build + tests + lint + typecheck + gitleaks + vulnerable packages; advisory Claude review on PRs; `main` protected (PR + green CI required) — ADR-003 | green `CI passed` check on a PR; a direct push to `main` is rejected |
-| 0.4 Choose the demo host (§18.1) | decision recorded as ADR-002 |
+| 0.4 Choose the demo host (§18.1) | decision recorded as ADR-002 (`docs/adr/002-demo-hosting.md`) |
 
 **Checkpoint 0:** the empty system starts with one command, CI is green, and changes reach `main` only through reviewed pull requests.
 
@@ -441,7 +441,7 @@ Each slice ends with something that **runs and can be shown**, so the last finis
 |---|---|
 | 3.1 FX shock scenario (endpoint + side-by-side UI) | "EUR −5%" shows changed exposure, forecast and limit status |
 | 3.2 Security hardening: security headers + CSP, gateway rate limits, request size limits | headers visible in DevTools; login rate limit triggers |
-| 3.3 Deploy to the chosen host with demo data | public URL works from a phone |
+| 3.3 Deploy to the Hetzner VPS (ADR-002): Caddy TLS, CD from `main` via GHCR + SSH, host hardening | public URL works from a phone |
 | 3.4 README: problem, screenshots/GIF, architecture diagram, how to run, key decisions; threat model v1 | a stranger understands the project in 3 minutes |
 
 **Checkpoint 3 = Definition of done for the demo:** a stranger opens the link, logs in as the demo Viewer, sees numbers move, sees an alert appear, runs "EUR −5%", and can read in the README why every architectural choice was made.
@@ -464,6 +464,6 @@ CSV import, budgets, payment-delay scenario, audit grid view, NetFxExposure/Over
 - KSeF integration (automatic AR/AP from the national e-invoice system), multi-tenancy, bank connectivity via a licensed aggregator, GDPR documentation.
 
 ## 18. Open questions
-1. Demo hosting: pick a container host with a free/low-cost tier that supports WebSockets and Postgres (verify current pricing). **Must be decided in Slice 0**, not on the last day.
+1. ~~Demo hosting~~ — decided in ADR-002: one EU VPS (Hetzner) running Docker Compose behind Caddy.
 2. Chart library: Recharts (simpler) vs ECharts (faster with big series).
-3. Brand check for "Skarbnik" (existing products/trademarks in Polish fintech) before the repo goes public.
+3. Brand check for "Skarbnik" (existing products/trademarks in Polish fintech). The repo is public since 2026-12-08; do the check before sharing the link widely.
