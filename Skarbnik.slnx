@@ -9,6 +9,9 @@
     <Project Path="src/Modules/FxRates/Skarbnik.FxRates.csproj" />
     <Project Path="src/Modules/Identity/Skarbnik.Identity.csproj" />
   </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Architecture.Tests/Skarbnik.Architecture.Tests.csproj" />
+  </Folder>
   <Folder Name="/solution items/">
     <File Path="Directory.Build.props" />
     <File Path="Directory.Packages.props" />
