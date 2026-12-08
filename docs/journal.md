@@ -17,3 +17,11 @@ Why: SPEC §16 step 0.3 and AGENTS §7 — the definition of done needs an autom
 Decision: PR-only `main` with green CI required; AI review advisory, not blocking (rejected: required human approval — impossible for a solo author; blocking AI review — false positives). Public repo instead of GitHub Pro. Actions pinned by commit SHA; gitleaks installed from a checksum-verified release instead of gitleaks-action. Tests run on Microsoft.Testing.Platform (`global.json` `test.runner`), which .NET 10 requires for `dotnet test`; that made `Microsoft.NET.Test.Sdk` and `xunit.runner.visualstudio` unnecessary.
 Verify: `dotnet test --solution Skarbnik.slnx` → 4 passed; adding a Corporate reference to Identity makes the boundary test fail with "Skarbnik.Identity must not reference: Skarbnik.Corporate". On GitHub: a PR shows `CI passed` and a Claude review comment.
 Learned: the boundary test uses `Assembly.GetReferencedAssemblies()`, which lists only assemblies the compiled code actually uses — an unused `ProjectReference` is not a violation, real usage is. A tag like `@v7` can be moved by its owner; a commit SHA cannot.
+
+## 2026-12-08 — 0.4 Demo hosting
+
+What: ADR-002 — the demo runs on one Hetzner Cloud VPS (EU) with the same Docker Compose file as local, Caddy in front for TLS, CD from `main` via GHCR + SSH. SPEC §8, §16 (3.3) and §18 updated.
+Why: SPEC §16 step 0.4 — the host shapes the deployment files written in step 0.2, so it must be known before them.
+Decision: VPS + Compose (≈€6/month, always on, internal-only DB network) over Fly.io (fallback; 3-machine free plan, separate config), Railway (less predictable bill), Render (free tier sleeps, free Postgres expires) and Azure Container Apps (always-on cost ~$40+).
+Verify: read `docs/adr/002-demo-hosting.md`; prices were checked on 2026-12-08 and must be re-checked at purchase.
+Learned: "free tier" platforms usually save money by stopping idle containers — exactly what breaks a live, push-based demo. TLS at Caddy and routing at YARP are separate jobs: Caddy only gets certificates and forwards bytes.
