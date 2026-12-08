@@ -1,0 +1,11 @@
+# Keep the build context small and free of local artefacts and secrets.
+.git
+.github
+**/bin
+**/obj
+**/node_modules
+web/dist
+**/.env
+**/.env.*
+docs
+*.md
