@@ -1,0 +1,17 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Api/Skarbnik.Api.csproj" />
+    <Project Path="src/Gateway/Skarbnik.Gateway.csproj" />
+  </Folder>
+  <Folder Name="/src/Modules/">
+    <Project Path="src/Modules/Core/Skarbnik.Core.csproj" />
+    <Project Path="src/Modules/Corporate/Skarbnik.Corporate.csproj" />
+    <Project Path="src/Modules/FxRates/Skarbnik.FxRates.csproj" />
+    <Project Path="src/Modules/Identity/Skarbnik.Identity.csproj" />
+  </Folder>
+  <Folder Name="/solution items/">
+    <File Path="Directory.Build.props" />
+    <File Path="Directory.Packages.props" />
+    <File Path="global.json" />
+  </Folder>
+</Solution>
