@@ -48,6 +48,24 @@ services:
       retries: 20
     restart: unless-stopped
 
+  # One-off job: applies migrations as the database owner, grants the app role data access,
+  # re-seeds demo data, then exits. The API starts only after it succeeded (AGENTS.md §5).
+  migrator:
+    <<: *hardening
+    restart: "no"
+    build:
+      context: ..
+      dockerfile: deploy/migrator.Dockerfile
+    image: ghcr.io/l1ghbe/skarbnik-migrator:${TAG:-local}
+    environment:
+      ConnectionStrings__Migrator: Host=postgres;Database=skarbnik;Username=skarbnik_owner;Password=${POSTGRES_PASSWORD}
+      # Demo only: replace the demo tenant's data on every start (SPEC F9). Never set for real data.
+      Seed__DemoData: "true"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks: [backend]
+
   api:
     <<: *hardening
     build:
@@ -58,8 +76,8 @@ services:
       ConnectionStrings__Postgres: Host=postgres;Database=skarbnik;Username=skarbnik_app;Password=${APP_DB_PASSWORD}
       ConnectionStrings__Redis: redis:6379,password=${REDIS_PASSWORD}
     depends_on:
-      postgres:
-        condition: service_healthy
+      migrator:
+        condition: service_completed_successfully
       redis:
         condition: service_healthy
     # backend: reach Postgres/Redis; edge: reach the gateway and the internet (NBP API, step 1.2).
