@@ -12,7 +12,7 @@
 | Topic | Decision | Why |
 |---|---|---|
 | Product | Financial **risk & limits monitoring** for the executive team (C-level) of a small company | Real, everyday pain; same domain logic as fund risk tech |
-| Architecture | **Modular monolith** + edge gateway. FX ingestion runs as a background worker **inside** the API in the MVP, behind an interface, and is extracted into its own service later | Right size for a <50-person client; clean seams for later extraction (ADR-001) |
+| Architecture | **Modular monolith** + edge gateway. FX ingestion runs as a background worker **inside** the API in the MVP, behind an interface, and is extracted into its own service later | Right size for the target customer (<50 people); clean seams for later extraction (ADR-001) |
 | Backend | **C# / .NET 10 (LTS)**, ASP.NET Core, EF Core | Mature, fast, strongly typed; matches target roles (risk tech in .NET shops) |
 | Frontend | **React 19 + TypeScript (strict) + Vite**, **AG Grid Community** | Data-dense UI; Community only, so the repo stays license-clean |
 | Real-time | **SignalR** (WebSockets) through the gateway | First-class in .NET, auto-fallback, Redis backplane |
@@ -20,13 +20,15 @@
 | Gateway | **YARP** reverse proxy | Single public entrypoint: TLS, rate limiting, headers, routing |
 | Auth | Cookie-based **BFF pattern** with ASP.NET Core Identity; no tokens in the browser | Strongest default for SPAs; no XSS-stealable tokens |
 | FX data | **NBP public API** (Narodowy Bank Polski, table A mid rates) | Real data, free, no licensing issue |
-| Delivery | GitHub repo + **live demo** (demo accounts are strictly read-only `Viewer`, data reset on restart) | The client can try it without installing anything |
+| Delivery | GitHub repo + **live demo** (demo accounts are strictly read-only `Viewer`, data reset on restart) | A prospective customer can try it without installing anything |
 
 ---
 
 ## 1. Context
 
-### 1.1 The client
+### 1.1 Target customer profile
+
+This section describes the kind of company Skarbnik is designed for. It is a profile of the target user, not a specific company; the demo data is generated to match it.
 
 A Warsaw-based services company, ~45 people. Invoices clients in **EUR, USD and PLN**; pays salaries, rent and most suppliers in **PLN**. Leadership (CEO, CFO/finance lead, COO) makes the financial decisions, supported by one accountant. Everything lives in Excel and the accounting system.
 
@@ -44,7 +46,7 @@ Leadership learns about financial risks **too late**:
 
 > **Skarbnik watches the company's financial risks every day and tells leadership about a problem while it can still be fixed.**
 
-### 1.4 Success metrics (for the client)
+### 1.4 Success metrics (for the customer)
 
 - Limit breaches surface **within seconds** of the data changing, not at the next weekly review.
 - The weekly manual cash-forecast spreadsheet is retired.
@@ -234,7 +236,7 @@ Every formula above gets a **unit test with hand-computed expected values** befo
 **MVP deployables:** `gateway`, `api` (includes the FX ingestion worker and the demo generator as hosted background services), `postgres`, `redis`, and the static `web` build served by the gateway. The FX worker talks to the rest of the API only through `IFxRateSource` + a `FxRatesUpdated` event, so moving it into its own service later is a deployment change, not a rewrite.
 
 ### 7.2 ADR-001: Modular monolith, not microservices
-- **Context:** client is ~45 people, one finance team, low write volume.
+- **Context:** the target customer has ~45 people, one finance team, low write volume.
 - **Decision:** one deployable API with strictly separated modules; only the FX rate ingestion is a separate service (independent schedule, external dependency, failure isolation).
 - **Rules that keep extraction possible:** modules talk via **public interfaces/contracts and in-process events only**; each module owns its own DB schema (`core`, `corporate`, `identity`); no cross-schema joins; architecture tests (NetArchTest) enforce this.
 - **When to split:** independent scaling needs, separate teams, or the Fund module's high-frequency pricing load.
