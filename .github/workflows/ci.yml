@@ -151,10 +151,13 @@ jobs:
 
       - name: Postgres and Redis are not published to the host
         run: |
-          for svc in "postgres 5432" "redis 6379"; do
-            set -- $svc
-            if docker compose -f deploy/docker-compose.yml port "$1" "$2" 2>/dev/null | grep -q .; then
-              echo "::error::$1 port $2 is published to the host"
+          for svc in postgres redis; do
+            cid=$(docker compose -f deploy/docker-compose.yml ps -q "$svc")
+            ports=$(docker inspect --format '{{json .NetworkSettings.Ports}}' "$cid")
+            echo "$svc: $ports"
+            # A published port has a HostPort binding; an internal-only one maps to null.
+            if echo "$ports" | grep -q '"HostPort"'; then
+              echo "::error::$svc is published to the host"
               exit 1
             fi
           done
