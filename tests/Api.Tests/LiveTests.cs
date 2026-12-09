@@ -137,6 +137,13 @@ public sealed class LiveTests(TestApi api) : IClassFixture<TestApi>
         using var viewer = await api.DemoAsync();
         var connection = await ConnectAsync(viewer);
 
+        // The server answers the handshake before OnConnectedAsync runs, so the count may lag StartAsync a little.
+        var deadline = DateTime.UtcNow.AddSeconds(5);
+        while (!audience.HasListeners && DateTime.UtcNow < deadline)
+        {
+            await Task.Delay(10, TestContext.Current.CancellationToken);
+        }
+
         Assert.True(audience.HasListeners);
         await connection.DisposeAsync();
     }
