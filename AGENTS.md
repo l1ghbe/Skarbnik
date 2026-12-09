@@ -16,7 +16,7 @@ This file is the constitution of the Skarbnik repo. Read it fully before any cha
 
 - Modular monolith (ADR-001). Modules (`Core`, `Corporate`, `Identity`) communicate **only** through public contracts and in-process events. No reaching into another module's internals or DB schema. Architecture tests enforce this; never disable them.
 - `Core` stays domain-agnostic: no invoices, currencies-as-business-logic or corporate concepts inside it. It must be reusable by the future fund product (Sentinel).
-- Every aggregate carries `TenantId`; keep the EF Core global filter. One exception: NBP FX rates (`fx.fx_rates`) are public reference data shared by all tenants and have no `TenantId` (step 1.2).
+- Every aggregate carries `TenantId`; keep the EF Core global filter. Two exceptions: NBP FX rates (`fx.fx_rates`) are public reference data shared by all tenants and have no `TenantId` (step 1.2); identity users carry `TenantId` but no query filter, because sign-in looks them up before any tenant is known — the tenant comes from the signed-in user (step 2.1).
 - API contracts first: change the endpoint/DTO, regenerate the OpenAPI document and the TypeScript client, then implement. Never hand-write DTOs on the frontend.
 - Errors are RFC 9457 Problem Details. List endpoints are paged with a hard max page size.
 - Timestamps are UTC `DateTimeOffset`; business dates are `DateOnly`.

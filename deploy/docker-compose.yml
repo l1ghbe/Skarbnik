@@ -61,6 +61,9 @@ services:
       ConnectionStrings__Migrator: Host=postgres;Database=skarbnik;Username=skarbnik_owner;Password=${POSTGRES_PASSWORD}
       # Demo only: replace the demo tenant's data on every start (SPEC F9). Never set for real data.
       Seed__DemoData: "true"
+      # Optional staff accounts (step 2.1): created only when a password is set in deploy/.env.
+      Seed__ExecutivePassword: ${EXECUTIVE_PASSWORD:-}
+      Seed__AnalystPassword: ${ANALYST_PASSWORD:-}
     depends_on:
       postgres:
         condition: service_healthy

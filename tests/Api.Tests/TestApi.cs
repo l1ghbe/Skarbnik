@@ -1,20 +1,42 @@
+using System.Security.Cryptography;
 using Microsoft.AspNetCore.Hosting;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc.Testing;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Infrastructure;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
+using Microsoft.Extensions.Hosting;
 using Skarbnik.Core.Fx;
+using Skarbnik.Core.Security;
+using Skarbnik.Core.Tenancy;
 using Skarbnik.Core.Time;
 using Skarbnik.Corporate.Application;
 using Skarbnik.Corporate.Domain;
+using Skarbnik.Identity.Domain;
+using Skarbnik.Identity.Infrastructure.Persistence;
 
 namespace Skarbnik.Api.Tests;
 
 /// <summary>
 /// The real API host in memory, with the database replaced by a small hand-made data set (the same
-/// scenario as the forecast test in step 1.3), a fixed business date and fixed NBP rates.
+/// scenario as the forecast test in step 1.3), a fixed business date, fixed NBP rates, and an in-memory
+/// user store with one account per role plus the password-less demo Viewer.
 /// </summary>
 public sealed class TestApi : WebApplicationFactory<Program>
 {
+    /// <summary>Generated per run, so no credential-looking literal lives in the repository.</summary>
+    public static readonly string Password = Convert.ToHexString(RandomNumberGenerator.GetBytes(12));
+
+    public static readonly IReadOnlyDictionary<string, string> EmailByRole = new Dictionary<string, string>
+    {
+        [Roles.Executive] = "executive@test.local",
+        [Roles.Analyst] = "analyst@test.local",
+        [Roles.Viewer] = "viewer@test.local",
+    };
+
+    private readonly string _database = $"identity-{Guid.NewGuid():N}";
+
     public static readonly DateOnly Today = new(2026, 12, 9); // Wednesday
 
     public static readonly Guid CustomerA = new("00000000-0000-0000-0000-00000000000a");
@@ -36,10 +58,122 @@ public sealed class TestApi : WebApplicationFactory<Program>
             services.AddSingleton<IFxRateTableProvider>(new FixedRates());
             services.RemoveAll<IBusinessClock>();
             services.AddSingleton<IBusinessClock>(new FixedClock());
+
+            services.RemoveAll<DbContextOptions<SkarbnikIdentityDbContext>>();
+            services.RemoveAll<IDbContextOptionsConfiguration<SkarbnikIdentityDbContext>>();
+            services.AddDbContext<SkarbnikIdentityDbContext>(o => o.UseInMemoryDatabase(_database));
         });
     }
 
+    protected override IHost CreateHost(IHostBuilder builder)
+    {
+        var host = base.CreateHost(builder);
+        using var scope = host.Services.CreateScope();
+        var roles = scope.ServiceProvider.GetRequiredService<RoleManager<IdentityRole<Guid>>>();
+        var users = scope.ServiceProvider.GetRequiredService<UserManager<SkarbnikUser>>();
+        foreach (var role in Roles.All)
+        {
+            roles.CreateAsync(new IdentityRole<Guid>(role)).GetAwaiter().GetResult();
+        }
+
+        foreach (var (role, email) in EmailByRole)
+        {
+            Create(users, email, role, isDemo: false, Password);
+        }
+
+        Create(users, "demo@test.local", Roles.Viewer, isDemo: true, password: null);
+        return host;
+    }
+
+    private static void Create(UserManager<SkarbnikUser> users, string email, string role, bool isDemo, string? password)
+    {
+        var user = new SkarbnikUser
+        {
+            Id = Guid.NewGuid(),
+            UserName = email,
+            Email = email,
+            EmailConfirmed = true,
+            DisplayName = role,
+            TenantId = Tenants.Demo,
+            IsDemo = isDemo,
+        };
+        var created = password is null ? users.CreateAsync(user) : users.CreateAsync(user, password);
+        if (!created.GetAwaiter().GetResult().Succeeded || !users.AddToRoleAsync(user, role).GetAwaiter().GetResult().Succeeded)
+        {
+            throw new InvalidOperationException($"Could not create test user {email}.");
+        }
+    }
+
+    /// <summary>A browser-like client: HTTPS (cookies are Secure), cookie jar, and the anti-forgery header.</summary>
+    public async Task<Session> AnonymousAsync()
+    {
+        var session = new Session(CreateClient(new WebApplicationFactoryClientOptions { BaseAddress = new Uri("https://localhost") }));
+        await session.RefreshAntiforgeryAsync();
+        return session;
+    }
+
+    public async Task<Session> SignInAsync(string role)
+    {
+        var session = await AnonymousAsync();
+        using var response = await session.PostAsync("/api/v1/auth/login", new { email = EmailByRole[role], password = Password });
+        response.EnsureSuccessStatusCode();
+        return session;
+    }
+
+    public async Task<Session> DemoAsync()
+    {
+        var session = await AnonymousAsync();
+        using var response = await session.PostAsync("/api/v1/auth/demo", new { });
+        response.EnsureSuccessStatusCode();
+        return session;
+    }
+
     private static DateOnly D(int y, int m, int d) => new(y, m, d);
+
+    /// <summary>Signed-in (or anonymous) client that keeps the latest XSRF-TOKEN and sends it on writes.</summary>
+    public sealed class Session(HttpClient client) : IDisposable
+    {
+        public HttpClient Client { get; } = client;
+
+        public string? Xsrf { get; private set; }
+
+        public async Task RefreshAntiforgeryAsync()
+        {
+            using var response = await Client.GetAsync(new Uri("/api/v1/auth/antiforgery", UriKind.Relative));
+            response.EnsureSuccessStatusCode();
+            Remember(response);
+        }
+
+        public Task<HttpResponseMessage> GetAsync(string url) => Client.GetAsync(new Uri(url, UriKind.Relative));
+
+        public async Task<HttpResponseMessage> PostAsync(string url, object body, bool withAntiforgery = true)
+        {
+            using var request = new HttpRequestMessage(HttpMethod.Post, new Uri(url, UriKind.Relative))
+            {
+                Content = System.Net.Http.Json.JsonContent.Create(body),
+            };
+            if (withAntiforgery && Xsrf is not null)
+            {
+                request.Headers.Add(AntiforgeryExtensions.HeaderName, Xsrf);
+            }
+
+            var response = await Client.SendAsync(request);
+            Remember(response);
+            return response;
+        }
+
+        /// <summary>The server issues a new token whenever the user changes (sign-in, sign-out).</summary>
+        private void Remember(HttpResponseMessage response)
+        {
+            if (response.Headers.TryGetValues("Set-Cookie", out var cookies)
+                && cookies.FirstOrDefault(c => c.StartsWith($"{AntiforgeryExtensions.RequestTokenCookie}=", StringComparison.Ordinal)) is { } cookie)
+            {
+                Xsrf = Uri.UnescapeDataString(cookie.Split(';')[0][(AntiforgeryExtensions.RequestTokenCookie.Length + 1)..]);
+            }
+        }
+
+        public void Dispose() => Client.Dispose();
+    }
 
     private static CorporateSnapshot Snapshot()
     {

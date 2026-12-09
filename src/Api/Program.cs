@@ -1,22 +1,23 @@
 // Skarbnik API host: composition root for all modules (ADR-001).
 using System.Text.Json.Serialization;
+using Microsoft.AspNetCore.Authorization;
 using Skarbnik.Api.Health;
 using Skarbnik.Core.Security;
-using Skarbnik.Core.Tenancy;
 using Skarbnik.Core.Time;
 using Skarbnik.Corporate;
 using Skarbnik.Corporate.Api;
 using Skarbnik.FxRates;
+using Skarbnik.Identity;
+using Skarbnik.Identity.Api;
 
 var builder = WebApplication.CreateBuilder(args);
 
 // The one place that decides "today" (SPEC §6.1).
 builder.Services.AddSingleton(TimeProvider.System);
 builder.Services.AddSingleton<IBusinessClock, WarsawBusinessClock>();
-// Single demo tenant in the MVP; the tenant comes from the signed-in user later (SPEC §7.4).
-builder.Services.AddSingleton<ITenantContext>(new FixedTenantContext(Tenants.Demo));
-
 var postgres = HealthEndpoints.RequiredConnectionString(builder.Configuration, "Postgres");
+// Users, roles, BFF cookie, anti-forgery; the tenant comes from the signed-in user (SPEC §7.4).
+builder.Services.AddIdentityModule(postgres);
 builder.Services.AddCorporateModule(postgres);
 builder.Services.AddFxRatesModule(builder.Configuration, postgres);
 
@@ -34,15 +35,19 @@ builder.Services.AddProblemDetails();
 builder.Services.AddOpenApi("v1");
 
 builder.Services.AddAuthorizationBuilder()
-    // TODO(spec): step 2.1 replaces this with "authenticated user in role Executive, Analyst or Viewer".
-    // Until sign-in exists nothing is deployed publicly (ADR-002, step 3.3), so reads are open on purpose;
-    // the endpoints already name the policy, so only this definition changes.
-    .AddPolicy(Policies.RiskRead, policy => policy.RequireAssertion(_ => true));
+    // Deny by default (SPEC §11): an endpoint that names no policy still requires a signed-in user.
+    .SetFallbackPolicy(new AuthorizationPolicyBuilder().RequireAuthenticatedUser().Build())
+    .AddPolicy(Policies.RiskRead, p => p.RequireAuthenticatedUser().RequireRole(Roles.All))
+    .AddPolicy(Policies.AlertsAcknowledge, p => p.RequireAuthenticatedUser().RequireRole(Roles.Executive, Roles.Analyst))
+    .AddPolicy(Policies.LimitsManage, p => p.RequireAuthenticatedUser().RequireRole(Roles.Executive))
+    .AddPolicy(Policies.Import, p => p.RequireAuthenticatedUser().RequireRole(Roles.Executive));
 
 var app = builder.Build();
 
 app.UseExceptionHandler();
 app.UseStatusCodePages();
+app.UseAuthentication();
+app.UseAuthorization();
 
 if (app.Environment.IsDevelopment())
 {
@@ -51,6 +56,7 @@ if (app.Environment.IsDevelopment())
 }
 
 app.MapSkarbnikHealth();
+app.MapAuthEndpoints();
 app.MapCorporateEndpoints();
 
 app.Run();

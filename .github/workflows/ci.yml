@@ -136,6 +136,7 @@ jobs:
             echo "POSTGRES_PASSWORD=$(openssl rand -hex 24)"
             echo "APP_DB_PASSWORD=$(openssl rand -hex 24)"
             echo "REDIS_PASSWORD=$(openssl rand -hex 24)"
+            echo "EXECUTIVE_PASSWORD=$(openssl rand -hex 24)"
           } > deploy/.env
 
       - name: Build and start the stack
@@ -209,10 +210,30 @@ jobs:
             exit 1
           fi
 
+      - name: Sign-in, roles and anti-forgery through the gateway (real database)
+        run: |
+          set -euo pipefail
+          # "localhost" (not 127.0.0.1): curl keeps Secure cookies over plain HTTP only for localhost.
+          base=http://localhost:8080
+          xsrf() { awk '$6 == "XSRF-TOKEN" { print $7 }' "$1" | tail -1; }
+          code=$(curl -s -o /dev/null -w '%{http_code}' $base/api/v1/dashboard)
+          test "$code" = "401"   # deny by default
+          curl -fsS -c demo.jar -b demo.jar $base/api/v1/auth/antiforgery
+          code=$(curl -s -o /dev/null -w '%{http_code}' -b demo.jar -X POST $base/api/v1/auth/demo)
+          test "$code" = "400"   # no anti-forgery header
+          curl -fsS -c demo.jar -b demo.jar -X POST -H "X-XSRF-TOKEN: $(xsrf demo.jar)" $base/api/v1/auth/demo -o me.json
+          python3 -c 'import json; m = json.load(open("me.json")); assert (m["role"], m["canWrite"], m["isDemo"]) == ("Viewer", False, True), m; print("demo:", m)'
+          password=$(grep '^EXECUTIVE_PASSWORD=' deploy/.env | cut -d= -f2)
+          curl -fsS -c exec.jar -b exec.jar $base/api/v1/auth/antiforgery
+          curl -fsS -c exec.jar -b exec.jar -X POST -H "X-XSRF-TOKEN: $(xsrf exec.jar)" -H 'Content-Type: application/json' \
+            -d "{\"email\":\"executive@skarbnik.local\",\"password\":\"${password}\"}" $base/api/v1/auth/login -o exec.json
+          python3 -c 'import json; m = json.load(open("exec.json")); assert (m["role"], m["canWrite"]) == ("Executive", True), m; print("executive signed in")'
+
       - name: Read endpoints answer through the gateway with real data
         run: |
           set -euo pipefail
-          curl -fsS http://127.0.0.1:8080/api/v1/fx/exposure -o fx.json
+          base=http://localhost:8080
+          curl -fsS -b demo.jar $base/api/v1/fx/exposure -o fx.json
           python3 - <<'PY'
           import json
           rows = {r["currency"]: r for r in json.load(open("fx.json"))["rows"]}
@@ -222,11 +243,11 @@ jobs:
               assert r["tableDate"] >= "2026-12-08", r   # snapshot or newer NBP table
               assert isinstance(r["netPln"]["amount"], str)
           PY
-          curl -fsS http://127.0.0.1:8080/api/v1/dashboard -o dashboard.json
+          curl -fsS -b demo.jar $base/api/v1/dashboard -o dashboard.json
           python3 -c 'import json; d = json.load(open("dashboard.json")); assert len(d["forecast"]) == 13; print("cash today", d["cashToday"]["amount"], "PLN; runway", d["runwayMonths"])'
-          curl -fsS 'http://127.0.0.1:8080/api/v1/invoices?pageSize=5' -o invoices.json
+          curl -fsS -b demo.jar "$base/api/v1/invoices?pageSize=5" -o invoices.json
           python3 -c 'import json; d = json.load(open("invoices.json")); assert len(d["items"]) == 5 and 1800 <= d["totalCount"] <= 2200; print("invoices", d["totalCount"])'
-          code=$(curl -s -o /dev/null -w '%{http_code}' 'http://127.0.0.1:8080/api/v1/invoices?pageSize=5000')
+          code=$(curl -s -o /dev/null -w '%{http_code}' -b demo.jar "$base/api/v1/invoices?pageSize=5000")
           test "$code" = "400"
 
       - name: Logs on failure
