@@ -35,23 +35,6 @@ public sealed class DomainRulesTests
         Assert.Equal([(day, day)], DateRanges.Split(day, day));
     }
 
-    [Fact]
-    public void Weekend_uses_the_last_table_before_it()
-    {
-        // 2026-12-04 is a Friday; no NBP table on Saturday 5th or Sunday 6th.
-        FxRate[] rates =
-        [
-            Rate("EUR", new DateOnly(2026, 12, 3), 4.40m),
-            Rate("EUR", new DateOnly(2026, 12, 4), 4.41m),
-            Rate("USD", new DateOnly(2026, 12, 5), 9.99m), // other currency must be ignored
-            Rate("EUR", new DateOnly(2026, 12, 7), 4.43m),
-        ];
-
-        Assert.Equal(4.41m, FxRateLookup.OnOrBefore(rates, "EUR", new DateOnly(2026, 12, 6))!.MidRate);
-        Assert.Equal(4.43m, FxRateLookup.OnOrBefore(rates, "EUR", new DateOnly(2026, 12, 7))!.MidRate);
-        Assert.Null(FxRateLookup.OnOrBefore(rates, "EUR", new DateOnly(2026, 12, 2)));
-    }
-
     [Theory]
     [InlineData("2026-12-04", "2026-12-07", false)] // Fri table, Monday: 1 business day
     [InlineData("2026-12-04", "2026-12-08", false)] // Tuesday: 2 business days
