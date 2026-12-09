@@ -1,0 +1,51 @@
+import { describe, expect, it } from 'vitest'
+import { compareAmounts, formatAmount, formatDate, formatMoney, formatRunway } from './format'
+
+const nbsp = ' '
+
+describe('formatAmount', () => {
+  it.each([
+    ['0.00', '0,00'],
+    ['5.10', '5,10'],
+    ['999.99', '999,99'],
+    ['1000.00', `1${nbsp}000,00`],
+    ['10443.82', `10${nbsp}443,82`],
+    ['-1134.27', `-1${nbsp}134,27`],
+    ['-0.05', '-0,05'],
+    ['-0.00', '0,00'],
+    // Beyond Number.MAX_SAFE_INTEGER: still exact because we never convert to a number.
+    ['92233720368547758.07', `92${nbsp}233${nbsp}720${nbsp}368${nbsp}547${nbsp}758,07`],
+  ])('%s → %s', (input, expected) => {
+    expect(formatAmount(input)).toBe(expected)
+  })
+
+  it('shows unexpected input unchanged instead of guessing', () => {
+    expect(formatAmount('12.5')).toBe('12.5')
+  })
+})
+
+describe('formatMoney', () => {
+  it('always shows the currency', () => {
+    expect(formatMoney({ amount: '10443.82', currency: 'PLN' })).toBe(`10${nbsp}443,82${nbsp}PLN`)
+    expect(formatMoney({ amount: '150.00', currency: 'EUR' })).toBe(`150,00${nbsp}EUR`)
+  })
+})
+
+describe('compareAmounts', () => {
+  it('orders decimal strings numerically', () => {
+    const sorted = ['10.00', '-2.50', '9.99', '100.00', '-10.00', '0.00', '9.10'].sort(compareAmounts)
+    expect(sorted).toEqual(['-10.00', '-2.50', '0.00', '9.10', '9.99', '10.00', '100.00'])
+  })
+})
+
+describe('formatDate and formatRunway', () => {
+  it('formats dates in Polish order', () => {
+    expect(formatDate('2026-12-09')).toBe('09.12.2026')
+    expect(formatDate(null)).toBe('')
+  })
+
+  it('shows a null runway as infinity', () => {
+    expect(formatRunway(null)).toBe('∞')
+    expect(formatRunway('82.34')).toBe('82,34 months')
+  })
+})
