@@ -115,3 +115,39 @@ Why: SPEC §16 step 2.4, §8.1 grid, §7.3 real-time flow — the grid updates l
 Decision (owner): option A — transactions with stable row ids, totals re-asked from the server, pause while hidden. No backend change, no new packages.
 Verify: unit tests for routing through filters (match, leave, join, currency, removal), the change buffer, transaction building (no duplicate adds, removals only of held rows) and the stream (bursts → one transaction, hidden tab → applied on return, large backlog → reload). Web typecheck, lint and build locally; vitest runs in CI. Visual check (sort by amount, watch new rows land in place and flash) waits for Docker.
 Learned: a transaction must be computed against the grid's current rows, including transactions still queued by `applyTransactionAsync` — `flushAsyncTransactions()` before the lookup prevents a duplicate add when two pushes for one row arrive close together.
+
+## 2026-12-10 — 2.5 Limits & Alerts screen, acknowledgement
+What: Core endpoints:
+- `GET /api/v1/limits` — rules with the current value and status of their five worst scopes. Measured on request with the same `LimitEvaluator`; changes nothing.
+- `GET /api/v1/alerts?status=` — active alerts by default, `Resolved` for history; paged, max 200.
+- `POST /api/v1/alerts/{id}/acknowledge { comment }` — policy `AlertsAcknowledge` (Executive, Analyst), anti-forgery token required. The state change and its audit event commit in one `SaveChanges`, then `AlertChanged` is pushed. Errors: 400 for a missing or too long comment; 404 for an unknown alert or another tenant's; 409 when the alert is not open or changed meanwhile (xmin).
+
+Web: "Limits & alerts" screen (lazy-loaded, 1.8 KB gzip):
+- rules table in human units — basis points as %, grosze as PLN, integer maths only;
+- active alerts with an inline acknowledge form (comment required, `WriteButton` disabled with the reason for read-only roles) and recently resolved alerts;
+- navigation badge with the number of open alerts;
+- `AlertChanged` and `InvoicesChanged` also refresh the limits, so the screen follows the live data.
+
+The hub's alert message type is now the generated `AlertDto` instead of a hand-written copy.
+
+CI compose (checkpoint 2), on the real database:
+- the system raised the concentration Breach and the forecast-cash Warning by itself;
+- the demo Viewer gets 403 on acknowledge, the Executive gets 200, a second acknowledgement gets 409;
+- the audit log holds the `AlertAcknowledged` event with the actor and the comment.
+
+Why: SPEC §16 step 2.5, F4, §9, §3 roles; checkpoint 2 "live system that raises an alert by itself".
+Decision (owner): option A — view and acknowledge only; editing rules (`PUT /limits/{id}`, Executive) is a separate small step later. No manual "resolve": alerts resolve themselves when the metric is back within the limit (SPEC F4).
+Verify:
+- `dotnet test --solution Skarbnik.slnx` → 183 passed. New:
+  - Executive and Analyst acknowledge and the change is audited with actor, before and after;
+  - Viewer and demo get 403;
+  - comment required and at most 1000 characters;
+  - acknowledged or resolved → 409;
+  - another tenant's alert → 404;
+  - no anti-forgery → 400;
+  - the acknowledgement is pushed to another viewer;
+  - active list vs history;
+  - bad queries → 400;
+  - limits ordered worst first.
+- Web: typecheck, lint, build, `api:check` locally; vitest (page and formatter tests) in CI.
+Learned: SignalR answers the client's handshake before the server's `OnConnectedAsync` finishes, so state set there can lag `StartAsync` a little (fixed a flaky audience test in step 2.4).

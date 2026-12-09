@@ -1,13 +1,16 @@
 using System.Security.Cryptography;
 using Microsoft.AspNetCore.Hosting;
+using Microsoft.AspNetCore.Http.Connections;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc.Testing;
+using Microsoft.AspNetCore.SignalR.Client;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Infrastructure;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
 using Microsoft.Extensions.Hosting;
 using Skarbnik.Core.Fx;
+using Skarbnik.Core.Limits.Infrastructure;
 using Skarbnik.Core.Security;
 using Skarbnik.Core.Tenancy;
 using Skarbnik.Core.Time;
@@ -64,6 +67,10 @@ public class TestApi : WebApplicationFactory<Program>
             services.RemoveAll<DbContextOptions<SkarbnikIdentityDbContext>>();
             services.RemoveAll<IDbContextOptionsConfiguration<SkarbnikIdentityDbContext>>();
             services.AddDbContext<SkarbnikIdentityDbContext>(o => o.UseInMemoryDatabase(_database));
+
+            services.RemoveAll<DbContextOptions<CoreDbContext>>();
+            services.RemoveAll<IDbContextOptionsConfiguration<CoreDbContext>>();
+            services.AddDbContext<CoreDbContext>(o => o.UseInMemoryDatabase($"{_database}-core"));
         });
     }
 
@@ -104,6 +111,22 @@ public class TestApi : WebApplicationFactory<Program>
         {
             throw new InvalidOperationException($"Could not create test user {email}.");
         }
+    }
+
+    /// <summary>A SignalR client of <c>/hubs/risk</c> signed in as <paramref name="session"/>.</summary>
+    public async Task<HubConnection> ConnectHubAsync(Session session)
+    {
+        var connection = new HubConnectionBuilder()
+            .WithUrl(new Uri(Server.BaseAddress, "/hubs/risk"), o =>
+            {
+                o.HttpMessageHandlerFactory = _ => Server.CreateHandler();
+                o.Transports = HttpTransportType.LongPolling; // TestServer has no real sockets
+                o.Headers["Cookie"] = session.CookieHeader;
+            })
+            .AddJsonProtocol(o => o.PayloadSerializerOptions.Converters.Add(new System.Text.Json.Serialization.JsonStringEnumConverter()))
+            .Build();
+        await connection.StartAsync(Xunit.TestContext.Current.CancellationToken);
+        return connection;
     }
 
     /// <summary>Scheme the browser-like clients use; HTTPS unless a subclass runs the plain-HTTP local mode.</summary>

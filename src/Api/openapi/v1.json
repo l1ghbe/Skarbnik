@@ -253,10 +253,293 @@
           }
         }
       }
+    },
+    "/api/v1/limits": {
+      "get": {
+        "tags": [
+          "Limits"
+        ],
+        "summary": "Limit rules with the current value and status of their worst scopes.",
+        "operationId": "GetLimits",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LimitsResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/alerts": {
+      "get": {
+        "tags": [
+          "Limits"
+        ],
+        "summary": "Alerts, newest change first: active ones (Open and Acknowledged) unless a status is given.",
+        "operationId": "GetAlerts",
+        "parameters": [
+          {
+            "name": "status",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 1
+            }
+          },
+          {
+            "name": "pageSize",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 50
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AlertPageDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HttpValidationProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/alerts/{id}/acknowledge": {
+      "post": {
+        "tags": [
+          "Limits"
+        ],
+        "summary": "Acknowledges an open alert with a comment; the change is audited and pushed live.",
+        "operationId": "AcknowledgeAlert",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AcknowledgeAlertRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AlertDto"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found"
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HttpValidationProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
     }
   },
   "components": {
     "schemas": {
+      "AcknowledgeAlertRequest": {
+        "required": [
+          "comment"
+        ],
+        "type": "object",
+        "properties": {
+          "comment": {
+            "type": [
+              "null",
+              "string"
+            ]
+          }
+        }
+      },
+      "AlertDto": {
+        "required": [
+          "id",
+          "ruleId",
+          "ruleType",
+          "ruleName",
+          "unit",
+          "scopeKey",
+          "scopeLabel",
+          "severity",
+          "status",
+          "observedValue",
+          "warningThreshold",
+          "breachThreshold",
+          "openedAt",
+          "updatedAt",
+          "acknowledgedAt",
+          "acknowledgementComment",
+          "resolvedAt"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "ruleId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "ruleType": {
+            "$ref": "#/components/schemas/LimitRuleType"
+          },
+          "ruleName": {
+            "type": "string"
+          },
+          "unit": {
+            "$ref": "#/components/schemas/LimitUnit"
+          },
+          "scopeKey": {
+            "type": "string"
+          },
+          "scopeLabel": {
+            "type": "string"
+          },
+          "severity": {
+            "$ref": "#/components/schemas/AlertSeverity"
+          },
+          "status": {
+            "$ref": "#/components/schemas/AlertStatus"
+          },
+          "observedValue": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "warningThreshold": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "breachThreshold": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "openedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "acknowledgedAt": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "date-time"
+          },
+          "acknowledgementComment": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "resolvedAt": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "date-time"
+          }
+        }
+      },
+      "AlertPageDto": {
+        "required": [
+          "items",
+          "page",
+          "pageSize",
+          "totalCount"
+        ],
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AlertDto"
+            }
+          },
+          "page": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "pageSize": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "totalCount": {
+            "type": "integer",
+            "format": "int32"
+          }
+        }
+      },
+      "AlertSeverity": {
+        "enum": [
+          "Warning",
+          "Breach"
+        ]
+      },
+      "AlertStatus": {
+        "enum": [
+          "Open",
+          "Acknowledged",
+          "Resolved"
+        ]
+      },
       "Currency": {
         "enum": [
           "PLN",
@@ -607,6 +890,127 @@
           }
         }
       },
+      "LimitDirection": {
+        "enum": [
+          "AboveIsWorse",
+          "BelowIsWorse"
+        ]
+      },
+      "LimitObservationDto": {
+        "required": [
+          "scopeKey",
+          "scopeLabel",
+          "value",
+          "status"
+        ],
+        "type": "object",
+        "properties": {
+          "scopeKey": {
+            "type": "string"
+          },
+          "scopeLabel": {
+            "type": "string"
+          },
+          "value": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "status": {
+            "$ref": "#/components/schemas/LimitStatus"
+          }
+        }
+      },
+      "LimitRuleDto": {
+        "required": [
+          "id",
+          "type",
+          "name",
+          "unit",
+          "direction",
+          "warningThreshold",
+          "breachThreshold",
+          "enabled",
+          "status",
+          "scopeCount",
+          "worst"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "type": {
+            "$ref": "#/components/schemas/LimitRuleType"
+          },
+          "name": {
+            "type": "string"
+          },
+          "unit": {
+            "$ref": "#/components/schemas/LimitUnit"
+          },
+          "direction": {
+            "$ref": "#/components/schemas/LimitDirection"
+          },
+          "warningThreshold": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "breachThreshold": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "enabled": {
+            "type": "boolean"
+          },
+          "status": {
+            "$ref": "#/components/schemas/LimitStatus"
+          },
+          "scopeCount": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "worst": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/LimitObservationDto"
+            }
+          }
+        }
+      },
+      "LimitRuleType": {
+        "enum": [
+          "CustomerConcentration",
+          "MinForecastCash"
+        ]
+      },
+      "LimitsResponse": {
+        "required": [
+          "rules"
+        ],
+        "type": "object",
+        "properties": {
+          "rules": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/LimitRuleDto"
+            }
+          }
+        }
+      },
+      "LimitStatus": {
+        "enum": [
+          "Ok",
+          "Warning",
+          "Breach"
+        ]
+      },
+      "LimitUnit": {
+        "enum": [
+          "BasisPoints",
+          "PlnMinor"
+        ]
+      },
       "LoginRequest": {
         "required": [
           "email",
@@ -677,6 +1081,9 @@
     },
     {
       "name": "Corporate"
+    },
+    {
+      "name": "Limits"
     }
   ]
 }

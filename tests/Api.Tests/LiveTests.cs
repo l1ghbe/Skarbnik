@@ -1,7 +1,6 @@
 using System.Collections.Concurrent;
 using System.Diagnostics;
 using System.Net;
-using Microsoft.AspNetCore.Http.Connections;
 using Microsoft.AspNetCore.SignalR.Client;
 using Microsoft.Extensions.DependencyInjection;
 using Skarbnik.Core.Events;
@@ -19,20 +18,7 @@ namespace Skarbnik.Api.Tests;
 /// <summary>SPEC §7.3 live updates through <c>/hubs/risk</c>; §12 "change → visible in another browser &lt; 500 ms".</summary>
 public sealed class LiveTests(TestApi api) : IClassFixture<TestApi>
 {
-    private async Task<HubConnection> ConnectAsync(TestApi.Session session)
-    {
-        var connection = new HubConnectionBuilder()
-            .WithUrl(new Uri(api.Server.BaseAddress, "/hubs/risk"), o =>
-            {
-                o.HttpMessageHandlerFactory = _ => api.Server.CreateHandler();
-                o.Transports = HttpTransportType.LongPolling; // TestServer has no real sockets
-                o.Headers["Cookie"] = session.CookieHeader;
-            })
-            .AddJsonProtocol(o => o.PayloadSerializerOptions.Converters.Add(new System.Text.Json.Serialization.JsonStringEnumConverter()))
-            .Build();
-        await connection.StartAsync(TestContext.Current.CancellationToken);
-        return connection;
-    }
+    private Task<HubConnection> ConnectAsync(TestApi.Session session) => api.ConnectHubAsync(session);
 
     private async Task PublishAsync<T>(T @event)
         where T : notnull

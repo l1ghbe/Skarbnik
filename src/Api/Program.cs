@@ -6,6 +6,7 @@ using Skarbnik.Api.Health;
 using Skarbnik.Api.Live;
 using Skarbnik.Core;
 using Skarbnik.Core.Events;
+using Skarbnik.Core.Limits.Api;
 using Skarbnik.Core.Limits.Application;
 using Skarbnik.Core.Live;
 using Skarbnik.Core.Security;
@@ -103,6 +104,7 @@ if (app.Environment.IsDevelopment())
 app.MapSkarbnikHealth();
 app.MapAuthEndpoints();
 app.MapCorporateEndpoints();
+app.MapLimitsEndpoints();
 app.MapHub<RiskHub>(RiskHub.Path).RequireAuthorization(Policies.RiskRead);
 
 app.Run();

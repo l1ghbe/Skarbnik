@@ -155,10 +155,105 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/limits": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Limit rules with the current value and status of their worst scopes. */
+        get: operations["GetLimits"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/alerts": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Alerts, newest change first: active ones (Open and Acknowledged) unless a status is given. */
+        get: operations["GetAlerts"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/alerts/{id}/acknowledge": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Acknowledges an open alert with a comment; the change is audited and pushed live. */
+        post: operations["AcknowledgeAlert"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
+        AcknowledgeAlertRequest: {
+            comment: null | string;
+        };
+        AlertDto: {
+            /** Format: uuid */
+            id: string;
+            /** Format: uuid */
+            ruleId: string;
+            ruleType: components["schemas"]["LimitRuleType"];
+            ruleName: string;
+            unit: components["schemas"]["LimitUnit"];
+            scopeKey: string;
+            scopeLabel: string;
+            severity: components["schemas"]["AlertSeverity"];
+            status: components["schemas"]["AlertStatus"];
+            /** Format: int64 */
+            observedValue: number;
+            /** Format: int64 */
+            warningThreshold: number;
+            /** Format: int64 */
+            breachThreshold: number;
+            /** Format: date-time */
+            openedAt: string;
+            /** Format: date-time */
+            updatedAt: string;
+            /** Format: date-time */
+            acknowledgedAt: null | string;
+            acknowledgementComment: null | string;
+            /** Format: date-time */
+            resolvedAt: null | string;
+        };
+        AlertPageDto: {
+            items: components["schemas"]["AlertDto"][];
+            /** Format: int32 */
+            page: number;
+            /** Format: int32 */
+            pageSize: number;
+            /** Format: int32 */
+            totalCount: number;
+        };
+        /** @enum {unknown} */
+        AlertSeverity: "Warning" | "Breach";
+        /** @enum {unknown} */
+        AlertStatus: "Open" | "Acknowledged" | "Resolved";
         /** @enum {unknown} */
         Currency: "PLN" | "EUR" | "USD";
         DashboardResponse: {
@@ -259,6 +354,41 @@ export interface components {
             overdueCount: number;
             overdueReceivables: components["schemas"]["MoneyDto"];
         };
+        /** @enum {unknown} */
+        LimitDirection: "AboveIsWorse" | "BelowIsWorse";
+        LimitObservationDto: {
+            scopeKey: string;
+            scopeLabel: string;
+            /** Format: int64 */
+            value: number;
+            status: components["schemas"]["LimitStatus"];
+        };
+        LimitRuleDto: {
+            /** Format: uuid */
+            id: string;
+            type: components["schemas"]["LimitRuleType"];
+            name: string;
+            unit: components["schemas"]["LimitUnit"];
+            direction: components["schemas"]["LimitDirection"];
+            /** Format: int64 */
+            warningThreshold: number;
+            /** Format: int64 */
+            breachThreshold: number;
+            enabled: boolean;
+            status: components["schemas"]["LimitStatus"];
+            /** Format: int32 */
+            scopeCount: number;
+            worst: components["schemas"]["LimitObservationDto"][];
+        };
+        /** @enum {unknown} */
+        LimitRuleType: "CustomerConcentration" | "MinForecastCash";
+        LimitsResponse: {
+            rules: components["schemas"]["LimitRuleDto"][];
+        };
+        /** @enum {unknown} */
+        LimitStatus: "Ok" | "Warning" | "Breach";
+        /** @enum {unknown} */
+        LimitUnit: "BasisPoints" | "PlnMinor";
         LoginRequest: {
             email: string;
             password: string;
@@ -486,6 +616,101 @@ export interface operations {
                 content: {
                     "application/json": components["schemas"]["FxExposureResponse"];
                 };
+            };
+        };
+    };
+    GetLimits: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LimitsResponse"];
+                };
+            };
+        };
+    };
+    GetAlerts: {
+        parameters: {
+            query?: {
+                status?: string;
+                page?: number;
+                pageSize?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AlertPageDto"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["HttpValidationProblemDetails"];
+                };
+            };
+        };
+    };
+    AcknowledgeAlert: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AcknowledgeAlertRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AlertDto"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["HttpValidationProblemDetails"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
             };
         };
     };

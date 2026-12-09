@@ -20,10 +20,12 @@ export const liveHandlers = {
   InvoicesChanged(client: QueryClient, message: InvoicesChangedMessage): LiveEvent {
     void client.invalidateQueries({ queryKey: ['invoices'], refetchType: 'none' })
     void client.invalidateQueries({ queryKey: ['fx-exposure'] }) // cash and open items moved
+    void client.invalidateQueries({ queryKey: ['limits'] }) // so do the measured limit values
     return { description: message.description, source: message.source, receivedAt: Date.now() }
   },
   AlertChanged(client: QueryClient, alert: AlertMessage): LiveEvent {
     void client.invalidateQueries({ queryKey: ['alerts'] })
+    void client.invalidateQueries({ queryKey: ['limits'] })
     return {
       description: `${alert.severity} ${alert.status.toLowerCase()}: ${alert.ruleName} — ${alert.scopeLabel}`,
       source: 'limits',

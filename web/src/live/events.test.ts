@@ -26,6 +26,7 @@ describe('live handlers', () => {
 
     expect(invalidate).toHaveBeenCalledWith({ queryKey: ['invoices'], refetchType: 'none' })
     expect(invalidate).toHaveBeenCalledWith({ queryKey: ['fx-exposure'] })
+    expect(invalidate).toHaveBeenCalledWith({ queryKey: ['limits'] })
     expect(event).toMatchObject({ description: 'Payment received', source: 'demo-generator' })
   })
 

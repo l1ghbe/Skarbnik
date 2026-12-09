@@ -16,9 +16,14 @@ export type FxExposure = Schemas['FxExposureResponse']
 export type FxExposureRow = Schemas['FxExposureRowDto']
 export type Me = Schemas['MeResponse']
 export type DemoStatus = Schemas['DemoStatusResponse']
+export type Alert = Schemas['AlertDto']
+export type AlertStatus = Schemas['AlertStatus']
+export type LimitRule = Schemas['LimitRuleDto']
+export type LimitUnit = Schemas['LimitUnit']
+export type LimitStatus = Schemas['LimitStatus']
 
 // Hub messages (/hubs/risk). They are not REST responses, so OpenAPI does not describe them; these mirror
-// InvoicesChangedMessage and AlertDto in the API (src/Modules/Corporate/Api/Contracts.cs, Core AlertDto).
+// InvoicesChangedMessage in the API (src/Modules/Corporate/Api/Contracts.cs).
 export interface InvoicesChangedMessage {
   added: InvoiceRow[]
   updated: InvoiceRow[]
@@ -28,22 +33,5 @@ export interface InvoicesChangedMessage {
   occurredAt: string
 }
 
-export interface AlertMessage {
-  id: string
-  ruleId: string
-  ruleType: 'CustomerConcentration' | 'MinForecastCash'
-  ruleName: string
-  unit: 'BasisPoints' | 'PlnMinor'
-  scopeKey: string
-  scopeLabel: string
-  severity: 'Warning' | 'Breach'
-  status: 'Open' | 'Acknowledged' | 'Resolved'
-  observedValue: number
-  warningThreshold: number
-  breachThreshold: number
-  openedAt: string
-  updatedAt: string
-  acknowledgedAt: string | null
-  acknowledgementComment: string | null
-  resolvedAt: string | null
-}
+/** An alert, as `GET /alerts` returns it and as the hub pushes it (both are the API's AlertDto). */
+export type AlertMessage = Alert
