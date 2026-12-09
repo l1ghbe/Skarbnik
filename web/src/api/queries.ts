@@ -1,6 +1,6 @@
-import { useQuery } from '@tanstack/react-query'
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { api, unwrap } from './client'
-import type { Currency, InvoiceDirection, InvoiceRow, InvoiceStatus, InvoiceTotals } from './types'
+import type { AlertStatus, Currency, InvoiceDirection, InvoiceRow, InvoiceStatus, InvoiceTotals } from './types'
 
 export function useDashboard() {
   return useQuery({
@@ -75,4 +75,39 @@ export function useInvoices(filters: InvoiceFilters) {
     queryKey: ['invoices', filters],
     queryFn: ({ signal }) => fetchAllInvoices(filters, signal),
   })
+}
+
+/** Limit rules with their current evaluation (SPEC F4). */
+export function useLimits() {
+  return useQuery({
+    queryKey: ['limits'],
+    queryFn: async ({ signal }) => unwrap(await api.GET('/api/v1/limits', { signal })),
+  })
+}
+
+/** Most alerts a screen asks for at once (the API's hard maximum page size). */
+export const MaxAlertsPage = 200
+
+/** Active alerts (Open and Acknowledged) when no status is given; `Resolved` for history. */
+export function useAlerts(status?: AlertStatus, pageSize = MaxAlertsPage) {
+  return useQuery({
+    queryKey: ['alerts', status ?? 'active', pageSize],
+    queryFn: async ({ signal }) =>
+      unwrap(await api.GET('/api/v1/alerts', { params: { query: { status, pageSize } }, signal })),
+  })
+}
+
+export function useAcknowledgeAlert() {
+  const client = useQueryClient()
+  return useMutation({
+    mutationFn: async ({ id, comment }: { id: string; comment: string }) =>
+      unwrap(await api.POST('/api/v1/alerts/{id}/acknowledge', { params: { path: { id } }, body: { comment } })),
+    onSettled: () => client.invalidateQueries({ queryKey: ['alerts'] }),
+  })
+}
+
+/** Open alerts waiting for someone, for the navigation badge (kept fresh by the AlertChanged push). */
+export function useOpenAlertCount(): number {
+  const active = useAlerts()
+  return active.data?.items.filter((a) => a.status === 'Open').length ?? 0
 }

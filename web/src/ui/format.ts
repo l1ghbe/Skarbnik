@@ -57,3 +57,34 @@ export function formatDate(iso: string | null | undefined): string {
 export function formatRunway(months: string | null | undefined): string {
   return months == null ? '∞' : `${formatAmount(months)} months`
 }
+
+const warsawDateTime = new Intl.DateTimeFormat('pl-PL', {
+  timeZone: 'Europe/Warsaw',
+  day: '2-digit',
+  month: '2-digit',
+  year: 'numeric',
+  hour: '2-digit',
+  minute: '2-digit',
+})
+
+/** ISO instant → "09.12.2026, 14:05" in Warsaw time (the business time zone, SPEC §5.4). */
+export function formatDateTime(iso: string | null | undefined): string {
+  return iso ? warsawDateTime.format(new Date(iso)) : ''
+}
+
+/** An integer count of hundredths as a decimal string: 2550 → "25.50", -5 → "-0.05" (no floating point). */
+function hundredths(value: number): string {
+  const sign = value < 0 ? '-' : ''
+  const abs = Math.abs(Math.trunc(value))
+  return `${sign}${String(Math.floor(abs / 100))}.${String(abs % 100).padStart(2, '0')}`
+}
+
+/**
+ * A limit value in its rule's unit (SPEC F4): basis points as a percentage ("35,00 %"), grosze as PLN.
+ * The API sends both as integers so that thresholds compare exactly.
+ */
+export function formatLimitValue(value: number, unit: 'BasisPoints' | 'PlnMinor'): string {
+  return unit === 'BasisPoints'
+    ? `${formatAmount(hundredths(value))}${groupSeparator}%`
+    : formatMoney({ amount: hundredths(value), currency: 'PLN' })
+}

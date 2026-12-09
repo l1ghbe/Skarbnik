@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { compareAmounts, formatAmount, formatDate, formatMoney, formatRunway } from './format'
+import { compareAmounts, formatLimitValue, formatAmount, formatDate, formatMoney, formatRunway } from './format'
 
 const nbsp = ' '
 
@@ -47,5 +47,18 @@ describe('formatDate and formatRunway', () => {
   it('shows a null runway as infinity', () => {
     expect(formatRunway(null)).toBe('∞')
     expect(formatRunway('82.34')).toBe('82,34 months')
+  })
+})
+
+describe('formatLimitValue', () => {
+  it('shows basis points as a percentage without floating point', () => {
+    expect(formatLimitValue(2500, 'BasisPoints')).toBe(`25,00${nbsp}%`)
+    expect(formatLimitValue(4012, 'BasisPoints')).toBe(`40,12${nbsp}%`)
+    expect(formatLimitValue(5, 'BasisPoints')).toBe(`0,05${nbsp}%`)
+  })
+
+  it('shows grosze as PLN', () => {
+    expect(formatLimitValue(150_000_000, 'PlnMinor')).toBe(`1${nbsp}500${nbsp}000,00${nbsp}PLN`)
+    expect(formatLimitValue(-12_345, 'PlnMinor')).toBe(`-123,45${nbsp}PLN`)
   })
 })
