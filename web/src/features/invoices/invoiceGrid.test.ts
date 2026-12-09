@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import type { InvoiceRow } from '../../api/types'
-import { toGridRow, totalsRows } from './invoiceGrid'
+import type { InvoiceRow, InvoicesChangedMessage } from '../../api/types'
+import { routeDelta, toGridRow, totalsRows } from './invoiceGrid'
 
 describe('invoice grid rows', () => {
   it('maps an API row without changing any amount', () => {
@@ -31,5 +31,41 @@ describe('invoice grid rows', () => {
     ])
     expect(rows.every((r) => r.isTotal)).toBe(true)
     expect(new Set(rows.map((r) => r.id)).size).toBe(3) // stable, unique row ids
+  })
+})
+
+const invoice = (id: string, status: InvoiceRow['status'], currency: 'PLN' | 'EUR' = 'PLN'): InvoiceRow => ({
+  id, counterpartyId: 'c', counterpartyName: 'Customer', number: `N-${id}`, direction: 'AR', status,
+  amount: { amount: '10.00', currency }, amountPln: { amount: '10.00', currency: 'PLN' },
+  issueDate: '2026-11-01', dueDate: '2026-12-01', paidDate: null, daysOverdue: 0,
+})
+
+const pushed = (part: Partial<InvoicesChangedMessage>): InvoicesChangedMessage => ({
+  added: [], updated: [], removed: [], source: 'demo-generator', description: '', occurredAt: '', ...part,
+})
+
+describe('routing pushed invoices through the toolbar filters', () => {
+  it('shows a new or changed invoice that matches the filters', () => {
+    const changes = routeDelta(pushed({ added: [invoice('a', 'Open')], updated: [invoice('b', 'Open')] }), { status: 'Open' })
+
+    expect(changes.map((c) => [c.id, c.row?.status])).toEqual([['a', 'Open'], ['b', 'Open']])
+  })
+
+  it('takes an invoice out of the grid once it no longer matches, e.g. paid while showing open ones', () => {
+    const changes = routeDelta(pushed({ updated: [invoice('a', 'Paid')] }), { status: 'Open' })
+
+    expect(changes).toEqual([{ id: 'a', row: null }])
+  })
+
+  it('brings an invoice into a grid it now matches', () => {
+    const changes = routeDelta(pushed({ updated: [invoice('a', 'Paid')] }), { status: 'Paid' })
+
+    expect(changes[0]?.row?.status).toBe('Paid')
+  })
+
+  it('filters by the invoice currency and removes deleted invoices', () => {
+    const changes = routeDelta(pushed({ added: [invoice('a', 'Open', 'EUR')], removed: ['z'] }), { currency: 'PLN' })
+
+    expect(changes).toEqual([{ id: 'a', row: null }, { id: 'z', row: null }])
   })
 })

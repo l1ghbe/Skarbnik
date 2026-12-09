@@ -55,6 +55,21 @@ export async function fetchAllInvoices(filters: InvoiceFilters, signal?: AbortSi
   }
 }
 
+/** Totals over the whole filtered set: the API computes them for any page, so one row is enough to ask. */
+export async function fetchInvoiceTotals(filters: InvoiceFilters, signal?: AbortSignal): Promise<InvoiceTotals> {
+  const result = unwrap(await api.GET('/api/v1/invoices', { params: { query: { ...filters, page: 1, pageSize: 1 } }, signal }))
+  return result.totals
+}
+
+/** Fresh totals after a live change; fetched only on demand (`refetch`), the initial ones come with the rows. */
+export function useInvoiceTotals(filters: InvoiceFilters) {
+  return useQuery({
+    queryKey: ['invoice-totals', filters],
+    queryFn: ({ signal }) => fetchInvoiceTotals(filters, signal),
+    enabled: false,
+  })
+}
+
 export function useInvoices(filters: InvoiceFilters) {
   return useQuery({
     queryKey: ['invoices', filters],

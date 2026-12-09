@@ -9,15 +9,16 @@ export interface LiveEvent {
 }
 
 /**
- * What each hub message does to the cached server state (SPEC §7.3). KPIs arrive complete and replace the cache;
- * invoice deltas refetch the grid for now — step 2.4 applies them as AG Grid transactions instead.
+ * What each hub message does to the cached server state (SPEC §7.3). KPIs arrive complete and replace the cache.
+ * Invoice rows are applied to an open grid as transactions (the invoice feed, step 2.4); here the cached invoice
+ * lists are only marked stale, so a later visit reloads them instead of showing rows from before the change.
  */
 export const liveHandlers = {
   KpisChanged(client: QueryClient, dashboard: Dashboard) {
     client.setQueryData(['dashboard'], dashboard)
   },
   InvoicesChanged(client: QueryClient, message: InvoicesChangedMessage): LiveEvent {
-    void client.invalidateQueries({ queryKey: ['invoices'] })
+    void client.invalidateQueries({ queryKey: ['invoices'], refetchType: 'none' })
     void client.invalidateQueries({ queryKey: ['fx-exposure'] }) // cash and open items moved
     return { description: message.description, source: message.source, receivedAt: Date.now() }
   },
