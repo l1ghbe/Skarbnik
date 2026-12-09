@@ -146,7 +146,8 @@ jobs:
           done
           echo "HTTP ${code}: $(cat body.txt 2>/dev/null)"
           test "$code" = "200"
-          grep -qx Healthy body.txt
+          # Degraded = only FX rates are stale (NBP unreachable for 2+ business days); still ready.
+          grep -qxE 'Healthy|Degraded' body.txt
 
       - name: Gateway serves the SPA
         run: curl -fsS http://127.0.0.1:8080/ | grep -q '<div id="root">'
@@ -175,7 +176,7 @@ jobs:
             "SELECT rolsuper OR rolcreatedb OR rolcreaterole FROM pg_roles WHERE rolname = 'skarbnik_app'" | tee app_role.txt
           test "$(tr -d '[:space:]' < app_role.txt)" = "f"
 
-      - name: Migrations applied, demo data seeded; the app role can read data but not change the schema
+      - name: Migrations applied, demo data and FX rates loaded; the app role can read data but not change the schema
         run: |
           compose="docker compose -f deploy/docker-compose.yml"
           $compose logs --no-color migrator
@@ -190,6 +191,9 @@ jobs:
           echo "demo invoices: ${invoices}"
           test "${invoices}" -ge 1800
           test "${invoices}" -le 2200
+          rates=$(as_app "SELECT count(*) FROM fx.fx_rates")
+          echo "fx rates: ${rates}"
+          test "${rates}" -ge 800
           if as_app "CREATE TABLE corporate.should_fail (i int)" 2>/dev/null; then
             echo "::error::skarbnik_app was able to create a table"
             exit 1

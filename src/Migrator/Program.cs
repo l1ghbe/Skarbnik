@@ -1,10 +1,12 @@
 // Skarbnik migrator: a one-off job that runs before the API (AGENTS.md §5, SPEC §16 step 1.1).
-// It connects as the database owner, applies EF Core migrations, grants the app role data access,
-// re-seeds the demo data when Seed__DemoData=true (SPEC F9), and prints row counts.
+// It connects as the database owner, applies EF Core migrations of every module, grants the app role
+// data access, loads fallback FX rates if none exist, re-seeds the demo data when Seed__DemoData=true
+// (SPEC F9), and prints row counts.
 using Microsoft.EntityFrameworkCore;
 using Skarbnik.Core.Tenancy;
 using Skarbnik.Core.Time;
 using Skarbnik.Corporate.Infrastructure.Persistence;
+using Skarbnik.FxRates.Infrastructure.Persistence;
 using Skarbnik.Migrator;
 
 const string ConnectionVariable = "ConnectionStrings__Migrator";
@@ -30,6 +32,18 @@ await corporate.Database.MigrateAsync(ct);
 
 await DatabaseGrants.GrantDataAccessAsync(corporate, CorporateDbContext.Schema, ct);
 Console.WriteLine($"corporate: data access granted to {DatabaseGrants.AppRole}");
+
+var fxOptions = new DbContextOptionsBuilder<FxRatesDbContext>();
+FxRatesDbContext.Configure(fxOptions, connectionString);
+await using var fx = new FxRatesDbContext(fxOptions.Options);
+
+Console.WriteLine($"fx: {(await fx.Database.GetPendingMigrationsAsync(ct)).Count()} pending migration(s)");
+await fx.Database.MigrateAsync(ct);
+await DatabaseGrants.GrantDataAccessAsync(fx, FxRatesDbContext.Schema, ct);
+var seededRates = await FxRatesSnapshotSeeder.SeedIfEmptyAsync(fx, FxRatesSnapshotSeeder.DefaultPath, DateTimeOffset.UtcNow, ct);
+Console.WriteLine(
+    $"fx: {seededRates} fallback rate(s) loaded; rows={await fx.Rates.CountAsync(ct)}, " +
+    $"newest table={await fx.Rates.MaxAsync(r => (DateOnly?)r.EffectiveDate, ct):yyyy-MM-dd}");
 
 if (string.Equals(Environment.GetEnvironmentVariable(SeedVariable), "true", StringComparison.OrdinalIgnoreCase))
 {

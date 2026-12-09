@@ -16,7 +16,8 @@ COPY src/Modules/ src/Modules/
 RUN dotnet publish src/Api/Skarbnik.Api.csproj -c Release --no-restore -o /app
 
 # Chiseled = no shell, no package manager, non-root user by default (SPEC §11).
-FROM mcr.microsoft.com/dotnet/aspnet:10.0-noble-chiseled AS runtime
+# "-extra" adds tzdata (Europe/Warsaw business date, SPEC §6.1) and ICU.
+FROM mcr.microsoft.com/dotnet/aspnet:10.0-noble-chiseled-extra AS runtime
 WORKDIR /app
 COPY --from=build /app .
 USER $APP_UID

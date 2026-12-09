@@ -1,0 +1,4879 @@
+{
+ "source": "NBP table A mid rates, https://api.nbp.pl (public data), snapshot taken 2026-12-09",
+ "from": "2025-05-01",
+ "to": "2026-12-08",
+ "rates": [
+  {
+   "currency": "EUR",
+   "mid": 4.2750,
+   "table": "084/A/NBP/2025",
+   "date": "2025-05-02"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.7722,
+   "table": "084/A/NBP/2025",
+   "date": "2025-05-02"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.2760,
+   "table": "085/A/NBP/2025",
+   "date": "2025-05-05"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.7752,
+   "table": "085/A/NBP/2025",
+   "date": "2025-05-05"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.2806,
+   "table": "086/A/NBP/2025",
+   "date": "2025-05-06"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.7789,
+   "table": "086/A/NBP/2025",
+   "date": "2025-05-06"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.2757,
+   "table": "087/A/NBP/2025",
+   "date": "2025-05-07"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.7642,
+   "table": "087/A/NBP/2025",
+   "date": "2025-05-07"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.2714,
+   "table": "088/A/NBP/2025",
+   "date": "2025-05-08"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.7840,
+   "table": "088/A/NBP/2025",
+   "date": "2025-05-08"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.2414,
+   "table": "089/A/NBP/2025",
+   "date": "2025-05-09"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.7681,
+   "table": "089/A/NBP/2025",
+   "date": "2025-05-09"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.2337,
+   "table": "090/A/NBP/2025",
+   "date": "2025-05-12"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.8011,
+   "table": "090/A/NBP/2025",
+   "date": "2025-05-12"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.2525,
+   "table": "091/A/NBP/2025",
+   "date": "2025-05-13"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.8266,
+   "table": "091/A/NBP/2025",
+   "date": "2025-05-13"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.2455,
+   "table": "092/A/NBP/2025",
+   "date": "2025-05-14"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.7775,
+   "table": "092/A/NBP/2025",
+   "date": "2025-05-14"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.2378,
+   "table": "093/A/NBP/2025",
+   "date": "2025-05-15"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.7804,
+   "table": "093/A/NBP/2025",
+   "date": "2025-05-15"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.2392,
+   "table": "094/A/NBP/2025",
+   "date": "2025-05-16"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.7853,
+   "table": "094/A/NBP/2025",
+   "date": "2025-05-16"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.2785,
+   "table": "095/A/NBP/2025",
+   "date": "2025-05-19"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.8004,
+   "table": "095/A/NBP/2025",
+   "date": "2025-05-19"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.2497,
+   "table": "096/A/NBP/2025",
+   "date": "2025-05-20"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.7747,
+   "table": "096/A/NBP/2025",
+   "date": "2025-05-20"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.2403,
+   "table": "097/A/NBP/2025",
+   "date": "2025-05-21"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.7452,
+   "table": "097/A/NBP/2025",
+   "date": "2025-05-21"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.2447,
+   "table": "098/A/NBP/2025",
+   "date": "2025-05-22"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.7559,
+   "table": "098/A/NBP/2025",
+   "date": "2025-05-22"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.2541,
+   "table": "099/A/NBP/2025",
+   "date": "2025-05-23"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.7506,
+   "table": "099/A/NBP/2025",
+   "date": "2025-05-23"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.2514,
+   "table": "100/A/NBP/2025",
+   "date": "2025-05-26"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.7344,
+   "table": "100/A/NBP/2025",
+   "date": "2025-05-26"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.2479,
+   "table": "101/A/NBP/2025",
+   "date": "2025-05-27"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.7430,
+   "table": "101/A/NBP/2025",
+   "date": "2025-05-27"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.2447,
+   "table": "102/A/NBP/2025",
+   "date": "2025-05-28"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.7456,
+   "table": "102/A/NBP/2025",
+   "date": "2025-05-28"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.2369,
+   "table": "103/A/NBP/2025",
+   "date": "2025-05-29"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.7588,
+   "table": "103/A/NBP/2025",
+   "date": "2025-05-29"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.2507,
+   "table": "104/A/NBP/2025",
+   "date": "2025-05-30"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.7537,
+   "table": "104/A/NBP/2025",
+   "date": "2025-05-30"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.2578,
+   "table": "105/A/NBP/2025",
+   "date": "2025-06-02"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.7282,
+   "table": "105/A/NBP/2025",
+   "date": "2025-06-02"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.2721,
+   "table": "106/A/NBP/2025",
+   "date": "2025-06-03"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.7437,
+   "table": "106/A/NBP/2025",
+   "date": "2025-06-03"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.2778,
+   "table": "107/A/NBP/2025",
+   "date": "2025-06-04"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.7525,
+   "table": "107/A/NBP/2025",
+   "date": "2025-06-04"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.2791,
+   "table": "108/A/NBP/2025",
+   "date": "2025-06-05"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.7495,
+   "table": "108/A/NBP/2025",
+   "date": "2025-06-05"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.2881,
+   "table": "109/A/NBP/2025",
+   "date": "2025-06-06"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.7565,
+   "table": "109/A/NBP/2025",
+   "date": "2025-06-06"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.2772,
+   "table": "110/A/NBP/2025",
+   "date": "2025-06-09"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.7427,
+   "table": "110/A/NBP/2025",
+   "date": "2025-06-09"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.2611,
+   "table": "111/A/NBP/2025",
+   "date": "2025-06-10"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.7352,
+   "table": "111/A/NBP/2025",
+   "date": "2025-06-10"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.2643,
+   "table": "112/A/NBP/2025",
+   "date": "2025-06-11"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.7306,
+   "table": "112/A/NBP/2025",
+   "date": "2025-06-11"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.2631,
+   "table": "113/A/NBP/2025",
+   "date": "2025-06-12"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.6929,
+   "table": "113/A/NBP/2025",
+   "date": "2025-06-12"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.2720,
+   "table": "114/A/NBP/2025",
+   "date": "2025-06-13"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.7056,
+   "table": "114/A/NBP/2025",
+   "date": "2025-06-13"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.2612,
+   "table": "115/A/NBP/2025",
+   "date": "2025-06-16"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.6804,
+   "table": "115/A/NBP/2025",
+   "date": "2025-06-16"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.2750,
+   "table": "116/A/NBP/2025",
+   "date": "2025-06-17"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.7005,
+   "table": "116/A/NBP/2025",
+   "date": "2025-06-17"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.2717,
+   "table": "117/A/NBP/2025",
+   "date": "2025-06-18"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.7137,
+   "table": "117/A/NBP/2025",
+   "date": "2025-06-18"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.2709,
+   "table": "118/A/NBP/2025",
+   "date": "2025-06-20"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.7067,
+   "table": "118/A/NBP/2025",
+   "date": "2025-06-20"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.2727,
+   "table": "119/A/NBP/2025",
+   "date": "2025-06-23"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.7212,
+   "table": "119/A/NBP/2025",
+   "date": "2025-06-23"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.2604,
+   "table": "120/A/NBP/2025",
+   "date": "2025-06-24"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.6753,
+   "table": "120/A/NBP/2025",
+   "date": "2025-06-24"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.2479,
+   "table": "121/A/NBP/2025",
+   "date": "2025-06-25"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.6590,
+   "table": "121/A/NBP/2025",
+   "date": "2025-06-25"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.2479,
+   "table": "122/A/NBP/2025",
+   "date": "2025-06-26"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.6222,
+   "table": "122/A/NBP/2025",
+   "date": "2025-06-26"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.2362,
+   "table": "123/A/NBP/2025",
+   "date": "2025-06-27"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.6177,
+   "table": "123/A/NBP/2025",
+   "date": "2025-06-27"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.2419,
+   "table": "124/A/NBP/2025",
+   "date": "2025-06-30"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.6164,
+   "table": "124/A/NBP/2025",
+   "date": "2025-06-30"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.2415,
+   "table": "125/A/NBP/2025",
+   "date": "2025-07-01"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.5930,
+   "table": "125/A/NBP/2025",
+   "date": "2025-07-01"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.2500,
+   "table": "126/A/NBP/2025",
+   "date": "2025-07-02"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.6090,
+   "table": "126/A/NBP/2025",
+   "date": "2025-07-02"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.2634,
+   "table": "127/A/NBP/2025",
+   "date": "2025-07-03"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.6137,
+   "table": "127/A/NBP/2025",
+   "date": "2025-07-03"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.2515,
+   "table": "128/A/NBP/2025",
+   "date": "2025-07-04"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.6108,
+   "table": "128/A/NBP/2025",
+   "date": "2025-07-04"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.2524,
+   "table": "129/A/NBP/2025",
+   "date": "2025-07-07"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.6269,
+   "table": "129/A/NBP/2025",
+   "date": "2025-07-07"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.2455,
+   "table": "130/A/NBP/2025",
+   "date": "2025-07-08"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.6135,
+   "table": "130/A/NBP/2025",
+   "date": "2025-07-08"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.2399,
+   "table": "131/A/NBP/2025",
+   "date": "2025-07-09"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.6198,
+   "table": "131/A/NBP/2025",
+   "date": "2025-07-09"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.2464,
+   "table": "132/A/NBP/2025",
+   "date": "2025-07-10"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.6209,
+   "table": "132/A/NBP/2025",
+   "date": "2025-07-10"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.2563,
+   "table": "133/A/NBP/2025",
+   "date": "2025-07-11"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.6432,
+   "table": "133/A/NBP/2025",
+   "date": "2025-07-11"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.2614,
+   "table": "134/A/NBP/2025",
+   "date": "2025-07-14"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.6475,
+   "table": "134/A/NBP/2025",
+   "date": "2025-07-14"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.2538,
+   "table": "135/A/NBP/2025",
+   "date": "2025-07-15"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.6396,
+   "table": "135/A/NBP/2025",
+   "date": "2025-07-15"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.2585,
+   "table": "136/A/NBP/2025",
+   "date": "2025-07-16"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.6631,
+   "table": "136/A/NBP/2025",
+   "date": "2025-07-16"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.2559,
+   "table": "137/A/NBP/2025",
+   "date": "2025-07-17"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.6686,
+   "table": "137/A/NBP/2025",
+   "date": "2025-07-17"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.2509,
+   "table": "138/A/NBP/2025",
+   "date": "2025-07-18"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.6535,
+   "table": "138/A/NBP/2025",
+   "date": "2025-07-18"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.2445,
+   "table": "139/A/NBP/2025",
+   "date": "2025-07-21"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.6455,
+   "table": "139/A/NBP/2025",
+   "date": "2025-07-21"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.2531,
+   "table": "140/A/NBP/2025",
+   "date": "2025-07-22"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.6353,
+   "table": "140/A/NBP/2025",
+   "date": "2025-07-22"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.2544,
+   "table": "141/A/NBP/2025",
+   "date": "2025-07-23"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.6260,
+   "table": "141/A/NBP/2025",
+   "date": "2025-07-23"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.2514,
+   "table": "142/A/NBP/2025",
+   "date": "2025-07-24"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.6158,
+   "table": "142/A/NBP/2025",
+   "date": "2025-07-24"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.2544,
+   "table": "143/A/NBP/2025",
+   "date": "2025-07-25"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.6228,
+   "table": "143/A/NBP/2025",
+   "date": "2025-07-25"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.2565,
+   "table": "144/A/NBP/2025",
+   "date": "2025-07-28"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.6446,
+   "table": "144/A/NBP/2025",
+   "date": "2025-07-28"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.2737,
+   "table": "145/A/NBP/2025",
+   "date": "2025-07-29"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.6941,
+   "table": "145/A/NBP/2025",
+   "date": "2025-07-29"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.2732,
+   "table": "146/A/NBP/2025",
+   "date": "2025-07-30"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.6981,
+   "table": "146/A/NBP/2025",
+   "date": "2025-07-30"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.2661,
+   "table": "147/A/NBP/2025",
+   "date": "2025-07-31"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.7257,
+   "table": "147/A/NBP/2025",
+   "date": "2025-07-31"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.2813,
+   "table": "148/A/NBP/2025",
+   "date": "2025-08-01"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.7536,
+   "table": "148/A/NBP/2025",
+   "date": "2025-08-01"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.2734,
+   "table": "149/A/NBP/2025",
+   "date": "2025-08-04"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.6977,
+   "table": "149/A/NBP/2025",
+   "date": "2025-08-04"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.2763,
+   "table": "150/A/NBP/2025",
+   "date": "2025-08-05"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.7066,
+   "table": "150/A/NBP/2025",
+   "date": "2025-08-05"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.2820,
+   "table": "151/A/NBP/2025",
+   "date": "2025-08-06"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.6994,
+   "table": "151/A/NBP/2025",
+   "date": "2025-08-06"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.2618,
+   "table": "152/A/NBP/2025",
+   "date": "2025-08-07"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.6477,
+   "table": "152/A/NBP/2025",
+   "date": "2025-08-07"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.2566,
+   "table": "153/A/NBP/2025",
+   "date": "2025-08-08"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.6577,
+   "table": "153/A/NBP/2025",
+   "date": "2025-08-08"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.2533,
+   "table": "154/A/NBP/2025",
+   "date": "2025-08-11"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.6495,
+   "table": "154/A/NBP/2025",
+   "date": "2025-08-11"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.2626,
+   "table": "155/A/NBP/2025",
+   "date": "2025-08-12"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.6702,
+   "table": "155/A/NBP/2025",
+   "date": "2025-08-12"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.2586,
+   "table": "156/A/NBP/2025",
+   "date": "2025-08-13"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.6353,
+   "table": "156/A/NBP/2025",
+   "date": "2025-08-13"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.2639,
+   "table": "157/A/NBP/2025",
+   "date": "2025-08-14"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.6542,
+   "table": "157/A/NBP/2025",
+   "date": "2025-08-14"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.2558,
+   "table": "158/A/NBP/2025",
+   "date": "2025-08-18"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.6434,
+   "table": "158/A/NBP/2025",
+   "date": "2025-08-18"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.2420,
+   "table": "159/A/NBP/2025",
+   "date": "2025-08-19"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.6332,
+   "table": "159/A/NBP/2025",
+   "date": "2025-08-19"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.2524,
+   "table": "160/A/NBP/2025",
+   "date": "2025-08-20"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.6540,
+   "table": "160/A/NBP/2025",
+   "date": "2025-08-20"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.2521,
+   "table": "161/A/NBP/2025",
+   "date": "2025-08-21"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.6483,
+   "table": "161/A/NBP/2025",
+   "date": "2025-08-21"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.2670,
+   "table": "162/A/NBP/2025",
+   "date": "2025-08-22"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.6786,
+   "table": "162/A/NBP/2025",
+   "date": "2025-08-22"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.2627,
+   "table": "163/A/NBP/2025",
+   "date": "2025-08-25"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.6421,
+   "table": "163/A/NBP/2025",
+   "date": "2025-08-25"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.2657,
+   "table": "164/A/NBP/2025",
+   "date": "2025-08-26"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.6716,
+   "table": "164/A/NBP/2025",
+   "date": "2025-08-26"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.2639,
+   "table": "165/A/NBP/2025",
+   "date": "2025-08-27"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.6793,
+   "table": "165/A/NBP/2025",
+   "date": "2025-08-27"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.2681,
+   "table": "166/A/NBP/2025",
+   "date": "2025-08-28"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.6658,
+   "table": "166/A/NBP/2025",
+   "date": "2025-08-28"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.2684,
+   "table": "167/A/NBP/2025",
+   "date": "2025-08-29"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.6559,
+   "table": "167/A/NBP/2025",
+   "date": "2025-08-29"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.2574,
+   "table": "168/A/NBP/2025",
+   "date": "2025-09-01"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.6278,
+   "table": "168/A/NBP/2025",
+   "date": "2025-09-01"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.2651,
+   "table": "169/A/NBP/2025",
+   "date": "2025-09-02"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.6626,
+   "table": "169/A/NBP/2025",
+   "date": "2025-09-02"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.2589,
+   "table": "170/A/NBP/2025",
+   "date": "2025-09-03"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.6538,
+   "table": "170/A/NBP/2025",
+   "date": "2025-09-03"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.2553,
+   "table": "171/A/NBP/2025",
+   "date": "2025-09-04"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.6501,
+   "table": "171/A/NBP/2025",
+   "date": "2025-09-04"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.2476,
+   "table": "172/A/NBP/2025",
+   "date": "2025-09-05"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.6357,
+   "table": "172/A/NBP/2025",
+   "date": "2025-09-05"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.2484,
+   "table": "173/A/NBP/2025",
+   "date": "2025-09-08"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.6214,
+   "table": "173/A/NBP/2025",
+   "date": "2025-09-08"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.2540,
+   "table": "174/A/NBP/2025",
+   "date": "2025-09-09"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.6173,
+   "table": "174/A/NBP/2025",
+   "date": "2025-09-09"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.2604,
+   "table": "175/A/NBP/2025",
+   "date": "2025-09-10"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.6414,
+   "table": "175/A/NBP/2025",
+   "date": "2025-09-10"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.2626,
+   "table": "176/A/NBP/2025",
+   "date": "2025-09-11"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.6459,
+   "table": "176/A/NBP/2025",
+   "date": "2025-09-11"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.2593,
+   "table": "177/A/NBP/2025",
+   "date": "2025-09-12"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.6350,
+   "table": "177/A/NBP/2025",
+   "date": "2025-09-12"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.2476,
+   "table": "178/A/NBP/2025",
+   "date": "2025-09-15"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.6188,
+   "table": "178/A/NBP/2025",
+   "date": "2025-09-15"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.2504,
+   "table": "179/A/NBP/2025",
+   "date": "2025-09-16"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.6034,
+   "table": "179/A/NBP/2025",
+   "date": "2025-09-16"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.2559,
+   "table": "180/A/NBP/2025",
+   "date": "2025-09-17"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.5919,
+   "table": "180/A/NBP/2025",
+   "date": "2025-09-17"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.2564,
+   "table": "181/A/NBP/2025",
+   "date": "2025-09-18"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.5986,
+   "table": "181/A/NBP/2025",
+   "date": "2025-09-18"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.2666,
+   "table": "182/A/NBP/2025",
+   "date": "2025-09-19"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.6278,
+   "table": "182/A/NBP/2025",
+   "date": "2025-09-19"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.2645,
+   "table": "183/A/NBP/2025",
+   "date": "2025-09-22"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.6255,
+   "table": "183/A/NBP/2025",
+   "date": "2025-09-22"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.2552,
+   "table": "184/A/NBP/2025",
+   "date": "2025-09-23"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.6050,
+   "table": "184/A/NBP/2025",
+   "date": "2025-09-23"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.2676,
+   "table": "185/A/NBP/2025",
+   "date": "2025-09-24"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.6254,
+   "table": "185/A/NBP/2025",
+   "date": "2025-09-24"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.2619,
+   "table": "186/A/NBP/2025",
+   "date": "2025-09-25"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.6295,
+   "table": "186/A/NBP/2025",
+   "date": "2025-09-25"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.2668,
+   "table": "187/A/NBP/2025",
+   "date": "2025-09-26"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.6528,
+   "table": "187/A/NBP/2025",
+   "date": "2025-09-26"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.2688,
+   "table": "188/A/NBP/2025",
+   "date": "2025-09-29"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.6411,
+   "table": "188/A/NBP/2025",
+   "date": "2025-09-29"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.2692,
+   "table": "189/A/NBP/2025",
+   "date": "2025-09-30"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.6315,
+   "table": "189/A/NBP/2025",
+   "date": "2025-09-30"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.2586,
+   "table": "190/A/NBP/2025",
+   "date": "2025-10-01"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.6245,
+   "table": "190/A/NBP/2025",
+   "date": "2025-10-01"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.2560,
+   "table": "191/A/NBP/2025",
+   "date": "2025-10-02"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.6210,
+   "table": "191/A/NBP/2025",
+   "date": "2025-10-02"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.2559,
+   "table": "192/A/NBP/2025",
+   "date": "2025-10-03"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.6253,
+   "table": "192/A/NBP/2025",
+   "date": "2025-10-03"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.2521,
+   "table": "193/A/NBP/2025",
+   "date": "2025-10-06"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.6446,
+   "table": "193/A/NBP/2025",
+   "date": "2025-10-06"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.2559,
+   "table": "194/A/NBP/2025",
+   "date": "2025-10-07"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.6481,
+   "table": "194/A/NBP/2025",
+   "date": "2025-10-07"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.2533,
+   "table": "195/A/NBP/2025",
+   "date": "2025-10-08"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.6619,
+   "table": "195/A/NBP/2025",
+   "date": "2025-10-08"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.2569,
+   "table": "196/A/NBP/2025",
+   "date": "2025-10-09"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.6659,
+   "table": "196/A/NBP/2025",
+   "date": "2025-10-09"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.2583,
+   "table": "197/A/NBP/2025",
+   "date": "2025-10-10"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.6778,
+   "table": "197/A/NBP/2025",
+   "date": "2025-10-10"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.2592,
+   "table": "198/A/NBP/2025",
+   "date": "2025-10-13"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.6763,
+   "table": "198/A/NBP/2025",
+   "date": "2025-10-13"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.2645,
+   "table": "199/A/NBP/2025",
+   "date": "2025-10-14"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.6897,
+   "table": "199/A/NBP/2025",
+   "date": "2025-10-14"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.2556,
+   "table": "200/A/NBP/2025",
+   "date": "2025-10-15"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.6585,
+   "table": "200/A/NBP/2025",
+   "date": "2025-10-15"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.2517,
+   "table": "201/A/NBP/2025",
+   "date": "2025-10-16"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.6467,
+   "table": "201/A/NBP/2025",
+   "date": "2025-10-16"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.2565,
+   "table": "202/A/NBP/2025",
+   "date": "2025-10-17"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.6388,
+   "table": "202/A/NBP/2025",
+   "date": "2025-10-17"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.2396,
+   "table": "203/A/NBP/2025",
+   "date": "2025-10-20"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.6349,
+   "table": "203/A/NBP/2025",
+   "date": "2025-10-20"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.2392,
+   "table": "204/A/NBP/2025",
+   "date": "2025-10-21"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.6479,
+   "table": "204/A/NBP/2025",
+   "date": "2025-10-21"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.2438,
+   "table": "205/A/NBP/2025",
+   "date": "2025-10-22"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.6591,
+   "table": "205/A/NBP/2025",
+   "date": "2025-10-22"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.2347,
+   "table": "206/A/NBP/2025",
+   "date": "2025-10-23"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.6519,
+   "table": "206/A/NBP/2025",
+   "date": "2025-10-23"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.2353,
+   "table": "207/A/NBP/2025",
+   "date": "2025-10-24"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.6481,
+   "table": "207/A/NBP/2025",
+   "date": "2025-10-24"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.2353,
+   "table": "208/A/NBP/2025",
+   "date": "2025-10-27"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.6395,
+   "table": "208/A/NBP/2025",
+   "date": "2025-10-27"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.2345,
+   "table": "209/A/NBP/2025",
+   "date": "2025-10-28"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.6327,
+   "table": "209/A/NBP/2025",
+   "date": "2025-10-28"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.2374,
+   "table": "210/A/NBP/2025",
+   "date": "2025-10-29"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.6399,
+   "table": "210/A/NBP/2025",
+   "date": "2025-10-29"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.2425,
+   "table": "211/A/NBP/2025",
+   "date": "2025-10-30"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.6520,
+   "table": "211/A/NBP/2025",
+   "date": "2025-10-30"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.2543,
+   "table": "212/A/NBP/2025",
+   "date": "2025-10-31"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.6751,
+   "table": "212/A/NBP/2025",
+   "date": "2025-10-31"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.2527,
+   "table": "213/A/NBP/2025",
+   "date": "2025-11-03"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.6933,
+   "table": "213/A/NBP/2025",
+   "date": "2025-11-03"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.2575,
+   "table": "214/A/NBP/2025",
+   "date": "2025-11-04"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.7019,
+   "table": "214/A/NBP/2025",
+   "date": "2025-11-04"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.2597,
+   "table": "215/A/NBP/2025",
+   "date": "2025-11-05"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.7091,
+   "table": "215/A/NBP/2025",
+   "date": "2025-11-05"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.2566,
+   "table": "216/A/NBP/2025",
+   "date": "2025-11-06"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.6971,
+   "table": "216/A/NBP/2025",
+   "date": "2025-11-06"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.2483,
+   "table": "217/A/NBP/2025",
+   "date": "2025-11-07"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.6818,
+   "table": "217/A/NBP/2025",
+   "date": "2025-11-07"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.2351,
+   "table": "218/A/NBP/2025",
+   "date": "2025-11-10"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.6610,
+   "table": "218/A/NBP/2025",
+   "date": "2025-11-10"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.2312,
+   "table": "219/A/NBP/2025",
+   "date": "2025-11-12"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.6570,
+   "table": "219/A/NBP/2025",
+   "date": "2025-11-12"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.2304,
+   "table": "220/A/NBP/2025",
+   "date": "2025-11-13"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.6417,
+   "table": "220/A/NBP/2025",
+   "date": "2025-11-13"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.2274,
+   "table": "221/A/NBP/2025",
+   "date": "2025-11-14"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.6376,
+   "table": "221/A/NBP/2025",
+   "date": "2025-11-14"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.2231,
+   "table": "222/A/NBP/2025",
+   "date": "2025-11-17"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.6400,
+   "table": "222/A/NBP/2025",
+   "date": "2025-11-17"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.2331,
+   "table": "223/A/NBP/2025",
+   "date": "2025-11-18"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.6525,
+   "table": "223/A/NBP/2025",
+   "date": "2025-11-18"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.2424,
+   "table": "224/A/NBP/2025",
+   "date": "2025-11-19"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.6656,
+   "table": "224/A/NBP/2025",
+   "date": "2025-11-19"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.2289,
+   "table": "225/A/NBP/2025",
+   "date": "2025-11-20"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.6684,
+   "table": "225/A/NBP/2025",
+   "date": "2025-11-20"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.2489,
+   "table": "226/A/NBP/2025",
+   "date": "2025-11-21"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.6868,
+   "table": "226/A/NBP/2025",
+   "date": "2025-11-21"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.2345,
+   "table": "227/A/NBP/2025",
+   "date": "2025-11-24"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.6726,
+   "table": "227/A/NBP/2025",
+   "date": "2025-11-24"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.2301,
+   "table": "228/A/NBP/2025",
+   "date": "2025-11-25"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.6675,
+   "table": "228/A/NBP/2025",
+   "date": "2025-11-25"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.2330,
+   "table": "229/A/NBP/2025",
+   "date": "2025-11-26"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.6578,
+   "table": "229/A/NBP/2025",
+   "date": "2025-11-26"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.2270,
+   "table": "230/A/NBP/2025",
+   "date": "2025-11-27"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.6510,
+   "table": "230/A/NBP/2025",
+   "date": "2025-11-27"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.2369,
+   "table": "231/A/NBP/2025",
+   "date": "2025-11-28"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.6624,
+   "table": "231/A/NBP/2025",
+   "date": "2025-11-28"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.2286,
+   "table": "232/A/NBP/2025",
+   "date": "2025-12-01"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.6383,
+   "table": "232/A/NBP/2025",
+   "date": "2025-12-01"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.2390,
+   "table": "233/A/NBP/2025",
+   "date": "2025-12-02"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.6512,
+   "table": "233/A/NBP/2025",
+   "date": "2025-12-02"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.2312,
+   "table": "234/A/NBP/2025",
+   "date": "2025-12-03"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.6333,
+   "table": "234/A/NBP/2025",
+   "date": "2025-12-03"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.2299,
+   "table": "235/A/NBP/2025",
+   "date": "2025-12-04"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.6221,
+   "table": "235/A/NBP/2025",
+   "date": "2025-12-04"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.2321,
+   "table": "236/A/NBP/2025",
+   "date": "2025-12-05"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.6313,
+   "table": "236/A/NBP/2025",
+   "date": "2025-12-05"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.2289,
+   "table": "237/A/NBP/2025",
+   "date": "2025-12-08"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.6300,
+   "table": "237/A/NBP/2025",
+   "date": "2025-12-08"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.2340,
+   "table": "238/A/NBP/2025",
+   "date": "2025-12-09"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.6336,
+   "table": "238/A/NBP/2025",
+   "date": "2025-12-09"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.2274,
+   "table": "239/A/NBP/2025",
+   "date": "2025-12-10"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.6329,
+   "table": "239/A/NBP/2025",
+   "date": "2025-12-10"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.2284,
+   "table": "240/A/NBP/2025",
+   "date": "2025-12-11"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.6132,
+   "table": "240/A/NBP/2025",
+   "date": "2025-12-11"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.2271,
+   "table": "241/A/NBP/2025",
+   "date": "2025-12-12"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.6027,
+   "table": "241/A/NBP/2025",
+   "date": "2025-12-12"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.2192,
+   "table": "242/A/NBP/2025",
+   "date": "2025-12-15"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.5928,
+   "table": "242/A/NBP/2025",
+   "date": "2025-12-15"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.2239,
+   "table": "243/A/NBP/2025",
+   "date": "2025-12-16"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.5930,
+   "table": "243/A/NBP/2025",
+   "date": "2025-12-16"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.2149,
+   "table": "244/A/NBP/2025",
+   "date": "2025-12-17"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.5976,
+   "table": "244/A/NBP/2025",
+   "date": "2025-12-17"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.2076,
+   "table": "245/A/NBP/2025",
+   "date": "2025-12-18"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.5893,
+   "table": "245/A/NBP/2025",
+   "date": "2025-12-18"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.2094,
+   "table": "246/A/NBP/2025",
+   "date": "2025-12-19"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.5941,
+   "table": "246/A/NBP/2025",
+   "date": "2025-12-19"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.2115,
+   "table": "247/A/NBP/2025",
+   "date": "2025-12-22"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.5904,
+   "table": "247/A/NBP/2025",
+   "date": "2025-12-22"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.2274,
+   "table": "248/A/NBP/2025",
+   "date": "2025-12-23"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.5848,
+   "table": "248/A/NBP/2025",
+   "date": "2025-12-23"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.2274,
+   "table": "249/A/NBP/2025",
+   "date": "2025-12-29"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.5898,
+   "table": "249/A/NBP/2025",
+   "date": "2025-12-29"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.2293,
+   "table": "250/A/NBP/2025",
+   "date": "2025-12-30"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.5936,
+   "table": "250/A/NBP/2025",
+   "date": "2025-12-30"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.2267,
+   "table": "251/A/NBP/2025",
+   "date": "2025-12-31"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.6016,
+   "table": "251/A/NBP/2025",
+   "date": "2025-12-31"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.2156,
+   "table": "001/A/NBP/2026",
+   "date": "2026-01-02"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.5963,
+   "table": "001/A/NBP/2026",
+   "date": "2026-01-02"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.2110,
+   "table": "002/A/NBP/2026",
+   "date": "2026-01-05"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.6045,
+   "table": "002/A/NBP/2026",
+   "date": "2026-01-05"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.2105,
+   "table": "003/A/NBP/2026",
+   "date": "2026-01-07"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.6035,
+   "table": "003/A/NBP/2026",
+   "date": "2026-01-07"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.2119,
+   "table": "004/A/NBP/2026",
+   "date": "2026-01-08"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.6070,
+   "table": "004/A/NBP/2026",
+   "date": "2026-01-08"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.2127,
+   "table": "005/A/NBP/2026",
+   "date": "2026-01-09"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.6184,
+   "table": "005/A/NBP/2026",
+   "date": "2026-01-09"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.2097,
+   "table": "006/A/NBP/2026",
+   "date": "2026-01-12"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.6037,
+   "table": "006/A/NBP/2026",
+   "date": "2026-01-12"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.2116,
+   "table": "007/A/NBP/2026",
+   "date": "2026-01-13"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.6083,
+   "table": "007/A/NBP/2026",
+   "date": "2026-01-13"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.2110,
+   "table": "008/A/NBP/2026",
+   "date": "2026-01-14"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.6140,
+   "table": "008/A/NBP/2026",
+   "date": "2026-01-14"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.2068,
+   "table": "009/A/NBP/2026",
+   "date": "2026-01-15"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.6153,
+   "table": "009/A/NBP/2026",
+   "date": "2026-01-15"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.2192,
+   "table": "010/A/NBP/2026",
+   "date": "2026-01-16"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.6346,
+   "table": "010/A/NBP/2026",
+   "date": "2026-01-16"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.2231,
+   "table": "011/A/NBP/2026",
+   "date": "2026-01-19"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.6331,
+   "table": "011/A/NBP/2026",
+   "date": "2026-01-19"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.2279,
+   "table": "012/A/NBP/2026",
+   "date": "2026-01-20"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.6054,
+   "table": "012/A/NBP/2026",
+   "date": "2026-01-20"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.2271,
+   "table": "013/A/NBP/2026",
+   "date": "2026-01-21"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.6118,
+   "table": "013/A/NBP/2026",
+   "date": "2026-01-21"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.2128,
+   "table": "014/A/NBP/2026",
+   "date": "2026-01-22"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.6028,
+   "table": "014/A/NBP/2026",
+   "date": "2026-01-22"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.2050,
+   "table": "015/A/NBP/2026",
+   "date": "2026-01-23"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.5831,
+   "table": "015/A/NBP/2026",
+   "date": "2026-01-23"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.2118,
+   "table": "016/A/NBP/2026",
+   "date": "2026-01-26"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.5499,
+   "table": "016/A/NBP/2026",
+   "date": "2026-01-26"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.2032,
+   "table": "017/A/NBP/2026",
+   "date": "2026-01-27"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.5354,
+   "table": "017/A/NBP/2026",
+   "date": "2026-01-27"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.2009,
+   "table": "018/A/NBP/2026",
+   "date": "2026-01-28"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.5045,
+   "table": "018/A/NBP/2026",
+   "date": "2026-01-28"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.2072,
+   "table": "019/A/NBP/2026",
+   "date": "2026-01-29"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.5189,
+   "table": "019/A/NBP/2026",
+   "date": "2026-01-29"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.2131,
+   "table": "020/A/NBP/2026",
+   "date": "2026-01-30"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.5379,
+   "table": "020/A/NBP/2026",
+   "date": "2026-01-30"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.2106,
+   "table": "021/A/NBP/2026",
+   "date": "2026-02-02"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.5495,
+   "table": "021/A/NBP/2026",
+   "date": "2026-02-02"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.2198,
+   "table": "022/A/NBP/2026",
+   "date": "2026-02-03"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.5785,
+   "table": "022/A/NBP/2026",
+   "date": "2026-02-03"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.2241,
+   "table": "023/A/NBP/2026",
+   "date": "2026-02-04"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.5755,
+   "table": "023/A/NBP/2026",
+   "date": "2026-02-04"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.2175,
+   "table": "024/A/NBP/2026",
+   "date": "2026-02-05"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.5799,
+   "table": "024/A/NBP/2026",
+   "date": "2026-02-05"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.2155,
+   "table": "025/A/NBP/2026",
+   "date": "2026-02-06"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.5749,
+   "table": "025/A/NBP/2026",
+   "date": "2026-02-06"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.2142,
+   "table": "026/A/NBP/2026",
+   "date": "2026-02-09"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.5527,
+   "table": "026/A/NBP/2026",
+   "date": "2026-02-09"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.2148,
+   "table": "027/A/NBP/2026",
+   "date": "2026-02-10"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.5377,
+   "table": "027/A/NBP/2026",
+   "date": "2026-02-10"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.2174,
+   "table": "028/A/NBP/2026",
+   "date": "2026-02-11"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.5387,
+   "table": "028/A/NBP/2026",
+   "date": "2026-02-11"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.2131,
+   "table": "029/A/NBP/2026",
+   "date": "2026-02-12"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.5441,
+   "table": "029/A/NBP/2026",
+   "date": "2026-02-12"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.2140,
+   "table": "030/A/NBP/2026",
+   "date": "2026-02-13"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.5528,
+   "table": "030/A/NBP/2026",
+   "date": "2026-02-13"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.2080,
+   "table": "031/A/NBP/2026",
+   "date": "2026-02-16"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.5467,
+   "table": "031/A/NBP/2026",
+   "date": "2026-02-16"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.2182,
+   "table": "032/A/NBP/2026",
+   "date": "2026-02-17"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.5607,
+   "table": "032/A/NBP/2026",
+   "date": "2026-02-17"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.2148,
+   "table": "033/A/NBP/2026",
+   "date": "2026-02-18"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.5610,
+   "table": "033/A/NBP/2026",
+   "date": "2026-02-18"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.2220,
+   "table": "034/A/NBP/2026",
+   "date": "2026-02-19"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.5780,
+   "table": "034/A/NBP/2026",
+   "date": "2026-02-19"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.2241,
+   "table": "035/A/NBP/2026",
+   "date": "2026-02-20"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.5898,
+   "table": "035/A/NBP/2026",
+   "date": "2026-02-20"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.2173,
+   "table": "036/A/NBP/2026",
+   "date": "2026-02-23"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.5737,
+   "table": "036/A/NBP/2026",
+   "date": "2026-02-23"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.2193,
+   "table": "037/A/NBP/2026",
+   "date": "2026-02-24"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.5793,
+   "table": "037/A/NBP/2026",
+   "date": "2026-02-24"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.2183,
+   "table": "038/A/NBP/2026",
+   "date": "2026-02-25"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.5785,
+   "table": "038/A/NBP/2026",
+   "date": "2026-02-25"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.2224,
+   "table": "039/A/NBP/2026",
+   "date": "2026-02-26"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.5792,
+   "table": "039/A/NBP/2026",
+   "date": "2026-02-26"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.2233,
+   "table": "040/A/NBP/2026",
+   "date": "2026-02-27"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.5804,
+   "table": "040/A/NBP/2026",
+   "date": "2026-02-27"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.2304,
+   "table": "041/A/NBP/2026",
+   "date": "2026-03-02"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.6056,
+   "table": "041/A/NBP/2026",
+   "date": "2026-03-02"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.2732,
+   "table": "042/A/NBP/2026",
+   "date": "2026-03-03"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.6820,
+   "table": "042/A/NBP/2026",
+   "date": "2026-03-03"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.2685,
+   "table": "043/A/NBP/2026",
+   "date": "2026-03-04"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.6770,
+   "table": "043/A/NBP/2026",
+   "date": "2026-03-04"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.2739,
+   "table": "044/A/NBP/2026",
+   "date": "2026-03-05"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.6771,
+   "table": "044/A/NBP/2026",
+   "date": "2026-03-05"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.2782,
+   "table": "045/A/NBP/2026",
+   "date": "2026-03-06"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.6962,
+   "table": "045/A/NBP/2026",
+   "date": "2026-03-06"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.2836,
+   "table": "046/A/NBP/2026",
+   "date": "2026-03-09"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.7075,
+   "table": "046/A/NBP/2026",
+   "date": "2026-03-09"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.2555,
+   "table": "047/A/NBP/2026",
+   "date": "2026-03-10"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.6523,
+   "table": "047/A/NBP/2026",
+   "date": "2026-03-10"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.2740,
+   "table": "048/A/NBP/2026",
+   "date": "2026-03-11"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.6870,
+   "table": "048/A/NBP/2026",
+   "date": "2026-03-11"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.2629,
+   "table": "049/A/NBP/2026",
+   "date": "2026-03-12"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.6878,
+   "table": "049/A/NBP/2026",
+   "date": "2026-03-12"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.2693,
+   "table": "050/A/NBP/2026",
+   "date": "2026-03-13"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.7277,
+   "table": "050/A/NBP/2026",
+   "date": "2026-03-13"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.2694,
+   "table": "051/A/NBP/2026",
+   "date": "2026-03-16"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.7287,
+   "table": "051/A/NBP/2026",
+   "date": "2026-03-16"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.2666,
+   "table": "052/A/NBP/2026",
+   "date": "2026-03-17"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.7046,
+   "table": "052/A/NBP/2026",
+   "date": "2026-03-17"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.2613,
+   "table": "053/A/NBP/2026",
+   "date": "2026-03-18"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.6930,
+   "table": "053/A/NBP/2026",
+   "date": "2026-03-18"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.2782,
+   "table": "054/A/NBP/2026",
+   "date": "2026-03-19"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.7270,
+   "table": "054/A/NBP/2026",
+   "date": "2026-03-19"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.2768,
+   "table": "055/A/NBP/2026",
+   "date": "2026-03-20"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.7032,
+   "table": "055/A/NBP/2026",
+   "date": "2026-03-20"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.2867,
+   "table": "056/A/NBP/2026",
+   "date": "2026-03-23"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.7292,
+   "table": "056/A/NBP/2026",
+   "date": "2026-03-23"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.2728,
+   "table": "057/A/NBP/2026",
+   "date": "2026-03-24"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.6850,
+   "table": "057/A/NBP/2026",
+   "date": "2026-03-24"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.2692,
+   "table": "058/A/NBP/2026",
+   "date": "2026-03-25"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.6803,
+   "table": "058/A/NBP/2026",
+   "date": "2026-03-25"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.2710,
+   "table": "059/A/NBP/2026",
+   "date": "2026-03-26"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.6948,
+   "table": "059/A/NBP/2026",
+   "date": "2026-03-26"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.2858,
+   "table": "060/A/NBP/2026",
+   "date": "2026-03-27"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.7206,
+   "table": "060/A/NBP/2026",
+   "date": "2026-03-27"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.2832,
+   "table": "061/A/NBP/2026",
+   "date": "2026-03-30"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.7257,
+   "table": "061/A/NBP/2026",
+   "date": "2026-03-30"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.2894,
+   "table": "062/A/NBP/2026",
+   "date": "2026-03-31"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.7408,
+   "table": "062/A/NBP/2026",
+   "date": "2026-03-31"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.2874,
+   "table": "063/A/NBP/2026",
+   "date": "2026-04-01"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.6972,
+   "table": "063/A/NBP/2026",
+   "date": "2026-04-01"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.2869,
+   "table": "064/A/NBP/2026",
+   "date": "2026-04-02"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.7195,
+   "table": "064/A/NBP/2026",
+   "date": "2026-04-02"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.2776,
+   "table": "065/A/NBP/2026",
+   "date": "2026-04-03"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.7058,
+   "table": "065/A/NBP/2026",
+   "date": "2026-04-03"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.2694,
+   "table": "066/A/NBP/2026",
+   "date": "2026-04-07"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.6888,
+   "table": "066/A/NBP/2026",
+   "date": "2026-04-07"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.2623,
+   "table": "067/A/NBP/2026",
+   "date": "2026-04-08"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.6489,
+   "table": "067/A/NBP/2026",
+   "date": "2026-04-08"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.2610,
+   "table": "068/A/NBP/2026",
+   "date": "2026-04-09"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.6506,
+   "table": "068/A/NBP/2026",
+   "date": "2026-04-09"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.2534,
+   "table": "069/A/NBP/2026",
+   "date": "2026-04-10"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.6396,
+   "table": "069/A/NBP/2026",
+   "date": "2026-04-10"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.2507,
+   "table": "070/A/NBP/2026",
+   "date": "2026-04-13"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.6374,
+   "table": "070/A/NBP/2026",
+   "date": "2026-04-13"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.2436,
+   "table": "071/A/NBP/2026",
+   "date": "2026-04-14"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.6015,
+   "table": "071/A/NBP/2026",
+   "date": "2026-04-14"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.2370,
+   "table": "072/A/NBP/2026",
+   "date": "2026-04-15"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.5939,
+   "table": "072/A/NBP/2026",
+   "date": "2026-04-15"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.2411,
+   "table": "073/A/NBP/2026",
+   "date": "2026-04-16"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.5983,
+   "table": "073/A/NBP/2026",
+   "date": "2026-04-16"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.2355,
+   "table": "074/A/NBP/2026",
+   "date": "2026-04-17"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.5912,
+   "table": "074/A/NBP/2026",
+   "date": "2026-04-17"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.2346,
+   "table": "075/A/NBP/2026",
+   "date": "2026-04-20"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.6005,
+   "table": "075/A/NBP/2026",
+   "date": "2026-04-20"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.2320,
+   "table": "076/A/NBP/2026",
+   "date": "2026-04-21"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.5970,
+   "table": "076/A/NBP/2026",
+   "date": "2026-04-21"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.2408,
+   "table": "077/A/NBP/2026",
+   "date": "2026-04-22"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.6080,
+   "table": "077/A/NBP/2026",
+   "date": "2026-04-22"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.2501,
+   "table": "078/A/NBP/2026",
+   "date": "2026-04-23"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.6321,
+   "table": "078/A/NBP/2026",
+   "date": "2026-04-23"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.2428,
+   "table": "079/A/NBP/2026",
+   "date": "2026-04-24"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.6294,
+   "table": "079/A/NBP/2026",
+   "date": "2026-04-24"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.2445,
+   "table": "080/A/NBP/2026",
+   "date": "2026-04-27"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.6130,
+   "table": "080/A/NBP/2026",
+   "date": "2026-04-27"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.2470,
+   "table": "081/A/NBP/2026",
+   "date": "2026-04-28"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.6293,
+   "table": "081/A/NBP/2026",
+   "date": "2026-04-28"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.2537,
+   "table": "082/A/NBP/2026",
+   "date": "2026-04-29"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.6356,
+   "table": "082/A/NBP/2026",
+   "date": "2026-04-29"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.2589,
+   "table": "083/A/NBP/2026",
+   "date": "2026-04-30"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.6460,
+   "table": "083/A/NBP/2026",
+   "date": "2026-04-30"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.2544,
+   "table": "084/A/NBP/2026",
+   "date": "2026-05-04"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.6303,
+   "table": "084/A/NBP/2026",
+   "date": "2026-05-04"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.2551,
+   "table": "085/A/NBP/2026",
+   "date": "2026-05-05"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.6403,
+   "table": "085/A/NBP/2026",
+   "date": "2026-05-05"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.2351,
+   "table": "086/A/NBP/2026",
+   "date": "2026-05-06"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.6005,
+   "table": "086/A/NBP/2026",
+   "date": "2026-05-06"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.2286,
+   "table": "087/A/NBP/2026",
+   "date": "2026-05-07"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.5921,
+   "table": "087/A/NBP/2026",
+   "date": "2026-05-07"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.2284,
+   "table": "088/A/NBP/2026",
+   "date": "2026-05-08"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.5947,
+   "table": "088/A/NBP/2026",
+   "date": "2026-05-08"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.2386,
+   "table": "089/A/NBP/2026",
+   "date": "2026-05-11"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.6007,
+   "table": "089/A/NBP/2026",
+   "date": "2026-05-11"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.2478,
+   "table": "090/A/NBP/2026",
+   "date": "2026-05-12"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.6167,
+   "table": "090/A/NBP/2026",
+   "date": "2026-05-12"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.2524,
+   "table": "091/A/NBP/2026",
+   "date": "2026-05-13"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.6336,
+   "table": "091/A/NBP/2026",
+   "date": "2026-05-13"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.2401,
+   "table": "092/A/NBP/2026",
+   "date": "2026-05-14"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.6205,
+   "table": "092/A/NBP/2026",
+   "date": "2026-05-14"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.2489,
+   "table": "093/A/NBP/2026",
+   "date": "2026-05-15"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.6525,
+   "table": "093/A/NBP/2026",
+   "date": "2026-05-15"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.2434,
+   "table": "094/A/NBP/2026",
+   "date": "2026-05-18"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.6451,
+   "table": "094/A/NBP/2026",
+   "date": "2026-05-18"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.2389,
+   "table": "095/A/NBP/2026",
+   "date": "2026-05-19"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.6467,
+   "table": "095/A/NBP/2026",
+   "date": "2026-05-19"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.2546,
+   "table": "096/A/NBP/2026",
+   "date": "2026-05-20"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.6709,
+   "table": "096/A/NBP/2026",
+   "date": "2026-05-20"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.2460,
+   "table": "097/A/NBP/2026",
+   "date": "2026-05-21"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.6529,
+   "table": "097/A/NBP/2026",
+   "date": "2026-05-21"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.2453,
+   "table": "098/A/NBP/2026",
+   "date": "2026-05-22"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.6571,
+   "table": "098/A/NBP/2026",
+   "date": "2026-05-22"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.2352,
+   "table": "099/A/NBP/2026",
+   "date": "2026-05-25"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.6374,
+   "table": "099/A/NBP/2026",
+   "date": "2026-05-25"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.2352,
+   "table": "100/A/NBP/2026",
+   "date": "2026-05-26"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.6394,
+   "table": "100/A/NBP/2026",
+   "date": "2026-05-26"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.2393,
+   "table": "101/A/NBP/2026",
+   "date": "2026-05-27"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.6404,
+   "table": "101/A/NBP/2026",
+   "date": "2026-05-27"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.2355,
+   "table": "102/A/NBP/2026",
+   "date": "2026-05-28"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.6463,
+   "table": "102/A/NBP/2026",
+   "date": "2026-05-28"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.2322,
+   "table": "103/A/NBP/2026",
+   "date": "2026-05-29"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.6395,
+   "table": "103/A/NBP/2026",
+   "date": "2026-05-29"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.2341,
+   "table": "104/A/NBP/2026",
+   "date": "2026-06-01"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.6319,
+   "table": "104/A/NBP/2026",
+   "date": "2026-06-01"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.2334,
+   "table": "105/A/NBP/2026",
+   "date": "2026-06-02"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.6358,
+   "table": "105/A/NBP/2026",
+   "date": "2026-06-02"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.2433,
+   "table": "106/A/NBP/2026",
+   "date": "2026-06-03"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.6553,
+   "table": "106/A/NBP/2026",
+   "date": "2026-06-03"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.2348,
+   "table": "107/A/NBP/2026",
+   "date": "2026-06-05"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.6392,
+   "table": "107/A/NBP/2026",
+   "date": "2026-06-05"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.2462,
+   "table": "108/A/NBP/2026",
+   "date": "2026-06-08"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.6898,
+   "table": "108/A/NBP/2026",
+   "date": "2026-06-08"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.2359,
+   "table": "109/A/NBP/2026",
+   "date": "2026-06-09"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.6671,
+   "table": "109/A/NBP/2026",
+   "date": "2026-06-09"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.2481,
+   "table": "110/A/NBP/2026",
+   "date": "2026-06-10"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.6767,
+   "table": "110/A/NBP/2026",
+   "date": "2026-06-10"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.2530,
+   "table": "111/A/NBP/2026",
+   "date": "2026-06-11"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.6878,
+   "table": "111/A/NBP/2026",
+   "date": "2026-06-11"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.2484,
+   "table": "112/A/NBP/2026",
+   "date": "2026-06-12"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.6697,
+   "table": "112/A/NBP/2026",
+   "date": "2026-06-12"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.2447,
+   "table": "113/A/NBP/2026",
+   "date": "2026-06-15"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.6588,
+   "table": "113/A/NBP/2026",
+   "date": "2026-06-15"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.2462,
+   "table": "114/A/NBP/2026",
+   "date": "2026-06-16"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.6589,
+   "table": "114/A/NBP/2026",
+   "date": "2026-06-16"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.2396,
+   "table": "115/A/NBP/2026",
+   "date": "2026-06-17"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.6542,
+   "table": "115/A/NBP/2026",
+   "date": "2026-06-17"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.2568,
+   "table": "116/A/NBP/2026",
+   "date": "2026-06-18"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.7072,
+   "table": "116/A/NBP/2026",
+   "date": "2026-06-18"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.2604,
+   "table": "117/A/NBP/2026",
+   "date": "2026-06-19"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.7162,
+   "table": "117/A/NBP/2026",
+   "date": "2026-06-19"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.2693,
+   "table": "118/A/NBP/2026",
+   "date": "2026-06-22"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.7282,
+   "table": "118/A/NBP/2026",
+   "date": "2026-06-22"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.2842,
+   "table": "119/A/NBP/2026",
+   "date": "2026-06-23"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.7554,
+   "table": "119/A/NBP/2026",
+   "date": "2026-06-23"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.2864,
+   "table": "120/A/NBP/2026",
+   "date": "2026-06-24"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.7756,
+   "table": "120/A/NBP/2026",
+   "date": "2026-06-24"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.2878,
+   "table": "121/A/NBP/2026",
+   "date": "2026-06-25"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.7720,
+   "table": "121/A/NBP/2026",
+   "date": "2026-06-25"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.2869,
+   "table": "122/A/NBP/2026",
+   "date": "2026-06-26"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.7599,
+   "table": "122/A/NBP/2026",
+   "date": "2026-06-26"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.2890,
+   "table": "123/A/NBP/2026",
+   "date": "2026-06-29"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.7636,
+   "table": "123/A/NBP/2026",
+   "date": "2026-06-29"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.2963,
+   "table": "124/A/NBP/2026",
+   "date": "2026-06-30"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.7708,
+   "table": "124/A/NBP/2026",
+   "date": "2026-06-30"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.2976,
+   "table": "125/A/NBP/2026",
+   "date": "2026-07-01"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.7708,
+   "table": "125/A/NBP/2026",
+   "date": "2026-07-01"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.2905,
+   "table": "126/A/NBP/2026",
+   "date": "2026-07-02"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.7568,
+   "table": "126/A/NBP/2026",
+   "date": "2026-07-02"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.2857,
+   "table": "127/A/NBP/2026",
+   "date": "2026-07-03"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.7420,
+   "table": "127/A/NBP/2026",
+   "date": "2026-07-03"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.2872,
+   "table": "128/A/NBP/2026",
+   "date": "2026-07-06"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.7540,
+   "table": "128/A/NBP/2026",
+   "date": "2026-07-06"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.2938,
+   "table": "129/A/NBP/2026",
+   "date": "2026-07-07"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.7573,
+   "table": "129/A/NBP/2026",
+   "date": "2026-07-07"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.3080,
+   "table": "130/A/NBP/2026",
+   "date": "2026-07-08"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.7755,
+   "table": "130/A/NBP/2026",
+   "date": "2026-07-08"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.3069,
+   "table": "131/A/NBP/2026",
+   "date": "2026-07-09"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.7692,
+   "table": "131/A/NBP/2026",
+   "date": "2026-07-09"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.3465,
+   "table": "132/A/NBP/2026",
+   "date": "2026-07-10"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.8025,
+   "table": "132/A/NBP/2026",
+   "date": "2026-07-10"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.3281,
+   "table": "133/A/NBP/2026",
+   "date": "2026-07-13"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.7846,
+   "table": "133/A/NBP/2026",
+   "date": "2026-07-13"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.3407,
+   "table": "134/A/NBP/2026",
+   "date": "2026-07-14"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.8076,
+   "table": "134/A/NBP/2026",
+   "date": "2026-07-14"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.3275,
+   "table": "135/A/NBP/2026",
+   "date": "2026-07-15"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.7879,
+   "table": "135/A/NBP/2026",
+   "date": "2026-07-15"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.3262,
+   "table": "136/A/NBP/2026",
+   "date": "2026-07-16"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.7731,
+   "table": "136/A/NBP/2026",
+   "date": "2026-07-16"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.3420,
+   "table": "137/A/NBP/2026",
+   "date": "2026-07-17"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.7951,
+   "table": "137/A/NBP/2026",
+   "date": "2026-07-17"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.3359,
+   "table": "138/A/NBP/2026",
+   "date": "2026-07-20"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.7906,
+   "table": "138/A/NBP/2026",
+   "date": "2026-07-20"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.3268,
+   "table": "139/A/NBP/2026",
+   "date": "2026-07-21"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.7885,
+   "table": "139/A/NBP/2026",
+   "date": "2026-07-21"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.3295,
+   "table": "140/A/NBP/2026",
+   "date": "2026-07-22"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.7945,
+   "table": "140/A/NBP/2026",
+   "date": "2026-07-22"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.3298,
+   "table": "141/A/NBP/2026",
+   "date": "2026-07-23"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.7946,
+   "table": "141/A/NBP/2026",
+   "date": "2026-07-23"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.3257,
+   "table": "142/A/NBP/2026",
+   "date": "2026-07-24"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.8000,
+   "table": "142/A/NBP/2026",
+   "date": "2026-07-24"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.3139,
+   "table": "143/A/NBP/2026",
+   "date": "2026-07-27"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.7835,
+   "table": "143/A/NBP/2026",
+   "date": "2026-07-27"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.3242,
+   "table": "144/A/NBP/2026",
+   "date": "2026-07-28"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.8023,
+   "table": "144/A/NBP/2026",
+   "date": "2026-07-28"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.3263,
+   "table": "145/A/NBP/2026",
+   "date": "2026-07-29"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.7962,
+   "table": "145/A/NBP/2026",
+   "date": "2026-07-29"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.3097,
+   "table": "146/A/NBP/2026",
+   "date": "2026-07-30"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.7644,
+   "table": "146/A/NBP/2026",
+   "date": "2026-07-30"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.3128,
+   "table": "147/A/NBP/2026",
+   "date": "2026-07-31"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.7425,
+   "table": "147/A/NBP/2026",
+   "date": "2026-07-31"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.3013,
+   "table": "148/A/NBP/2026",
+   "date": "2026-08-03"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.7330,
+   "table": "148/A/NBP/2026",
+   "date": "2026-08-03"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.3118,
+   "table": "149/A/NBP/2026",
+   "date": "2026-08-04"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.7468,
+   "table": "149/A/NBP/2026",
+   "date": "2026-08-04"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.3050,
+   "table": "150/A/NBP/2026",
+   "date": "2026-08-05"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.7320,
+   "table": "150/A/NBP/2026",
+   "date": "2026-08-05"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.2982,
+   "table": "151/A/NBP/2026",
+   "date": "2026-08-06"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.7236,
+   "table": "151/A/NBP/2026",
+   "date": "2026-08-06"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.3010,
+   "table": "152/A/NBP/2026",
+   "date": "2026-08-07"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.7324,
+   "table": "152/A/NBP/2026",
+   "date": "2026-08-07"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.3037,
+   "table": "153/A/NBP/2026",
+   "date": "2026-08-10"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.7226,
+   "table": "153/A/NBP/2026",
+   "date": "2026-08-10"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.2996,
+   "table": "154/A/NBP/2026",
+   "date": "2026-08-11"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.7270,
+   "table": "154/A/NBP/2026",
+   "date": "2026-08-11"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.3033,
+   "table": "155/A/NBP/2026",
+   "date": "2026-08-12"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.7300,
+   "table": "155/A/NBP/2026",
+   "date": "2026-08-12"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.3058,
+   "table": "156/A/NBP/2026",
+   "date": "2026-08-13"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.7362,
+   "table": "156/A/NBP/2026",
+   "date": "2026-08-13"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.3100,
+   "table": "157/A/NBP/2026",
+   "date": "2026-08-14"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.7300,
+   "table": "157/A/NBP/2026",
+   "date": "2026-08-14"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.3075,
+   "table": "158/A/NBP/2026",
+   "date": "2026-08-17"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.7137,
+   "table": "158/A/NBP/2026",
+   "date": "2026-08-17"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.3189,
+   "table": "159/A/NBP/2026",
+   "date": "2026-08-18"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.7307,
+   "table": "159/A/NBP/2026",
+   "date": "2026-08-18"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.3267,
+   "table": "160/A/NBP/2026",
+   "date": "2026-08-19"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.7306,
+   "table": "160/A/NBP/2026",
+   "date": "2026-08-19"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.3165,
+   "table": "161/A/NBP/2026",
+   "date": "2026-08-20"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.6896,
+   "table": "161/A/NBP/2026",
+   "date": "2026-08-20"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.3122,
+   "table": "162/A/NBP/2026",
+   "date": "2026-08-21"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.6839,
+   "table": "162/A/NBP/2026",
+   "date": "2026-08-21"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.3124,
+   "table": "163/A/NBP/2026",
+   "date": "2026-08-24"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.6973,
+   "table": "163/A/NBP/2026",
+   "date": "2026-08-24"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.3046,
+   "table": "164/A/NBP/2026",
+   "date": "2026-08-25"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.6894,
+   "table": "164/A/NBP/2026",
+   "date": "2026-08-25"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.3014,
+   "table": "165/A/NBP/2026",
+   "date": "2026-08-26"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.6852,
+   "table": "165/A/NBP/2026",
+   "date": "2026-08-26"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.3274,
+   "table": "166/A/NBP/2026",
+   "date": "2026-08-27"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.7151,
+   "table": "166/A/NBP/2026",
+   "date": "2026-08-27"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.3328,
+   "table": "167/A/NBP/2026",
+   "date": "2026-08-28"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.7209,
+   "table": "167/A/NBP/2026",
+   "date": "2026-08-28"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.3264,
+   "table": "168/A/NBP/2026",
+   "date": "2026-08-31"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.7314,
+   "table": "168/A/NBP/2026",
+   "date": "2026-08-31"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.3328,
+   "table": "169/A/NBP/2026",
+   "date": "2026-09-01"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.7371,
+   "table": "169/A/NBP/2026",
+   "date": "2026-09-01"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.3311,
+   "table": "170/A/NBP/2026",
+   "date": "2026-09-02"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.7423,
+   "table": "170/A/NBP/2026",
+   "date": "2026-09-02"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.3211,
+   "table": "171/A/NBP/2026",
+   "date": "2026-09-03"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.7224,
+   "table": "171/A/NBP/2026",
+   "date": "2026-09-03"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.3179,
+   "table": "172/A/NBP/2026",
+   "date": "2026-09-04"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.7145,
+   "table": "172/A/NBP/2026",
+   "date": "2026-09-04"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.3100,
+   "table": "173/A/NBP/2026",
+   "date": "2026-09-07"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.7085,
+   "table": "173/A/NBP/2026",
+   "date": "2026-09-07"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.3155,
+   "table": "174/A/NBP/2026",
+   "date": "2026-09-08"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.7167,
+   "table": "174/A/NBP/2026",
+   "date": "2026-09-08"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.3171,
+   "table": "175/A/NBP/2026",
+   "date": "2026-09-09"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.7111,
+   "table": "175/A/NBP/2026",
+   "date": "2026-09-09"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.3180,
+   "table": "176/A/NBP/2026",
+   "date": "2026-09-10"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.7103,
+   "table": "176/A/NBP/2026",
+   "date": "2026-09-10"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.3228,
+   "table": "177/A/NBP/2026",
+   "date": "2026-09-11"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.7267,
+   "table": "177/A/NBP/2026",
+   "date": "2026-09-11"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.3391,
+   "table": "178/A/NBP/2026",
+   "date": "2026-09-14"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.7607,
+   "table": "178/A/NBP/2026",
+   "date": "2026-09-14"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.3445,
+   "table": "179/A/NBP/2026",
+   "date": "2026-09-15"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.7667,
+   "table": "179/A/NBP/2026",
+   "date": "2026-09-15"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.3435,
+   "table": "180/A/NBP/2026",
+   "date": "2026-09-16"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.7639,
+   "table": "180/A/NBP/2026",
+   "date": "2026-09-16"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.3632,
+   "table": "181/A/NBP/2026",
+   "date": "2026-09-17"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.8030,
+   "table": "181/A/NBP/2026",
+   "date": "2026-09-17"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.3633,
+   "table": "182/A/NBP/2026",
+   "date": "2026-09-18"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.7998,
+   "table": "182/A/NBP/2026",
+   "date": "2026-09-18"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.3545,
+   "table": "183/A/NBP/2026",
+   "date": "2026-09-21"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.7931,
+   "table": "183/A/NBP/2026",
+   "date": "2026-09-21"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.3463,
+   "table": "184/A/NBP/2026",
+   "date": "2026-09-22"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.7934,
+   "table": "184/A/NBP/2026",
+   "date": "2026-09-22"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.3588,
+   "table": "185/A/NBP/2026",
+   "date": "2026-09-23"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.8175,
+   "table": "185/A/NBP/2026",
+   "date": "2026-09-23"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.3900,
+   "table": "186/A/NBP/2026",
+   "date": "2026-09-24"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.8570,
+   "table": "186/A/NBP/2026",
+   "date": "2026-09-24"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.3750,
+   "table": "187/A/NBP/2026",
+   "date": "2026-09-25"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.8404,
+   "table": "187/A/NBP/2026",
+   "date": "2026-09-25"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.3769,
+   "table": "188/A/NBP/2026",
+   "date": "2026-09-28"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.8478,
+   "table": "188/A/NBP/2026",
+   "date": "2026-09-28"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.3728,
+   "table": "189/A/NBP/2026",
+   "date": "2026-09-29"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.8537,
+   "table": "189/A/NBP/2026",
+   "date": "2026-09-29"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.3672,
+   "table": "190/A/NBP/2026",
+   "date": "2026-09-30"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.8449,
+   "table": "190/A/NBP/2026",
+   "date": "2026-09-30"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.3770,
+   "table": "191/A/NBP/2026",
+   "date": "2026-10-01"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.8762,
+   "table": "191/A/NBP/2026",
+   "date": "2026-10-01"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.3745,
+   "table": "192/A/NBP/2026",
+   "date": "2026-10-02"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.8881,
+   "table": "192/A/NBP/2026",
+   "date": "2026-10-02"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.3855,
+   "table": "193/A/NBP/2026",
+   "date": "2026-10-05"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.9116,
+   "table": "193/A/NBP/2026",
+   "date": "2026-10-05"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.3699,
+   "table": "194/A/NBP/2026",
+   "date": "2026-10-06"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.8868,
+   "table": "194/A/NBP/2026",
+   "date": "2026-10-06"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.3797,
+   "table": "195/A/NBP/2026",
+   "date": "2026-10-07"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.9111,
+   "table": "195/A/NBP/2026",
+   "date": "2026-10-07"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.3789,
+   "table": "196/A/NBP/2026",
+   "date": "2026-10-08"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.9132,
+   "table": "196/A/NBP/2026",
+   "date": "2026-10-08"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.3775,
+   "table": "197/A/NBP/2026",
+   "date": "2026-10-09"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.9022,
+   "table": "197/A/NBP/2026",
+   "date": "2026-10-09"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.3889,
+   "table": "198/A/NBP/2026",
+   "date": "2026-10-12"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.9211,
+   "table": "198/A/NBP/2026",
+   "date": "2026-10-12"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.3806,
+   "table": "199/A/NBP/2026",
+   "date": "2026-10-13"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.9177,
+   "table": "199/A/NBP/2026",
+   "date": "2026-10-13"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.3706,
+   "table": "200/A/NBP/2026",
+   "date": "2026-10-14"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.9042,
+   "table": "200/A/NBP/2026",
+   "date": "2026-10-14"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.3691,
+   "table": "201/A/NBP/2026",
+   "date": "2026-10-15"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.8952,
+   "table": "201/A/NBP/2026",
+   "date": "2026-10-15"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.3661,
+   "table": "202/A/NBP/2026",
+   "date": "2026-10-16"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.8827,
+   "table": "202/A/NBP/2026",
+   "date": "2026-10-16"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.3702,
+   "table": "203/A/NBP/2026",
+   "date": "2026-10-19"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.8974,
+   "table": "203/A/NBP/2026",
+   "date": "2026-10-19"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.3716,
+   "table": "204/A/NBP/2026",
+   "date": "2026-10-20"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.8959,
+   "table": "204/A/NBP/2026",
+   "date": "2026-10-20"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.3641,
+   "table": "205/A/NBP/2026",
+   "date": "2026-10-21"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.8889,
+   "table": "205/A/NBP/2026",
+   "date": "2026-10-21"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.3685,
+   "table": "206/A/NBP/2026",
+   "date": "2026-10-22"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.8886,
+   "table": "206/A/NBP/2026",
+   "date": "2026-10-22"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.3917,
+   "table": "207/A/NBP/2026",
+   "date": "2026-10-23"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.9247,
+   "table": "207/A/NBP/2026",
+   "date": "2026-10-23"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.4026,
+   "table": "208/A/NBP/2026",
+   "date": "2026-10-26"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.9293,
+   "table": "208/A/NBP/2026",
+   "date": "2026-10-26"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.4056,
+   "table": "209/A/NBP/2026",
+   "date": "2026-10-27"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.9542,
+   "table": "209/A/NBP/2026",
+   "date": "2026-10-27"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.4090,
+   "table": "210/A/NBP/2026",
+   "date": "2026-10-28"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.9624,
+   "table": "210/A/NBP/2026",
+   "date": "2026-10-28"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.3951,
+   "table": "211/A/NBP/2026",
+   "date": "2026-10-29"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.9473,
+   "table": "211/A/NBP/2026",
+   "date": "2026-10-29"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.3955,
+   "table": "212/A/NBP/2026",
+   "date": "2026-10-30"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.9251,
+   "table": "212/A/NBP/2026",
+   "date": "2026-10-30"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.4185,
+   "table": "213/A/NBP/2026",
+   "date": "2026-11-02"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.9389,
+   "table": "213/A/NBP/2026",
+   "date": "2026-11-02"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.4233,
+   "table": "214/A/NBP/2026",
+   "date": "2026-11-03"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.9526,
+   "table": "214/A/NBP/2026",
+   "date": "2026-11-03"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.4014,
+   "table": "215/A/NBP/2026",
+   "date": "2026-11-04"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.9097,
+   "table": "215/A/NBP/2026",
+   "date": "2026-11-04"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.3916,
+   "table": "216/A/NBP/2026",
+   "date": "2026-11-05"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.9101,
+   "table": "216/A/NBP/2026",
+   "date": "2026-11-05"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.3925,
+   "table": "217/A/NBP/2026",
+   "date": "2026-11-06"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.9321,
+   "table": "217/A/NBP/2026",
+   "date": "2026-11-06"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.3873,
+   "table": "218/A/NBP/2026",
+   "date": "2026-11-09"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.9199,
+   "table": "218/A/NBP/2026",
+   "date": "2026-11-09"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.3895,
+   "table": "219/A/NBP/2026",
+   "date": "2026-11-10"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.9099,
+   "table": "219/A/NBP/2026",
+   "date": "2026-11-10"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.4018,
+   "table": "220/A/NBP/2026",
+   "date": "2026-11-12"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.9676,
+   "table": "220/A/NBP/2026",
+   "date": "2026-11-12"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.4070,
+   "table": "221/A/NBP/2026",
+   "date": "2026-11-13"
+  },
+  {
+   "currency": "USD",
+   "mid": 3.9852,
+   "table": "221/A/NBP/2026",
+   "date": "2026-11-13"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.4048,
+   "table": "222/A/NBP/2026",
+   "date": "2026-11-16"
+  },
+  {
+   "currency": "USD",
+   "mid": 4.0007,
+   "table": "222/A/NBP/2026",
+   "date": "2026-11-16"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.4032,
+   "table": "223/A/NBP/2026",
+   "date": "2026-11-17"
+  },
+  {
+   "currency": "USD",
+   "mid": 4.0022,
+   "table": "223/A/NBP/2026",
+   "date": "2026-11-17"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.4089,
+   "table": "224/A/NBP/2026",
+   "date": "2026-11-18"
+  },
+  {
+   "currency": "USD",
+   "mid": 4.0170,
+   "table": "224/A/NBP/2026",
+   "date": "2026-11-18"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.4165,
+   "table": "225/A/NBP/2026",
+   "date": "2026-11-19"
+  },
+  {
+   "currency": "USD",
+   "mid": 4.0176,
+   "table": "225/A/NBP/2026",
+   "date": "2026-11-19"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.4559,
+   "table": "226/A/NBP/2026",
+   "date": "2026-11-20"
+  },
+  {
+   "currency": "USD",
+   "mid": 4.0613,
+   "table": "226/A/NBP/2026",
+   "date": "2026-11-20"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.4556,
+   "table": "227/A/NBP/2026",
+   "date": "2026-11-23"
+  },
+  {
+   "currency": "USD",
+   "mid": 4.0601,
+   "table": "227/A/NBP/2026",
+   "date": "2026-11-23"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.4633,
+   "table": "228/A/NBP/2026",
+   "date": "2026-11-24"
+  },
+  {
+   "currency": "USD",
+   "mid": 4.0819,
+   "table": "228/A/NBP/2026",
+   "date": "2026-11-24"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.4809,
+   "table": "229/A/NBP/2026",
+   "date": "2026-11-25"
+  },
+  {
+   "currency": "USD",
+   "mid": 4.0966,
+   "table": "229/A/NBP/2026",
+   "date": "2026-11-25"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.4802,
+   "table": "230/A/NBP/2026",
+   "date": "2026-11-26"
+  },
+  {
+   "currency": "USD",
+   "mid": 4.0835,
+   "table": "230/A/NBP/2026",
+   "date": "2026-11-26"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.4673,
+   "table": "231/A/NBP/2026",
+   "date": "2026-11-27"
+  },
+  {
+   "currency": "USD",
+   "mid": 4.0754,
+   "table": "231/A/NBP/2026",
+   "date": "2026-11-27"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.4732,
+   "table": "232/A/NBP/2026",
+   "date": "2026-11-30"
+  },
+  {
+   "currency": "USD",
+   "mid": 4.1031,
+   "table": "232/A/NBP/2026",
+   "date": "2026-11-30"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.4522,
+   "table": "233/A/NBP/2026",
+   "date": "2026-12-01"
+  },
+  {
+   "currency": "USD",
+   "mid": 4.0779,
+   "table": "233/A/NBP/2026",
+   "date": "2026-12-01"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.4320,
+   "table": "234/A/NBP/2026",
+   "date": "2026-12-02"
+  },
+  {
+   "currency": "USD",
+   "mid": 4.0808,
+   "table": "234/A/NBP/2026",
+   "date": "2026-12-02"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.4418,
+   "table": "235/A/NBP/2026",
+   "date": "2026-12-03"
+  },
+  {
+   "currency": "USD",
+   "mid": 4.1002,
+   "table": "235/A/NBP/2026",
+   "date": "2026-12-03"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.4490,
+   "table": "236/A/NBP/2026",
+   "date": "2026-12-04"
+  },
+  {
+   "currency": "USD",
+   "mid": 4.1175,
+   "table": "236/A/NBP/2026",
+   "date": "2026-12-04"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.4395,
+   "table": "237/A/NBP/2026",
+   "date": "2026-12-07"
+  },
+  {
+   "currency": "USD",
+   "mid": 4.0919,
+   "table": "237/A/NBP/2026",
+   "date": "2026-12-07"
+  },
+  {
+   "currency": "EUR",
+   "mid": 4.4382,
+   "table": "238/A/NBP/2026",
+   "date": "2026-12-08"
+  },
+  {
+   "currency": "USD",
+   "mid": 4.0913,
+   "table": "238/A/NBP/2026",
+   "date": "2026-12-08"
+  }
+ ]
+}

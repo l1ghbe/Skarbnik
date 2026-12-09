@@ -1,0 +1,39 @@
+using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Hosting;
+using Microsoft.Extensions.Logging;
+using Microsoft.Extensions.Options;
+
+namespace Skarbnik.FxRates.Application;
+
+/// <summary>
+/// Hosted worker inside the API (ADR-001): syncs on start, then every <see cref="FxRatesOptions.PollInterval"/>.
+/// Each run gets its own DI scope, so the DbContext and the HTTP client are fresh every time.
+/// </summary>
+internal sealed partial class FxRatesWorker(
+    IServiceScopeFactory scopes,
+    TimeProvider time,
+    IOptions<FxRatesOptions> options,
+    ILogger<FxRatesWorker> logger) : BackgroundService
+{
+    protected override async Task ExecuteAsync(CancellationToken stoppingToken)
+    {
+        using var timer = new PeriodicTimer(options.Value.PollInterval, time);
+        do
+        {
+            try
+            {
+                await using var scope = scopes.CreateAsyncScope();
+                await scope.ServiceProvider.GetRequiredService<FxRatesSync>().RunOnceAsync(stoppingToken);
+            }
+            catch (Exception ex) when (!stoppingToken.IsCancellationRequested)
+            {
+                // Never let one failed run (e.g. the database restarting) stop the worker.
+                LogRunFailed(ex);
+            }
+        }
+        while (await timer.WaitForNextTickAsync(stoppingToken));
+    }
+
+    [LoggerMessage(Level = LogLevel.Error, Message = "FX rates sync run failed")]
+    private partial void LogRunFailed(Exception ex);
+}

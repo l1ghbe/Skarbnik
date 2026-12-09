@@ -1,6 +1,7 @@
 using Microsoft.AspNetCore.Diagnostics.HealthChecks;
 using Microsoft.Extensions.Diagnostics.HealthChecks;
 using Npgsql;
+using Skarbnik.FxRates;
 using StackExchange.Redis;
 
 namespace Skarbnik.Api.Health;
@@ -8,7 +9,8 @@ namespace Skarbnik.Api.Health;
 /// <summary>
 /// Health endpoints (SPEC §13):
 /// <c>/health/live</c> — the process is up (no dependencies checked);
-/// <c>/health/ready</c> — PostgreSQL and Redis are reachable. FX freshness joins in step 1.2.
+/// <c>/health/ready</c> — PostgreSQL and Redis are reachable (Unhealthy otherwise) and FX rates are
+/// fresh (Degraded otherwise, still HTTP 200).
 /// </summary>
 internal static class HealthEndpoints
 {
@@ -32,7 +34,8 @@ internal static class HealthEndpoints
 
         services.AddHealthChecks()
             .AddCheck<PostgresHealthCheck>("postgres", HealthStatus.Unhealthy, [ReadyTag], CheckTimeout)
-            .AddCheck<RedisHealthCheck>("redis", HealthStatus.Unhealthy, [ReadyTag], CheckTimeout);
+            .AddCheck<RedisHealthCheck>("redis", HealthStatus.Unhealthy, [ReadyTag], CheckTimeout)
+            .AddFxFreshnessCheck(ReadyTag);
 
         return services;
     }
@@ -48,7 +51,7 @@ internal static class HealthEndpoints
         return endpoints;
     }
 
-    private static string RequiredConnectionString(IConfiguration configuration, string name) =>
+    internal static string RequiredConnectionString(IConfiguration configuration, string name) =>
         configuration.GetConnectionString(name) is { Length: > 0 } value
             ? value
             : throw new InvalidOperationException(

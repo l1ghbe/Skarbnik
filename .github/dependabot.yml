@@ -44,9 +44,21 @@ updates:
     schedule:
       interval: weekly
     open-pull-requests-limit: 5
+    ignore:
+      # .NET images follow the SDK in global.json (.NET 10 LTS); Node stays on its LTS line.
+      - dependency-name: "dotnet/*"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "node"
+        update-types: ["version-update:semver-major"]
 
   - package-ecosystem: docker-compose
     directory: /deploy
     schedule:
       interval: weekly
     open-pull-requests-limit: 5
+    ignore:
+      # A Postgres major upgrade needs a data migration (pg_upgrade); Redis majors change behaviour. Upgrade by hand.
+      - dependency-name: "postgres"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "redis"
+        update-types: ["version-update:semver-major"]
