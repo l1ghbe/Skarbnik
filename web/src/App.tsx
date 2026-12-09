@@ -1,6 +1,9 @@
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { lazy, Suspense } from 'react'
 import { BrowserRouter, NavLink, Navigate, Route, Routes } from 'react-router'
+import { useLogout, useMe } from './features/auth/auth'
+import { LoginPage } from './features/auth/LoginPage'
+import { RequireAuth } from './features/auth/RequireAuth'
 import { DashboardPage } from './features/dashboard/DashboardPage'
 import { Loading } from './ui/Status'
 
@@ -9,26 +12,50 @@ const InvoicesPage = lazy(() => import('./features/invoices/InvoicesPage').then(
 
 const queryClient = new QueryClient({ defaultOptions: { queries: { staleTime: 30_000, retry: 1 } } })
 
+function UserMenu() {
+  const me = useMe()
+  const logout = useLogout()
+  if (!me.data) {
+    return null
+  }
+  return (
+    <span className="shell__user">
+      {me.data.displayName} <span className="badge">{me.data.role}</span>
+      <button type="button" className="link" onClick={() => { logout.mutate() }}>Sign out</button>
+    </span>
+  )
+}
+
+function Shell() {
+  return (
+    <div className="shell">
+      <nav className="shell__nav" aria-label="Main">
+        <span className="shell__brand">Skarbnik</span>
+        <NavLink to="/" end>Dashboard</NavLink>
+        <NavLink to="/invoices">Receivables &amp; payables</NavLink>
+        <UserMenu />
+      </nav>
+      <main className="shell__main">
+        <Suspense fallback={<Loading what="the page" />}>
+          <Routes>
+            <Route path="/" element={<DashboardPage />} />
+            <Route path="/invoices" element={<InvoicesPage />} />
+            <Route path="*" element={<Navigate to="/" replace />} />
+          </Routes>
+        </Suspense>
+      </main>
+    </div>
+  )
+}
+
 export function App() {
   return (
     <QueryClientProvider client={queryClient}>
       <BrowserRouter>
-        <div className="shell">
-          <nav className="shell__nav" aria-label="Main">
-            <span className="shell__brand">Skarbnik</span>
-            <NavLink to="/" end>Dashboard</NavLink>
-            <NavLink to="/invoices">Receivables &amp; payables</NavLink>
-          </nav>
-          <main className="shell__main">
-            <Suspense fallback={<Loading what="the page" />}>
-              <Routes>
-                <Route path="/" element={<DashboardPage />} />
-                <Route path="/invoices" element={<InvoicesPage />} />
-                <Route path="*" element={<Navigate to="/" replace />} />
-              </Routes>
-            </Suspense>
-          </main>
-        </div>
+        <Routes>
+          <Route path="/login" element={<LoginPage />} />
+          <Route path="*" element={<RequireAuth><Shell /></RequireAuth>} />
+        </Routes>
       </BrowserRouter>
     </QueryClientProvider>
   )

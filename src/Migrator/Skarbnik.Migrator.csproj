@@ -8,6 +8,7 @@
     <ProjectReference Include="../Modules/Core/Skarbnik.Core.csproj" />
     <ProjectReference Include="../Modules/Corporate/Skarbnik.Corporate.csproj" />
     <ProjectReference Include="../Modules/FxRates/Skarbnik.FxRates.csproj" />
+    <ProjectReference Include="../Modules/Identity/Skarbnik.Identity.csproj" />
   </ItemGroup>
 
   <ItemGroup>

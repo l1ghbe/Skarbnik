@@ -1,12 +1,13 @@
 // Skarbnik migrator: a one-off job that runs before the API (AGENTS.md §5, SPEC §16 step 1.1).
 // It connects as the database owner, applies EF Core migrations of every module, grants the app role
-// data access, loads fallback FX rates if none exist, re-seeds the demo data when Seed__DemoData=true
-// (SPEC F9), and prints row counts.
+// data access, loads fallback FX rates if none exist, creates roles and accounts (step 2.1), re-seeds the
+// demo data when Seed__DemoData=true (SPEC F9), and prints row counts.
 using Microsoft.EntityFrameworkCore;
 using Skarbnik.Core.Tenancy;
 using Skarbnik.Core.Time;
 using Skarbnik.Corporate.Infrastructure.Persistence;
 using Skarbnik.FxRates.Infrastructure.Persistence;
+using Skarbnik.Identity.Infrastructure.Persistence;
 using Skarbnik.Migrator;
 
 const string ConnectionVariable = "ConnectionStrings__Migrator";
@@ -44,6 +45,20 @@ var seededRates = await FxRatesSnapshotSeeder.SeedIfEmptyAsync(fx, FxRatesSnapsh
 Console.WriteLine(
     $"fx: {seededRates} fallback rate(s) loaded; rows={await fx.Rates.CountAsync(ct)}, " +
     $"newest table={await fx.Rates.MaxAsync(r => (DateOnly?)r.EffectiveDate, ct):yyyy-MM-dd}");
+
+var identityOptions = new DbContextOptionsBuilder<SkarbnikIdentityDbContext>();
+SkarbnikIdentityDbContext.Configure(identityOptions, connectionString);
+await using (var identity = new SkarbnikIdentityDbContext(identityOptions.Options))
+{
+    Console.WriteLine($"identity: {(await identity.Database.GetPendingMigrationsAsync(ct)).Count()} pending migration(s)");
+    await identity.Database.MigrateAsync(ct);
+    await DatabaseGrants.GrantDataAccessAsync(identity, SkarbnikIdentityDbContext.Schema, ct);
+}
+
+foreach (var account in await IdentitySeeder.SeedAsync(connectionString, ct))
+{
+    Console.WriteLine($"identity: account {account}");
+}
 
 if (string.Equals(Environment.GetEnvironmentVariable(SeedVariable), "true", StringComparison.OrdinalIgnoreCase))
 {

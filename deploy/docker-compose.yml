@@ -61,6 +61,9 @@ services:
       ConnectionStrings__Migrator: Host=postgres;Database=skarbnik;Username=skarbnik_owner;Password=${POSTGRES_PASSWORD}
       # Demo only: replace the demo tenant's data on every start (SPEC F9). Never set for real data.
       Seed__DemoData: "true"
+      # Optional staff accounts (step 2.1): created only when a password is set in deploy/.env.
+      Seed__ExecutivePassword: ${EXECUTIVE_PASSWORD:-}
+      Seed__AnalystPassword: ${ANALYST_PASSWORD:-}
     depends_on:
       postgres:
         condition: service_healthy
@@ -75,6 +78,8 @@ services:
     environment:
       ConnectionStrings__Postgres: Host=postgres;Database=skarbnik;Username=skarbnik_app;Password=${APP_DB_PASSWORD}
       ConnectionStrings__Redis: redis:6379,password=${REDIS_PASSWORD}
+      # This stack has no TLS (the production overlay adds Caddy in step 3.3 and must not set this).
+      Auth__AllowInsecureHttp: "true"
     depends_on:
       migrator:
         condition: service_completed_successfully

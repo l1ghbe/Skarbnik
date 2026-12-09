@@ -12,7 +12,8 @@ public sealed class EndpointTests(TestApi api) : IClassFixture<TestApi>
 {
     private async Task<JsonElement> GetJson(string url)
     {
-        using var response = await api.CreateClient().GetAsync(new Uri(url, UriKind.Relative), TestContext.Current.CancellationToken);
+        using var session = await api.DemoAsync(); // read endpoints: the read-only demo Viewer is enough
+        using var response = await session.GetAsync(url);
         Assert.Equal(HttpStatusCode.OK, response.StatusCode);
         Assert.Equal("application/json", response.Content.Headers.ContentType?.MediaType);
         return JsonDocument.Parse(await response.Content.ReadAsStringAsync(TestContext.Current.CancellationToken)).RootElement.Clone();
@@ -100,7 +101,8 @@ public sealed class EndpointTests(TestApi api) : IClassFixture<TestApi>
     [InlineData("status=Unknown", "status")]
     public async Task Invalid_query_is_a_400_problem_details(string query, string field)
     {
-        using var response = await api.CreateClient().GetAsync(new Uri($"/api/v1/invoices?{query}", UriKind.Relative), TestContext.Current.CancellationToken);
+        using var session = await api.DemoAsync();
+        using var response = await session.GetAsync($"/api/v1/invoices?{query}");
 
         Assert.Equal(HttpStatusCode.BadRequest, response.StatusCode);
         Assert.Equal("application/problem+json", response.Content.Headers.ContentType?.MediaType);

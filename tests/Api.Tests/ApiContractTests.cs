@@ -23,6 +23,24 @@ public sealed class ApiContractTests(TestApi api) : IClassFixture<TestApi>
         Assert.True(unprotected.Count == 0, $"Endpoints without an authorization policy: {string.Join(", ", unprotected)}");
     }
 
+    /// <summary>SPEC §11: every state-changing endpoint validates the anti-forgery token.</summary>
+    [Fact]
+    public void Every_state_changing_endpoint_requires_an_antiforgery_token()
+    {
+        _ = api.Server;
+        string[] writes = [HttpMethods.Post, HttpMethods.Put, HttpMethods.Patch, HttpMethods.Delete];
+        var endpoints = api.Services.GetRequiredService<EndpointDataSource>().Endpoints.OfType<RouteEndpoint>()
+            .Where(e => e.Metadata.GetMetadata<HttpMethodMetadata>()?.HttpMethods.Any(m => writes.Contains(m)) == true)
+            .ToList();
+
+        Assert.NotEmpty(endpoints);
+        var unprotected = endpoints
+            .Where(e => e.Metadata.GetMetadata<Skarbnik.Core.Security.RequiresAntiforgeryToken>() is null)
+            .Select(e => e.RoutePattern.RawText)
+            .ToList();
+        Assert.True(unprotected.Count == 0, $"Writes without anti-forgery: {string.Join(", ", unprotected)}");
+    }
+
     /// <summary>
     /// The committed OpenAPI document is what the frontend client is generated from (step 1.5); it must match the code.
     /// After an intended API change run: <c>UPDATE_OPENAPI=1 dotnet test --solution Skarbnik.slnx</c>.

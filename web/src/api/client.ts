@@ -1,5 +1,44 @@
-import createClient from 'openapi-fetch'
+import createClient, { type Middleware } from 'openapi-fetch'
 import type { paths } from './schema'
+
+export const antiforgeryHeader = 'X-XSRF-TOKEN'
+const antiforgeryCookie = 'XSRF-TOKEN'
+const safeMethods = new Set(['GET', 'HEAD', 'OPTIONS'])
+
+/** Fired when any API call answers 401, so the app can send the user to the login page. */
+export const unauthorizedEvent = 'skarbnik:unauthorized'
+
+export function readCookie(name: string): string | undefined {
+  const prefix = `${name}=`
+  const entry = document.cookie.split('; ').find((c) => c.startsWith(prefix))
+  return entry === undefined ? undefined : decodeURIComponent(entry.slice(prefix.length))
+}
+
+/**
+ * SPEC §11 / AGENTS §6: the session is an HttpOnly cookie the browser sends by itself; for writes we also
+ * echo the readable XSRF-TOKEN cookie in a header, which a cross-site page cannot do.
+ */
+const antiforgery: Middleware = {
+  async onRequest({ request }) {
+    if (safeMethods.has(request.method)) {
+      return request
+    }
+    if (readCookie(antiforgeryCookie) === undefined) {
+      await globalThis.fetch(new URL('/api/v1/auth/antiforgery', globalThis.location.origin))
+    }
+    const token = readCookie(antiforgeryCookie)
+    if (token !== undefined) {
+      request.headers.set(antiforgeryHeader, token)
+    }
+    return request
+  },
+  onResponse({ request, response }) {
+    if (response.status === 401 && !new URL(request.url).pathname.startsWith('/api/v1/auth/')) {
+      globalThis.dispatchEvent(new Event(unauthorizedEvent))
+    }
+    return response
+  },
+}
 
 /**
  * Typed API client. Requests go to the same origin: the gateway (or the Vite dev proxy) routes /api to
@@ -10,6 +49,7 @@ export const api = createClient<paths>({
   baseUrl: globalThis.location.origin,
   fetch: (request) => globalThis.fetch(request),
 })
+api.use(antiforgery)
 
 export class ApiError extends Error {
   readonly status: number
