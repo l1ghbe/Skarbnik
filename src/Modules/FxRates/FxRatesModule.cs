@@ -2,6 +2,7 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Diagnostics.HealthChecks;
+using Skarbnik.Core.Fx;
 using Skarbnik.FxRates.Application;
 using Skarbnik.FxRates.Infrastructure.Nbp;
 using Skarbnik.FxRates.Infrastructure.Persistence;
@@ -22,6 +23,7 @@ public static class FxRatesModule
 
         services.AddDbContext<FxRatesDbContext>(o => FxRatesDbContext.Configure(o, connectionString));
         services.AddScoped<FxRatesSync>();
+        services.AddScoped<IFxRateTableProvider, DbFxRateTableProvider>();
 
         services.AddHttpClient<IFxRateSource, NbpFxRateSource>(client =>
             {

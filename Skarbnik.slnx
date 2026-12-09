@@ -11,6 +11,7 @@
     <Project Path="src/Modules/Identity/Skarbnik.Identity.csproj" />
   </Folder>
   <Folder Name="/tests/">
+    <Project Path="tests/Api.Tests/Skarbnik.Api.Tests.csproj" />
     <Project Path="tests/Architecture.Tests/Skarbnik.Architecture.Tests.csproj" />
     <Project Path="tests/Core.Tests/Skarbnik.Core.Tests.csproj" />
     <Project Path="tests/Corporate.Tests/Skarbnik.Corporate.Tests.csproj" />

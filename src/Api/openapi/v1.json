@@ -1,0 +1,524 @@
+{
+  "openapi": "3.1.1",
+  "info": {
+    "title": "Skarbnik.Api | v1",
+    "version": "1.0.0"
+  },
+  "servers": [
+    {
+      "url": "http://localhost/"
+    }
+  ],
+  "paths": {
+    "/api/v1/dashboard": {
+      "get": {
+        "tags": [
+          "Corporate"
+        ],
+        "summary": "KPIs and the 13-week cash forecast, in PLN.",
+        "operationId": "GetDashboard",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DashboardResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/invoices": {
+      "get": {
+        "tags": [
+          "Corporate"
+        ],
+        "summary": "Receivables and payables, paged, with totals over the whole filtered set.",
+        "operationId": "GetInvoices",
+        "parameters": [
+          {
+            "name": "status",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "direction",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "currency",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "schema": {
+              "pattern": "^-?(?:0|[1-9]\\d*)$",
+              "type": [
+                "integer",
+                "string"
+              ],
+              "format": "int32",
+              "default": 1
+            }
+          },
+          {
+            "name": "pageSize",
+            "in": "query",
+            "schema": {
+              "pattern": "^-?(?:0|[1-9]\\d*)$",
+              "type": [
+                "integer",
+                "string"
+              ],
+              "format": "int32",
+              "default": 100
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvoicePageDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HttpValidationProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/fx/exposure": {
+      "get": {
+        "tags": [
+          "Corporate"
+        ],
+        "summary": "Net exposure per foreign currency and the NBP table it is valued with.",
+        "operationId": "GetFxExposure",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FxExposureResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Currency": {
+        "enum": [
+          "PLN",
+          "EUR",
+          "USD"
+        ]
+      },
+      "DashboardResponse": {
+        "required": [
+          "asOf",
+          "cashToday",
+          "minimumForecastCash",
+          "runwayMonths",
+          "overdueReceivables",
+          "forecast"
+        ],
+        "type": "object",
+        "properties": {
+          "asOf": {
+            "type": "string",
+            "format": "date"
+          },
+          "cashToday": {
+            "$ref": "#/components/schemas/MoneyDto"
+          },
+          "minimumForecastCash": {
+            "$ref": "#/components/schemas/MoneyDto"
+          },
+          "runwayMonths": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "overdueReceivables": {
+            "$ref": "#/components/schemas/MoneyDto"
+          },
+          "forecast": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ForecastWeekDto"
+            }
+          }
+        }
+      },
+      "ForecastWeekDto": {
+        "required": [
+          "week",
+          "start",
+          "end",
+          "opening",
+          "receipts",
+          "payables",
+          "recurringOutflows",
+          "closing"
+        ],
+        "type": "object",
+        "properties": {
+          "week": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "start": {
+            "type": "string",
+            "format": "date"
+          },
+          "end": {
+            "type": "string",
+            "format": "date"
+          },
+          "opening": {
+            "$ref": "#/components/schemas/MoneyDto"
+          },
+          "receipts": {
+            "$ref": "#/components/schemas/MoneyDto"
+          },
+          "payables": {
+            "$ref": "#/components/schemas/MoneyDto"
+          },
+          "recurringOutflows": {
+            "$ref": "#/components/schemas/MoneyDto"
+          },
+          "closing": {
+            "$ref": "#/components/schemas/MoneyDto"
+          }
+        }
+      },
+      "FxExposureResponse": {
+        "required": [
+          "asOf",
+          "rows"
+        ],
+        "type": "object",
+        "properties": {
+          "asOf": {
+            "type": "string",
+            "format": "date"
+          },
+          "rows": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/FxExposureRowDto"
+            }
+          }
+        }
+      },
+      "FxExposureRowDto": {
+        "required": [
+          "currency",
+          "openReceivables",
+          "openPayables",
+          "cash",
+          "net",
+          "midRate",
+          "tableNo",
+          "tableDate",
+          "netPln"
+        ],
+        "type": "object",
+        "properties": {
+          "currency": {
+            "$ref": "#/components/schemas/Currency"
+          },
+          "openReceivables": {
+            "$ref": "#/components/schemas/MoneyDto"
+          },
+          "openPayables": {
+            "$ref": "#/components/schemas/MoneyDto"
+          },
+          "cash": {
+            "$ref": "#/components/schemas/MoneyDto"
+          },
+          "net": {
+            "$ref": "#/components/schemas/MoneyDto"
+          },
+          "midRate": {
+            "type": "string"
+          },
+          "tableNo": {
+            "type": "string"
+          },
+          "tableDate": {
+            "type": "string",
+            "format": "date"
+          },
+          "netPln": {
+            "$ref": "#/components/schemas/MoneyDto"
+          }
+        }
+      },
+      "HttpValidationProblemDetails": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "title": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "status": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "null",
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "detail": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "instance": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "errors": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      },
+      "InvoiceDirection": {
+        "enum": [
+          "AR",
+          "AP"
+        ]
+      },
+      "InvoicePageDto": {
+        "required": [
+          "items",
+          "page",
+          "pageSize",
+          "totalCount",
+          "totals"
+        ],
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/InvoiceRowDto"
+            }
+          },
+          "page": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "pageSize": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "totalCount": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "totals": {
+            "$ref": "#/components/schemas/InvoiceTotalsDto"
+          }
+        }
+      },
+      "InvoiceRowDto": {
+        "required": [
+          "id",
+          "counterpartyId",
+          "counterpartyName",
+          "number",
+          "direction",
+          "status",
+          "amount",
+          "amountPln",
+          "issueDate",
+          "dueDate",
+          "paidDate",
+          "daysOverdue"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "counterpartyId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "counterpartyName": {
+            "type": "string"
+          },
+          "number": {
+            "type": "string"
+          },
+          "direction": {
+            "$ref": "#/components/schemas/InvoiceDirection"
+          },
+          "status": {
+            "$ref": "#/components/schemas/InvoiceStatus"
+          },
+          "amount": {
+            "$ref": "#/components/schemas/MoneyDto"
+          },
+          "amountPln": {
+            "$ref": "#/components/schemas/MoneyDto"
+          },
+          "issueDate": {
+            "type": "string",
+            "format": "date"
+          },
+          "dueDate": {
+            "type": "string",
+            "format": "date"
+          },
+          "paidDate": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "date"
+          },
+          "daysOverdue": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          }
+        }
+      },
+      "InvoiceStatus": {
+        "enum": [
+          "Open",
+          "Paid",
+          "Cancelled"
+        ]
+      },
+      "InvoiceTotalsDto": {
+        "required": [
+          "count",
+          "receivables",
+          "payables",
+          "overdueCount",
+          "overdueReceivables"
+        ],
+        "type": "object",
+        "properties": {
+          "count": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "receivables": {
+            "$ref": "#/components/schemas/MoneyDto"
+          },
+          "payables": {
+            "$ref": "#/components/schemas/MoneyDto"
+          },
+          "overdueCount": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "overdueReceivables": {
+            "$ref": "#/components/schemas/MoneyDto"
+          }
+        }
+      },
+      "MoneyDto": {
+        "required": [
+          "amount",
+          "currency"
+        ],
+        "type": "object",
+        "properties": {
+          "amount": {
+            "type": "string"
+          },
+          "currency": {
+            "$ref": "#/components/schemas/Currency"
+          }
+        }
+      }
+    }
+  },
+  "tags": [
+    {
+      "name": "Corporate"
+    }
+  ]
+}
