@@ -7,11 +7,16 @@
   <ItemGroup>
     <ProjectReference Include="../Modules/Core/Skarbnik.Core.csproj" />
     <ProjectReference Include="../Modules/Corporate/Skarbnik.Corporate.csproj" />
+    <ProjectReference Include="../Modules/FxRates/Skarbnik.FxRates.csproj" />
   </ItemGroup>
 
   <ItemGroup>
     <!-- Design-time only: lets `dotnet ef` create migrations. Not shipped with the app. -->
     <PackageReference Include="Microsoft.EntityFrameworkCore.Design" PrivateAssets="all" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="SeedData/**" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 
 </Project>

@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="xunit.v3" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="../../src/Modules/FxRates/Skarbnik.FxRates.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- The committed fallback snapshot, to check it parses and covers the demo period. -->
+    <None Include="../../src/Migrator/SeedData/nbp-table-a-eur-usd.json" Link="nbp-table-a-eur-usd.json" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+</Project>

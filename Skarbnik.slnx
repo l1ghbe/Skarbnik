@@ -14,6 +14,7 @@
     <Project Path="tests/Architecture.Tests/Skarbnik.Architecture.Tests.csproj" />
     <Project Path="tests/Core.Tests/Skarbnik.Core.Tests.csproj" />
     <Project Path="tests/Corporate.Tests/Skarbnik.Corporate.Tests.csproj" />
+    <Project Path="tests/FxRates.Tests/Skarbnik.FxRates.Tests.csproj" />
   </Folder>
   <Folder Name="/solution items/">
     <File Path="Directory.Build.props" />
