@@ -204,6 +204,14 @@ Every formula above gets a **unit test with hand-computed expected values** befo
 | Forecast week boundaries | ISO weeks, Monday–Sunday, Warsaw time. Week 1 = current week. |
 | Recurring outflows | Seeded (payroll on the 10th, rent on the 1st, etc.); editable UI is P1. |
 | Alert scope | Concentration → per customer. MinForecastCash → company-wide (single scope). |
+| Receivable past its expected receipt date | Left **out** of the forecast (conservative); it still counts in overdue receivables. |
+| Payable already past due | Due **now**: falls in forecast week 1. |
+| Recurring outflows in week 1 | Counted from today; earlier days of the current week are assumed paid. |
+| Median payment delay | `paidDate − dueDate` in days, signed (early payment is negative), over the customer's paid receivables up to today; even count → mean of the two middle values rounded to a whole day, `ToEven`. |
+| FX rate for past cash flows (runway) | Rate of the NBP table valid on the **paid date** (the day the money moved). |
+| Trailing windows | Concentration: invoices issued in `(today − 12 months, today]`. Runway: cash flows in `(today − 3 months, today]` — paid AR in, paid AP and recurring outflows out; monthly net outflow = total / 3. |
+| Cash today | Newest balance of each account dated today or earlier, at the latest NBP table. |
+| Forecast rounding | Each week's components are rounded once; closing = opening + receipts − payables − outflows, so every week reconciles to the grosz. |
 
 ---
 

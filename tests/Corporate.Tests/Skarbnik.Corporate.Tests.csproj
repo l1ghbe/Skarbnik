@@ -13,4 +13,9 @@
     <ProjectReference Include="../../src/Modules/Corporate/Skarbnik.Corporate.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <!-- Real NBP rates (the fallback snapshot) for the end-to-end check on demo data. -->
+    <None Include="../../src/Migrator/SeedData/nbp-table-a-eur-usd.json" Link="nbp-table-a-eur-usd.json" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
 </Project>
