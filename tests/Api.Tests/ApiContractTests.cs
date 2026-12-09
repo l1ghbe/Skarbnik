@@ -36,6 +36,9 @@ public sealed class ApiContractTests(TestApi api) : IClassFixture<TestApi>
         Assert.NotEmpty(endpoints);
         var unprotected = endpoints
             .Where(e => e.Metadata.GetMetadata<Skarbnik.Core.Security.RequiresAntiforgeryToken>() is null)
+            // SignalR negotiate is a POST that only allocates a connection id and changes no data; the hub is
+            // read-only and the SameSite=Strict cookie keeps other sites out.
+            .Where(e => e.RoutePattern.RawText != "/hubs/risk/negotiate")
             .Select(e => e.RoutePattern.RawText)
             .ToList();
         Assert.True(unprotected.Count == 0, $"Writes without anti-forgery: {string.Join(", ", unprotected)}");

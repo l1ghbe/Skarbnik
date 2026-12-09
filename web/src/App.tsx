@@ -5,6 +5,8 @@ import { useLogout, useMe } from './features/auth/auth'
 import { LoginPage } from './features/auth/LoginPage'
 import { RequireAuth } from './features/auth/RequireAuth'
 import { DashboardPage } from './features/dashboard/DashboardPage'
+import { DemoBanner, LiveIndicator } from './live/LiveIndicators'
+import { LiveProvider } from './live/LiveProvider'
 import { Loading } from './ui/Status'
 
 // The invoices screen carries AG Grid; it is loaded on demand, not with the first screen (SPEC §12).
@@ -28,13 +30,16 @@ function UserMenu() {
 
 function Shell() {
   return (
+    <LiveProvider>
     <div className="shell">
       <nav className="shell__nav" aria-label="Main">
         <span className="shell__brand">Skarbnik</span>
         <NavLink to="/" end>Dashboard</NavLink>
         <NavLink to="/invoices">Receivables &amp; payables</NavLink>
+        <LiveIndicator />
         <UserMenu />
       </nav>
+      <DemoBanner />
       <main className="shell__main">
         <Suspense fallback={<Loading what="the page" />}>
           <Routes>
@@ -45,6 +50,7 @@ function Shell() {
         </Suspense>
       </main>
     </div>
+    </LiveProvider>
   )
 }
 

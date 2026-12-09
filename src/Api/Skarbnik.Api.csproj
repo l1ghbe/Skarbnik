@@ -3,6 +3,8 @@
   <ItemGroup>
     <PackageReference Include="Npgsql" />
     <PackageReference Include="StackExchange.Redis" />
+    <!-- SignalR backplane (SPEC §8): pushes reach clients on every API instance. -->
+    <PackageReference Include="Microsoft.AspNetCore.SignalR.StackExchangeRedis" />
     <PackageReference Include="Microsoft.AspNetCore.OpenApi" />
   </ItemGroup>
 

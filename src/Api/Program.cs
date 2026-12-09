@@ -3,11 +3,16 @@ using System.Text.Json.Serialization;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.HttpOverrides;
 using Skarbnik.Api.Health;
+using Skarbnik.Api.Live;
 using Skarbnik.Core;
+using Skarbnik.Core.Events;
+using Skarbnik.Core.Limits.Application;
+using Skarbnik.Core.Live;
 using Skarbnik.Core.Security;
 using Skarbnik.Core.Time;
 using Skarbnik.Corporate;
 using Skarbnik.Corporate.Api;
+using Skarbnik.Corporate.Application;
 using Skarbnik.FxRates;
 using Skarbnik.Identity;
 using Skarbnik.Identity.Api;
@@ -35,11 +40,27 @@ builder.Services.Configure<ForwardedHeadersOptions>(o =>
         o.KnownIPNetworks.Add(System.Net.IPNetwork.Parse(network));
     }
 });
-builder.Services.AddCorporateModule(postgres);
+builder.Services.AddCorporateModule(builder.Configuration, postgres);
 builder.Services.AddCoreModule(builder.Configuration, postgres);
 builder.Services.AddFxRatesModule(builder.Configuration, postgres);
 
 builder.Services.AddSkarbnikHealth(builder.Configuration);
+
+// Live updates (SPEC §7.3): /hubs/risk, enum names on the wire like the REST API, Redis backplane so pushes reach
+// clients connected to any API instance.
+var signalR = builder.Services.AddSignalR()
+    .AddJsonProtocol(o => o.PayloadSerializerOptions.Converters.Add(new JsonStringEnumConverter()));
+if (builder.Configuration.GetValue("SignalR:RedisBackplane", defaultValue: true))
+{
+    signalR.AddStackExchangeRedis(
+        HealthEndpoints.RequiredConnectionString(builder.Configuration, "Redis"),
+        o => o.Configuration.ChannelPrefix = StackExchange.Redis.RedisChannel.Literal("skarbnik-signalr"));
+}
+
+builder.Services.AddSingleton<LiveAudience>();
+builder.Services.AddSingleton<ILiveAudience>(sp => sp.GetRequiredService<LiveAudience>());
+builder.Services.AddScoped<IEventHandler<InvoicesChanged>, InvoicesChangedPush>();
+builder.Services.AddScoped<IEventHandler<AlertsChanged>, AlertsChangedPush>();
 
 // Enums as names ("AR", "EUR"), never numbers. Strict numbers: the web defaults also accept "12" for 12,
 // which makes OpenAPI describe every integer as "number | string" for generated clients.
@@ -82,6 +103,7 @@ if (app.Environment.IsDevelopment())
 app.MapSkarbnikHealth();
 app.MapAuthEndpoints();
 app.MapCorporateEndpoints();
+app.MapHub<RiskHub>(RiskHub.Path).RequireAuthorization(Policies.RiskRead);
 
 app.Run();
 

@@ -89,3 +89,11 @@ body {
 .login__form h2 { margin: 0; font-size: 1rem; }
 .login__form label { display: flex; flex-direction: column; gap: 0.25rem; font-size: 0.85rem; color: var(--muted); }
 .login__form input { padding: 0.4rem 0.5rem; font: inherit; }
+
+.live { display: inline-flex; align-items: center; gap: 0.35rem; font-size: 0.8rem; color: var(--muted); }
+.live__dot { width: 0.5rem; height: 0.5rem; border-radius: 50%; background: var(--muted); }
+.live--live .live__dot { background: #2e9e5b; }
+.live--reconnecting .live__dot, .live--connecting .live__dot { background: #d49b1f; }
+.live--offline .live__dot { background: #c2413b; }
+.demo-banner { padding: 0.4rem 1.5rem; font-size: 0.85rem; background: color-mix(in srgb, var(--accent) 12%, transparent); border-bottom: 1px solid var(--border); }
+.demo-banner__last { color: var(--muted); }

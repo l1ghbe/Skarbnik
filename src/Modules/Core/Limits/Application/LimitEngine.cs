@@ -3,6 +3,7 @@ using System.Text.Json.Serialization;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging;
 using Skarbnik.Core.Audit;
+using Skarbnik.Core.Events;
 using Skarbnik.Core.Limits.Domain;
 using Skarbnik.Core.Limits.Infrastructure;
 using Skarbnik.Core.Tenancy;
@@ -19,6 +20,7 @@ public sealed partial class LimitEngine(
     CoreDbContext db,
     ILimitMetricSource metrics,
     ITenantContext tenant,
+    IEventPublisher events,
     TimeProvider time,
     ILogger<LimitEngine> logger)
 {
@@ -76,6 +78,13 @@ public sealed partial class LimitEngine(
         }
 
         await db.SaveChangesAsync(ct);
+        if (transitions.Count > 0)
+        {
+            var byId = rules.ToDictionary(r => r.Id);
+            await events.PublishAsync(
+                new AlertsChanged(tenant.TenantId, [.. transitions.Select(t => AlertDto.From(t.Alert, byId[t.Alert.RuleId]))]), ct);
+        }
+
         var summary = new EvaluationSummary(
             rules.Count(r => r.Enabled), observations, transitions.Count,
             active.Count(a => a.IsActive) + transitions.Count(t => t.Action == AlertActions.Opened));

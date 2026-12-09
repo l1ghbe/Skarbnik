@@ -3,12 +3,14 @@ using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Http.HttpResults;
 using Microsoft.AspNetCore.Routing;
+using Microsoft.Extensions.Options;
 using Skarbnik.Core.Fx;
 using Skarbnik.Core.Money;
 using Skarbnik.Core.Security;
 using Skarbnik.Core.Time;
 using Skarbnik.Corporate.Application;
 using Skarbnik.Corporate.Application.Calculations;
+using Skarbnik.Corporate.DemoData;
 using Skarbnik.Corporate.Domain;
 
 namespace Skarbnik.Corporate.Api;
@@ -27,6 +29,8 @@ public static class CorporateEndpoints
             .WithSummary("KPIs and the 13-week cash forecast, in PLN.");
         api.MapGet("/invoices", GetInvoices).WithName("GetInvoices")
             .WithSummary("Receivables and payables, paged, with totals over the whole filtered set.");
+        api.MapGet("/demo", GetDemoStatus).WithName("GetDemoStatus")
+            .WithSummary("Whether simulated demo events are running, so the UI can label them (SPEC F9).");
         api.MapGet("/fx/exposure", GetFxExposure).WithName("GetFxExposure")
             .WithSummary("Net exposure per foreign currency and the NBP table it is valued with.");
         return app;
@@ -37,19 +41,7 @@ public static class CorporateEndpoints
     {
         var (snapshot, rates, today) = (await data.LoadAsync(ct), await fx.GetAsync(ct), clock.Today);
 
-        var forecast = CashForecast.Calculate(snapshot.Invoices, snapshot.BankBalances, snapshot.RecurringOutflows, rates, today);
-        var runway = Runway.Calculate(snapshot.Invoices, snapshot.BankBalances, snapshot.RecurringOutflows, rates, today);
-
-        return TypedResults.Ok(new DashboardResponse(
-            today,
-            MoneyDto.Pln(runway.CashTodayPlnMinor),
-            MoneyDto.Pln(forecast.MinimumPlnMinor),
-            runway.Months?.ToString("0.00", CultureInfo.InvariantCulture),
-            MoneyDto.Pln(Overdue.ReceivablesPlnMinor(snapshot.Invoices, rates, today)),
-            [.. forecast.Weeks.Select(w => new ForecastWeekDto(
-                w.Week, w.Start, w.End,
-                MoneyDto.Pln(w.OpeningPlnMinor), MoneyDto.Pln(w.ReceiptsPlnMinor), MoneyDto.Pln(w.PayablesPlnMinor),
-                MoneyDto.Pln(w.RecurringOutflowsPlnMinor), MoneyDto.Pln(w.ClosingPlnMinor)))]));
+        return TypedResults.Ok(CorporateViews.Dashboard(snapshot, rates, today));
     }
 
     /// <param name="status">Open, Paid or Cancelled.</param>
@@ -91,8 +83,7 @@ public static class CorporateEndpoints
             .ThenBy(i => i.Number, StringComparer.Ordinal)
             .ToList();
 
-        // SPEC §6.1: open items at the latest table; closed ones at the table of their issue date.
-        decimal PlnMinor(Invoice i) => Pln.Minor(i.AmountMinor, i.Currency, rates, i.Status == InvoiceStatus.Open ? today : i.IssueDate);
+        decimal PlnMinor(Invoice i) => CorporateViews.PlnMinor(i, rates, today);
 
         var notCancelled = filtered.Where(i => i.Status != InvoiceStatus.Cancelled).ToList();
         var overdue = filtered.Where(i => Overdue.IsOverdue(i, today)).ToList();
@@ -106,14 +97,15 @@ public static class CorporateEndpoints
         var items = filtered
             .Skip((page - 1) * pageSize)
             .Take(pageSize)
-            .Select(i => new InvoiceRowDto(
-                i.Id, i.CounterpartyId, names.GetValueOrDefault(i.CounterpartyId, "?"), i.Number, i.Direction, i.Status,
-                MoneyDto.Of(i.AmountMinor, i.Currency), MoneyDto.Pln(MinorUnits.Round(PlnMinor(i))),
-                i.IssueDate, i.DueDate, i.PaidDate, Overdue.DaysOverdue(i, today)))
+            .Select(i => CorporateViews.Row(i, names, rates, today))
             .ToList();
 
         return TypedResults.Ok(new InvoicePageDto(items, page, pageSize, filtered.Count, totals));
     }
+
+    internal static Ok<DemoStatusResponse> GetDemoStatus(IOptions<DemoGeneratorOptions> options) =>
+        TypedResults.Ok(new DemoStatusResponse(
+            options.Value.GeneratorEnabled, (int)Math.Round(options.Value.GeneratorInterval.TotalSeconds)));
 
     internal static async Task<Ok<FxExposureResponse>> GetFxExposure(
         ICorporateReadModel data, IFxRateTableProvider fx, IBusinessClock clock, CancellationToken ct)
