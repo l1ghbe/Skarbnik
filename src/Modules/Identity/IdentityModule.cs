@@ -19,6 +19,12 @@ public static class IdentityModule
 {
     public const string AuthCookie = "__Host-skarbnik";
     public const string AntiforgeryCookie = "__Host-skarbnik-af";
+
+    /// <summary>
+    /// Configuration key for running without TLS (local compose stack, CI). Default false. Production terminates TLS
+    /// at Caddy (ADR-002) and the API sees HTTPS through X-Forwarded-Proto, so it never needs this.
+    /// </summary>
+    public const string AllowInsecureHttpKey = "Auth:AllowInsecureHttp";
     public static readonly TimeSpan SessionIdleTimeout = TimeSpan.FromMinutes(20);
 
     /// <summary>
@@ -35,8 +41,12 @@ public static class IdentityModule
         password.RequiredUniqueChars = 4;
     }
 
-    public static IServiceCollection AddIdentityModule(this IServiceCollection services, string connectionString)
+    public static IServiceCollection AddIdentityModule(
+        this IServiceCollection services, string connectionString, bool allowInsecureHttp = false)
     {
+        var transport = new AuthTransport(allowInsecureHttp);
+        services.AddSingleton(transport);
+
         services.AddDbContext<SkarbnikIdentityDbContext>(o => SkarbnikIdentityDbContext.Configure(o, connectionString));
 
         services
@@ -57,9 +67,9 @@ public static class IdentityModule
             .AddAuthentication(IdentityConstants.ApplicationScheme)
             .AddIdentityCookies(cookies => cookies.ApplicationCookie!.Configure(o =>
             {
-                o.Cookie.Name = AuthCookie;
+                o.Cookie.Name = transport.CookieName(AuthCookie);
                 o.Cookie.HttpOnly = true;
-                o.Cookie.SecurePolicy = CookieSecurePolicy.Always;
+                o.Cookie.SecurePolicy = transport.SecurePolicy;
                 o.Cookie.SameSite = SameSiteMode.Strict;
                 o.ExpireTimeSpan = SessionIdleTimeout;
                 o.SlidingExpiration = true;
@@ -86,8 +96,8 @@ public static class IdentityModule
         services.AddAntiforgery(o =>
         {
             o.HeaderName = AntiforgeryExtensions.HeaderName;
-            o.Cookie.Name = AntiforgeryCookie;
-            o.Cookie.SecurePolicy = CookieSecurePolicy.Always;
+            o.Cookie.Name = transport.CookieName(AntiforgeryCookie);
+            o.Cookie.SecurePolicy = transport.SecurePolicy;
             o.Cookie.SameSite = SameSiteMode.Strict;
         });
 
@@ -95,4 +105,18 @@ public static class IdentityModule
         services.AddScoped<ITenantContext, ClaimsTenantContext>();
         return services;
     }
+}
+
+/// <summary>
+/// How cookies travel. Strict (default): every cookie is Secure and "__Host-" prefixed, and anti-forgery refuses plain
+/// HTTP. With <see cref="AllowInsecureHttp"/> (local stack and CI only, which have no TLS) cookies are Secure only on
+/// HTTPS requests and drop the "__Host-" prefix, which browsers reject on non-Secure cookies.
+/// </summary>
+public sealed record AuthTransport(bool AllowInsecureHttp)
+{
+    public CookieSecurePolicy SecurePolicy => AllowInsecureHttp ? CookieSecurePolicy.SameAsRequest : CookieSecurePolicy.Always;
+
+    public string CookieName(string name) => AllowInsecureHttp ? name.Replace("__Host-", string.Empty, StringComparison.Ordinal) : name;
+
+    public bool IsSecure(HttpRequest request) => !AllowInsecureHttp || request.IsHttps;
 }

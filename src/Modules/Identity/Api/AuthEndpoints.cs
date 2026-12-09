@@ -6,6 +6,7 @@ using Microsoft.AspNetCore.Http.HttpResults;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Routing;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.DependencyInjection;
 using Skarbnik.Core.Security;
 using Skarbnik.Identity.Domain;
 
@@ -114,7 +115,7 @@ public static class AuthEndpoints
         http.Response.Cookies.Append(AntiforgeryExtensions.RequestTokenCookie, tokens.RequestToken!, new CookieOptions
         {
             HttpOnly = false, // the SPA must read it to echo it in the header
-            Secure = true,
+            Secure = http.RequestServices.GetRequiredService<AuthTransport>().IsSecure(http.Request),
             SameSite = SameSiteMode.Strict,
             Path = "/",
         });

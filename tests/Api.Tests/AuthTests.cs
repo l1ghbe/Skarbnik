@@ -53,6 +53,8 @@ public sealed class AuthTests(TestApi api) : IClassFixture<TestApi>
         Assert.DoesNotContain("domain=", flags, StringComparison.Ordinal);
         Assert.DoesNotContain("expires=", flags, StringComparison.Ordinal); // session cookie; sliding expiry is server-side
 
+        Assert.All(login.Headers.GetValues("Set-Cookie"), c => Assert.Contains("secure", c.ToLowerInvariant(), StringComparison.Ordinal));
+
         using var me = await session.GetAsync("/api/v1/auth/me");
         var body = await Json(me);
         Assert.Equal(("Executive", true, false), (body.GetProperty("role").GetString(), body.GetProperty("canWrite").GetBoolean(), body.GetProperty("isDemo").GetBoolean()));

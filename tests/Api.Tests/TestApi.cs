@@ -23,7 +23,7 @@ namespace Skarbnik.Api.Tests;
 /// scenario as the forecast test in step 1.3), a fixed business date, fixed NBP rates, and an in-memory
 /// user store with one account per role plus the password-less demo Viewer.
 /// </summary>
-public sealed class TestApi : WebApplicationFactory<Program>
+public class TestApi : WebApplicationFactory<Program>
 {
     /// <summary>Generated per run, so no credential-looking literal lives in the repository.</summary>
     public static readonly string Password = Convert.ToHexString(RandomNumberGenerator.GetBytes(12));
@@ -104,10 +104,13 @@ public sealed class TestApi : WebApplicationFactory<Program>
         }
     }
 
+    /// <summary>Scheme the browser-like clients use; HTTPS unless a subclass runs the plain-HTTP local mode.</summary>
+    protected virtual Uri BaseAddress => new("https://localhost");
+
     /// <summary>A browser-like client: HTTPS (cookies are Secure), cookie jar, and the anti-forgery header.</summary>
     public async Task<Session> AnonymousAsync()
     {
-        var session = new Session(CreateClient(new WebApplicationFactoryClientOptions { BaseAddress = new Uri("https://localhost") }));
+        var session = new Session(CreateClient(new WebApplicationFactoryClientOptions { BaseAddress = BaseAddress }));
         await session.RefreshAntiforgeryAsync();
         return session;
     }

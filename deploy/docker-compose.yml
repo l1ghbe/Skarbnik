@@ -78,6 +78,8 @@ services:
     environment:
       ConnectionStrings__Postgres: Host=postgres;Database=skarbnik;Username=skarbnik_app;Password=${APP_DB_PASSWORD}
       ConnectionStrings__Redis: redis:6379,password=${REDIS_PASSWORD}
+      # This stack has no TLS (the production overlay adds Caddy in step 3.3 and must not set this).
+      Auth__AllowInsecureHttp: "true"
     depends_on:
       migrator:
         condition: service_completed_successfully
