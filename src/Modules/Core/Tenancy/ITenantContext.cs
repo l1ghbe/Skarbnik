@@ -17,4 +17,7 @@ public static class Tenants
 {
     /// <summary>The single demo tenant of the MVP.</summary>
     public static readonly Guid Demo = new("0193a6f0-0000-7000-8000-000000000001");
+
+    /// <summary>Tenants background jobs work for. The MVP has one (SPEC §7.4).</summary>
+    public static readonly IReadOnlyList<Guid> All = [Demo];
 }

@@ -1,5 +1,6 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Design;
+using Skarbnik.Core.Limits.Infrastructure;
 using Skarbnik.Core.Tenancy;
 using Skarbnik.Corporate.Infrastructure.Persistence;
 using Skarbnik.FxRates.Infrastructure.Persistence;
@@ -40,5 +41,16 @@ internal sealed class IdentityDesignTimeFactory : IDesignTimeDbContextFactory<Sk
         var options = new DbContextOptionsBuilder<SkarbnikIdentityDbContext>();
         SkarbnikIdentityDbContext.Configure(options, "Host=localhost;Database=skarbnik");
         return new SkarbnikIdentityDbContext(options.Options);
+    }
+}
+
+/// <summary>Design-time factory for the Core module's migrations (limits, alerts, audit).</summary>
+internal sealed class CoreDesignTimeFactory : IDesignTimeDbContextFactory<CoreDbContext>
+{
+    public CoreDbContext CreateDbContext(string[] args)
+    {
+        var options = new DbContextOptionsBuilder<CoreDbContext>();
+        CoreDbContext.Configure(options, "Host=localhost;Database=skarbnik");
+        return new CoreDbContext(options.Options, new FixedTenantContext(Tenants.Demo));
     }
 }

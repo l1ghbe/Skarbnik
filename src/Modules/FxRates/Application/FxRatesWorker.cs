@@ -2,6 +2,7 @@ using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
+using Skarbnik.Core.Limits.Application;
 
 namespace Skarbnik.FxRates.Application;
 
@@ -11,6 +12,7 @@ namespace Skarbnik.FxRates.Application;
 /// </summary>
 internal sealed partial class FxRatesWorker(
     IServiceScopeFactory scopes,
+    ILimitEvaluationTrigger limits,
     TimeProvider time,
     IOptions<FxRatesOptions> options,
     ILogger<FxRatesWorker> logger) : BackgroundService
@@ -23,7 +25,10 @@ internal sealed partial class FxRatesWorker(
             try
             {
                 await using var scope = scopes.CreateAsyncScope();
-                await scope.ServiceProvider.GetRequiredService<FxRatesSync>().RunOnceAsync(stoppingToken);
+                if (await scope.ServiceProvider.GetRequiredService<FxRatesSync>().RunOnceAsync(stoppingToken) > 0)
+                {
+                    limits.Request(); // new rates move exposure, concentration and the forecast (SPEC F4)
+                }
             }
             catch (Exception ex) when (!stoppingToken.IsCancellationRequested)
             {

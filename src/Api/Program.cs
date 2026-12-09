@@ -3,6 +3,7 @@ using System.Text.Json.Serialization;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.HttpOverrides;
 using Skarbnik.Api.Health;
+using Skarbnik.Core;
 using Skarbnik.Core.Security;
 using Skarbnik.Core.Time;
 using Skarbnik.Corporate;
@@ -35,6 +36,7 @@ builder.Services.Configure<ForwardedHeadersOptions>(o =>
     }
 });
 builder.Services.AddCorporateModule(postgres);
+builder.Services.AddCoreModule(builder.Configuration, postgres);
 builder.Services.AddFxRatesModule(builder.Configuration, postgres);
 
 builder.Services.AddSkarbnikHealth(builder.Configuration);

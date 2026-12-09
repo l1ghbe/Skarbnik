@@ -3,6 +3,7 @@ using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.DependencyInjection.Extensions;
 using Skarbnik.Core.Security;
 using Skarbnik.Core.Tenancy;
 using Skarbnik.Identity.Domain;
@@ -102,6 +103,7 @@ public static class IdentityModule
         });
 
         services.AddHttpContextAccessor();
+        services.TryAddScoped<TenantOverride>();
         services.AddScoped<ITenantContext, ClaimsTenantContext>();
         return services;
     }

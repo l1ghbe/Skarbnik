@@ -50,6 +50,7 @@ public class TestApi : WebApplicationFactory<Program>
         builder.UseSetting("ConnectionStrings:Postgres", "Host=unused.invalid;Database=skarbnik");
         builder.UseSetting("ConnectionStrings:Redis", "unused.invalid:6379");
         builder.UseSetting("FxRates:WorkerEnabled", "false");
+        builder.UseSetting("Limits:WorkerEnabled", "false");
         builder.ConfigureServices(services =>
         {
             services.RemoveAll<ICorporateReadModel>();

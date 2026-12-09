@@ -7,6 +7,8 @@
 
   <ItemGroup>
     <PackageReference Include="xunit.v3" />
+    <!-- The engine test runs against EF in memory; PostgreSQL-only behaviour (partial unique index, grants) is checked in CI compose. -->
+    <PackageReference Include="Microsoft.EntityFrameworkCore.InMemory" />
   </ItemGroup>
 
   <ItemGroup>

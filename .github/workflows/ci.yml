@@ -210,6 +210,34 @@ jobs:
             exit 1
           fi
 
+      - name: Limits evaluated on the real database; the audit log is append-only for the app role
+        run: |
+          set -euo pipefail
+          compose="docker compose -f deploy/docker-compose.yml"
+          as_app() {
+            $compose exec -T postgres sh -c \
+              'PGPASSWORD="$APP_DB_PASSWORD" psql -h 127.0.0.1 -U skarbnik_app -d skarbnik -v ON_ERROR_STOP=1 -tAc "$1"' sh "$1"
+          }
+          # The API evaluates on start; give it up to a minute.
+          for _ in $(seq 1 30); do
+            active=$(as_app "SELECT count(*) FROM core.alerts WHERE status <> 'Resolved'")
+            test "${active}" -ge 2 && break
+            sleep 2
+          done
+          as_app "SELECT r.type, a.severity, a.status, a.scope_label, a.observed_value FROM core.alerts a JOIN core.limit_rules r ON r.id = a.rule_id"
+          # Demo rules (DemoLimitRules): the anchor customer breaches concentration, forecast cash is a warning.
+          test "$(as_app "SELECT count(*) FROM core.alerts a JOIN core.limit_rules r ON r.id = a.rule_id WHERE r.type = 'CustomerConcentration' AND a.severity = 'Breach' AND a.status = 'Open'")" = "1"
+          test "$(as_app "SELECT count(*) FROM core.alerts a JOIN core.limit_rules r ON r.id = a.rule_id WHERE r.type = 'MinForecastCash' AND a.severity = 'Warning' AND a.status = 'Open'")" = "1"
+          opened=$(as_app "SELECT count(*) FROM core.audit_events WHERE action = 'AlertOpened'")
+          echo "audit AlertOpened events: ${opened}"
+          test "${opened}" -ge 2
+          for sql in "UPDATE core.audit_events SET action = 'x'" "DELETE FROM core.audit_events" "TRUNCATE core.audit_events"; do
+            if as_app "$sql" 2>/dev/null; then
+              echo "::error::skarbnik_app could run: $sql"
+              exit 1
+            fi
+          done
+
       - name: Sign-in, roles and anti-forgery through the gateway (real database)
         run: |
           set -euo pipefail
