@@ -211,6 +211,7 @@ Every formula above gets a **unit test with hand-computed expected values** befo
 | FX rate for past cash flows (runway) | Rate of the NBP table valid on the **paid date** (the day the money moved). |
 | Trailing windows | Concentration: invoices issued in `(today − 12 months, today]`. Runway: cash flows in `(today − 3 months, today]` — paid AR in, paid AP and recurring outflows out; monthly net outflow = total / 3. |
 | Cash today | Newest balance of each account dated today or earlier, at the latest NBP table. |
+| Amount in PLN in the invoice grid | Open invoices at the latest table; paid and cancelled ones at the table of their issue date. Grid totals exclude cancelled invoices. |
 | Forecast rounding | Each week's components are rounded once; closing = opening + receipts − payables − outflows, so every week reconciles to the grosz. |
 
 ---

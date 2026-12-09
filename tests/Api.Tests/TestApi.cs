@@ -1,0 +1,121 @@
+using Microsoft.AspNetCore.Hosting;
+using Microsoft.AspNetCore.Mvc.Testing;
+using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.DependencyInjection.Extensions;
+using Skarbnik.Core.Fx;
+using Skarbnik.Core.Time;
+using Skarbnik.Corporate.Application;
+using Skarbnik.Corporate.Domain;
+
+namespace Skarbnik.Api.Tests;
+
+/// <summary>
+/// The real API host in memory, with the database replaced by a small hand-made data set (the same
+/// scenario as the forecast test in step 1.3), a fixed business date and fixed NBP rates.
+/// </summary>
+public sealed class TestApi : WebApplicationFactory<Program>
+{
+    public static readonly DateOnly Today = new(2026, 12, 9); // Wednesday
+
+    public static readonly Guid CustomerA = new("00000000-0000-0000-0000-00000000000a");
+    public static readonly Guid CustomerB = new("00000000-0000-0000-0000-00000000000b");
+    public static readonly Guid SupplierS = new("00000000-0000-0000-0000-000000000005");
+
+    protected override void ConfigureWebHost(IWebHostBuilder builder)
+    {
+        builder.UseEnvironment("Development");
+        // Never contacted: the data sources below replace the database; no worker runs.
+        builder.UseSetting("ConnectionStrings:Postgres", "Host=unused.invalid;Database=skarbnik");
+        builder.UseSetting("ConnectionStrings:Redis", "unused.invalid:6379");
+        builder.UseSetting("FxRates:WorkerEnabled", "false");
+        builder.ConfigureServices(services =>
+        {
+            services.RemoveAll<ICorporateReadModel>();
+            services.AddSingleton<ICorporateReadModel>(new FixedReadModel(Snapshot()));
+            services.RemoveAll<IFxRateTableProvider>();
+            services.AddSingleton<IFxRateTableProvider>(new FixedRates());
+            services.RemoveAll<IBusinessClock>();
+            services.AddSingleton<IBusinessClock>(new FixedClock());
+        });
+    }
+
+    private static DateOnly D(int y, int m, int d) => new(y, m, d);
+
+    private static CorporateSnapshot Snapshot()
+    {
+        Invoice Inv(string no, Guid party, InvoiceDirection dir, Currency ccy, long minor, DateOnly due,
+            InvoiceStatus status = InvoiceStatus.Open, DateOnly? paid = null) => new()
+            {
+                Id = Guid.NewGuid(),
+                TenantId = Guid.Empty,
+                CounterpartyId = party,
+                Number = no,
+                Direction = dir,
+                Currency = ccy,
+                AmountMinor = minor,
+                IssueDate = due.AddDays(-30),
+                DueDate = due,
+                PaidDate = paid,
+                Status = status,
+            };
+
+        Invoice[] invoices =
+        [
+            // Customer A pays 5 days late (median of 5, 3, 7).
+            Inv("A-1", CustomerA, InvoiceDirection.AR, Currency.PLN, 1_00, D(2026, 10, 1), InvoiceStatus.Paid, D(2026, 10, 6)),
+            Inv("A-2", CustomerA, InvoiceDirection.AR, Currency.PLN, 1_00, D(2026, 11, 1), InvoiceStatus.Paid, D(2026, 11, 4)),
+            Inv("A-3", CustomerA, InvoiceDirection.AR, Currency.PLN, 1_00, D(2026, 11, 10), InvoiceStatus.Paid, D(2026, 11, 17)),
+            Inv("A-4", CustomerA, InvoiceDirection.AR, Currency.PLN, 1_000_00, D(2026, 12, 10)), // week 2
+            Inv("A-5", CustomerA, InvoiceDirection.AR, Currency.PLN, 500_00, D(2026, 12, 1)),    // overdue, left out of forecast
+            Inv("A-6", CustomerA, InvoiceDirection.AR, Currency.PLN, 200_00, D(2026, 12, 3)),    // overdue, left out of forecast
+            Inv("B-1", CustomerB, InvoiceDirection.AR, Currency.EUR, 50_00, D(2026, 12, 11)),    // week 1: 220.00 PLN
+            Inv("B-2", CustomerB, InvoiceDirection.AR, Currency.PLN, 9_999_00, D(2026, 12, 11), InvoiceStatus.Cancelled),
+            Inv("S-1", SupplierS, InvoiceDirection.AP, Currency.PLN, 300_00, D(2026, 11, 20)),   // overdue payable, week 1
+            Inv("S-2", SupplierS, InvoiceDirection.AP, Currency.PLN, 400_00, D(2026, 12, 22)),   // week 3
+        ];
+        Counterparty[] parties =
+        [
+            new() { Id = CustomerA, TenantId = Guid.Empty, Name = "Customer A", Type = CounterpartyType.Customer },
+            new() { Id = CustomerB, TenantId = Guid.Empty, Name = "Customer B", Type = CounterpartyType.Customer },
+            new() { Id = SupplierS, TenantId = Guid.Empty, Name = "Supplier S", Type = CounterpartyType.Supplier },
+        ];
+        BankBalance[] balances =
+        [
+            new() { Id = Guid.NewGuid(), TenantId = Guid.Empty, AccountId = "PLN-1", Currency = Currency.PLN, BalanceMinor = 10_000_00, AsOf = Today },
+            new() { Id = Guid.NewGuid(), TenantId = Guid.Empty, AccountId = "EUR-1", Currency = Currency.EUR, BalanceMinor = 100_00, AsOf = Today },
+        ];
+        RecurringOutflow Monthly(string name, long minor, int day) => new()
+        {
+            Id = Guid.NewGuid(),
+            TenantId = Guid.Empty,
+            Name = name,
+            Currency = Currency.PLN,
+            AmountMinor = minor,
+            DayOfMonth = day,
+        };
+
+        return new CorporateSnapshot(parties, invoices, balances,
+            [Monthly("Payroll", 5_000_00, 10), Monthly("ZUS", 100_00, 8), Monthly("Rent", 2_000_00, 1)]);
+    }
+
+    private sealed class FixedReadModel(CorporateSnapshot snapshot) : ICorporateReadModel
+    {
+        public Task<CorporateSnapshot> LoadAsync(CancellationToken ct) => Task.FromResult(snapshot);
+    }
+
+    /// <summary>EUR 4.00 from 2026-06-01 (issue-date rate of closed items), 4.4382 from 2026-12-08; USD 4.0913.</summary>
+    private sealed class FixedRates : IFxRateTableProvider
+    {
+        public Task<FxRateTable> GetAsync(CancellationToken ct) => Task.FromResult(new FxRateTable(
+        [
+            new("EUR", D(2026, 6, 1), 4.00m, "104/A/NBP/2026"),
+            new("EUR", D(2026, 12, 8), 4.4382m, "238/A/NBP/2026"),
+            new("USD", D(2026, 12, 8), 4.0913m, "238/A/NBP/2026"),
+        ]));
+    }
+
+    private sealed class FixedClock : IBusinessClock
+    {
+        public DateOnly Today => TestApi.Today;
+    }
+}
