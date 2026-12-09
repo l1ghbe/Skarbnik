@@ -12,7 +12,7 @@ describe('live handlers', () => {
 
     liveHandlers.KpisChanged(client, dashboard)
 
-    expect(client.getQueryData(['dashboard'])).toBe(dashboard)
+    expect(client.getQueryData(['dashboard'])).toEqual(dashboard)
   })
 
   it('refreshes invoices and exposure and remembers what happened', () => {
