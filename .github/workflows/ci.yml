@@ -80,6 +80,12 @@ jobs:
       - name: Typecheck
         run: npm run typecheck
 
+      - name: API types match the OpenAPI document
+        run: npm run api:check
+
+      - name: Unit tests
+        run: npm test
+
       - name: Build
         run: npm run build
 

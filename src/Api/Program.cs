@@ -22,8 +22,13 @@ builder.Services.AddFxRatesModule(builder.Configuration, postgres);
 
 builder.Services.AddSkarbnikHealth(builder.Configuration);
 
-// Enums as names ("AR", "EUR"), never numbers.
-builder.Services.ConfigureHttpJsonOptions(o => o.SerializerOptions.Converters.Add(new JsonStringEnumConverter()));
+// Enums as names ("AR", "EUR"), never numbers. Strict numbers: the web defaults also accept "12" for 12,
+// which makes OpenAPI describe every integer as "number | string" for generated clients.
+builder.Services.ConfigureHttpJsonOptions(o =>
+{
+    o.SerializerOptions.Converters.Add(new JsonStringEnumConverter());
+    o.SerializerOptions.NumberHandling = JsonNumberHandling.Strict;
+});
 // RFC 9457 Problem Details for errors; no stack traces outside Development (SPEC §11).
 builder.Services.AddProblemDetails();
 builder.Services.AddOpenApi("v1");
