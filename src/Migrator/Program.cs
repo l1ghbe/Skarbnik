@@ -1,8 +1,9 @@
 // Skarbnik migrator: a one-off job that runs before the API (AGENTS.md §5, SPEC §16 step 1.1).
 // It connects as the database owner, applies EF Core migrations of every module, grants the app role
-// data access, loads fallback FX rates if none exist, creates roles and accounts (step 2.1), re-seeds the
-// demo data when Seed__DemoData=true (SPEC F9), and prints row counts.
+// data access, loads fallback FX rates if none exist, creates roles and accounts (step 2.1), adds the demo
+// limit rules (step 2.2), re-seeds the demo data when Seed__DemoData=true (SPEC F9), and prints row counts.
 using Microsoft.EntityFrameworkCore;
+using Skarbnik.Core.Limits.Infrastructure;
 using Skarbnik.Core.Tenancy;
 using Skarbnik.Core.Time;
 using Skarbnik.Corporate.Infrastructure.Persistence;
@@ -53,6 +54,17 @@ await using (var identity = new SkarbnikIdentityDbContext(identityOptions.Option
     Console.WriteLine($"identity: {(await identity.Database.GetPendingMigrationsAsync(ct)).Count()} pending migration(s)");
     await identity.Database.MigrateAsync(ct);
     await DatabaseGrants.GrantDataAccessAsync(identity, SkarbnikIdentityDbContext.Schema, ct);
+}
+
+var coreOptions = new DbContextOptionsBuilder<CoreDbContext>();
+CoreDbContext.Configure(coreOptions, connectionString);
+await using (var core = new CoreDbContext(coreOptions.Options, new FixedTenantContext(Tenants.Demo)))
+{
+    Console.WriteLine($"core: {(await core.Database.GetPendingMigrationsAsync(ct)).Count()} pending migration(s)");
+    await core.Database.MigrateAsync(ct);
+    await DatabaseGrants.GrantDataAccessAsync(core, CoreDbContext.Schema, ct);
+    await DatabaseGrants.MakeAppendOnlyAsync(core, CoreDbContext.Schema, CoreDbContext.AuditTable, ct);
+    Console.WriteLine($"core: {await LimitRulesSeeder.SeedAsync(core, ct)} limit rule(s) added; audit log is append-only for {DatabaseGrants.AppRole}");
 }
 
 foreach (var account in await IdentitySeeder.SeedAsync(connectionString, ct))

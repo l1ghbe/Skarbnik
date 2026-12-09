@@ -1,8 +1,14 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
   <ItemGroup>
-    <!-- Shared HTTP building blocks (anti-forgery filter) used by every module's endpoints. -->
+    <!-- Shared HTTP building blocks (anti-forgery filter), hosted evaluation worker. -->
     <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Limits, alerts and audit persist in the core schema (SPEC §15: Core = domain + application + infra). -->
+    <PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL" />
+    <PackageReference Include="EFCore.NamingConventions" />
   </ItemGroup>
 
 </Project>

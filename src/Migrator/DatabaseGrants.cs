@@ -26,6 +26,26 @@ internal static class DatabaseGrants
             $"REVOKE ALL ON {schema}.__ef_migrations_history FROM {AppRole}",
         ];
 
+        await RunAsync(context, statements, ct);
+    }
+
+    /// <summary>
+    /// Makes a table append-only for the application role (SPEC F7 audit log): it may insert and read, never
+    /// change or delete what is already there.
+    /// </summary>
+    public static async Task MakeAppendOnlyAsync(DbContext context, string schema, string table, CancellationToken ct)
+    {
+        if (!System.Text.RegularExpressions.Regex.IsMatch(schema, "^[a-z_]+$")
+            || !System.Text.RegularExpressions.Regex.IsMatch(table, "^[a-z_]+$"))
+        {
+            throw new ArgumentException($"Unexpected table name '{schema}.{table}'.", nameof(table));
+        }
+
+        await RunAsync(context, [$"REVOKE UPDATE, DELETE, TRUNCATE ON {schema}.{table} FROM {AppRole}"], ct);
+    }
+
+    private static async Task RunAsync(DbContext context, string[] statements, CancellationToken ct)
+    {
         foreach (var sql in statements)
         {
 #pragma warning disable EF1002 // Identifiers are validated constants above, not user input.

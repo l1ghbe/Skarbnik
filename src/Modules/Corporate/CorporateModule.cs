@@ -1,5 +1,6 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
+using Skarbnik.Core.Limits.Application;
 using Skarbnik.Corporate.Application;
 using Skarbnik.Corporate.Infrastructure.Persistence;
 
@@ -12,6 +13,7 @@ public static class CorporateModule
     {
         services.AddDbContext<CorporateDbContext>(o => CorporateDbContext.Configure(o, connectionString));
         services.AddScoped<ICorporateReadModel, DbCorporateReadModel>();
+        services.AddScoped<ILimitMetricSource, CorporateLimitMetrics>();
         return services;
     }
 }
