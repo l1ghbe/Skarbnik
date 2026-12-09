@@ -51,6 +51,7 @@ public class TestApi : WebApplicationFactory<Program>
         builder.UseSetting("ConnectionStrings:Redis", "unused.invalid:6379");
         builder.UseSetting("FxRates:WorkerEnabled", "false");
         builder.UseSetting("Limits:WorkerEnabled", "false");
+        builder.UseSetting("SignalR:RedisBackplane", "false"); // one in-memory host needs no backplane
         builder.ConfigureServices(services =>
         {
             services.RemoveAll<ICorporateReadModel>();
@@ -167,8 +168,28 @@ public class TestApi : WebApplicationFactory<Program>
         }
 
         /// <summary>The server issues a new token whenever the user changes (sign-in, sign-out).</summary>
+        /// <summary>Cookies the server set, as a Cookie header — for clients that bypass this HttpClient (SignalR).</summary>
+        public string CookieHeader => string.Join("; ", _cookies.Select(c => $"{c.Key}={c.Value}"));
+
+        private readonly Dictionary<string, string> _cookies = new(StringComparer.Ordinal);
+
         private void Remember(HttpResponseMessage response)
         {
+            foreach (var setCookie in response.Headers.TryGetValues("Set-Cookie", out var all) ? all : [])
+            {
+                var pair = setCookie.Split(';')[0];
+                var eq = pair.IndexOf('=', StringComparison.Ordinal);
+                var (name, value) = (pair[..eq], pair[(eq + 1)..]);
+                if (setCookie.Contains("expires=Thu, 01 Jan 1970", StringComparison.OrdinalIgnoreCase))
+                {
+                    _cookies.Remove(name);
+                }
+                else
+                {
+                    _cookies[name] = value;
+                }
+            }
+
             if (response.Headers.TryGetValues("Set-Cookie", out var cookies)
                 && cookies.FirstOrDefault(c => c.StartsWith($"{AntiforgeryExtensions.RequestTokenCookie}=", StringComparison.Ordinal)) is { } cookie)
             {
@@ -179,12 +200,15 @@ public class TestApi : WebApplicationFactory<Program>
         public void Dispose() => Client.Dispose();
     }
 
+    /// <summary>Stable id of a test invoice by its number, so tests can name rows in pushes.</summary>
+    public static Guid InvoiceId(string number) => new(System.Security.Cryptography.SHA256.HashData(System.Text.Encoding.UTF8.GetBytes(number))[..16]);
+
     private static CorporateSnapshot Snapshot()
     {
         Invoice Inv(string no, Guid party, InvoiceDirection dir, Currency ccy, long minor, DateOnly due,
             InvoiceStatus status = InvoiceStatus.Open, DateOnly? paid = null) => new()
             {
-                Id = Guid.NewGuid(),
+                Id = InvoiceId(no),
                 TenantId = Guid.Empty,
                 CounterpartyId = party,
                 Number = no,

@@ -278,6 +278,27 @@ jobs:
           code=$(curl -s -o /dev/null -w '%{http_code}' -b demo.jar "$base/api/v1/invoices?pageSize=5000")
           test "$code" = "400"
 
+      - name: Live updates through the gateway (SignalR long polling, demo generator)
+        run: |
+          set -euo pipefail
+          base=http://localhost:8080
+          code=$(curl -s -o /dev/null -w '%{http_code}' -X POST "$base/hubs/risk/negotiate?negotiateVersion=1")
+          test "$code" = "401"   # no session, no hub
+          negotiate=$(curl -fsS -b demo.jar -X POST "$base/hubs/risk/negotiate?negotiateVersion=1")
+          token=$(python3 -c 'import json, sys; print(json.loads(sys.argv[1])["connectionToken"])' "$negotiate")
+          printf '{"protocol":"json","version":1}\x1e' | curl -fsS -b demo.jar -X POST --data-binary @- "$base/hubs/risk?id=$token"
+          # A connected listener starts the generator (every 4 s); expect a pushed invoice change and fresh KPIs.
+          received=""
+          for _ in $(seq 1 12); do
+            received+=$(curl -fsS -m 30 -b demo.jar "$base/hubs/risk?id=$token" | tr '\036' '\n')
+            if grep -q '"target":"InvoicesChanged"' <<<"$received" && grep -q '"target":"KpisChanged"' <<<"$received"; then
+              break
+            fi
+          done
+          grep -o '"description":"[^"]*"' <<<"$received" | head -3
+          grep -q '"source":"demo-generator"' <<<"$received"
+          grep -q '"target":"KpisChanged"' <<<"$received"
+
       - name: Logs on failure
         if: failure()
         run: docker compose -f deploy/docker-compose.yml logs --no-color

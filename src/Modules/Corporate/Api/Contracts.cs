@@ -75,3 +75,18 @@ public sealed record FxExposureRowDto(
     string TableNo,
     DateOnly TableDate,
     MoneyDto NetPln);
+
+/// <summary>Demo event generator state (SPEC F9: simulated events are clearly labelled in the UI).</summary>
+public sealed record DemoStatusResponse(bool GeneratorEnabled, int IntervalSeconds);
+
+/// <summary>
+/// Live delta for the invoices grid (SPEC §7.3 <c>rowsAdded/Updated/Removed</c>), rows in the same shape as
+/// <c>GET /invoices</c>. <see cref="Source"/> and <see cref="Description"/> let the UI label simulated events.
+/// </summary>
+public sealed record InvoicesChangedMessage(
+    IReadOnlyList<InvoiceRowDto> Added,
+    IReadOnlyList<InvoiceRowDto> Updated,
+    IReadOnlyList<Guid> Removed,
+    string Source,
+    string Description,
+    DateTimeOffset OccurredAt);

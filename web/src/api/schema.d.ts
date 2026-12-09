@@ -121,6 +121,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/demo": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Whether simulated demo events are running, so the UI can label them (SPEC F9). */
+        get: operations["GetDemoStatus"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/fx/exposure": {
         parameters: {
             query?: never;
@@ -152,6 +169,11 @@ export interface components {
             runwayMonths: null | string;
             overdueReceivables: components["schemas"]["MoneyDto"];
             forecast: components["schemas"]["ForecastWeekDto"][];
+        };
+        DemoStatusResponse: {
+            generatorEnabled: boolean;
+            /** Format: int32 */
+            intervalSeconds: number;
         };
         ForecastWeekDto: {
             /** Format: int32 */
@@ -423,6 +445,26 @@ export interface operations {
                 };
                 content: {
                     "application/problem+json": components["schemas"]["HttpValidationProblemDetails"];
+                };
+            };
+        };
+    };
+    GetDemoStatus: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DemoStatusResponse"];
                 };
             };
         };

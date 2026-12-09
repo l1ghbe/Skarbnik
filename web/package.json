@@ -17,6 +17,7 @@
     "api:check": "openapi-typescript ../src/Api/openapi/v1.json -o node_modules/.tmp/schema.d.ts < /dev/null && diff -u src/api/schema.d.ts node_modules/.tmp/schema.d.ts"
   },
   "dependencies": {
+    "@microsoft/signalr": "11.0.0",
     "@tanstack/react-query": "^5.108.7",
     "ag-grid-community": "^36.3.0",
     "ag-grid-react": "^36.3.0",

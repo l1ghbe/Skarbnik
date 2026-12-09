@@ -212,6 +212,27 @@
         }
       }
     },
+    "/api/v1/demo": {
+      "get": {
+        "tags": [
+          "Corporate"
+        ],
+        "summary": "Whether simulated demo events are running, so the UI can label them (SPEC F9).",
+        "operationId": "GetDemoStatus",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DemoStatusResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/fx/exposure": {
       "get": {
         "tags": [
@@ -278,6 +299,22 @@
             "items": {
               "$ref": "#/components/schemas/ForecastWeekDto"
             }
+          }
+        }
+      },
+      "DemoStatusResponse": {
+        "required": [
+          "generatorEnabled",
+          "intervalSeconds"
+        ],
+        "type": "object",
+        "properties": {
+          "generatorEnabled": {
+            "type": "boolean"
+          },
+          "intervalSeconds": {
+            "type": "integer",
+            "format": "int32"
           }
         }
       },

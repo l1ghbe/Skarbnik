@@ -1,6 +1,7 @@
 using System.Text.Json;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging.Abstractions;
+using Skarbnik.Core.Events;
 using Skarbnik.Core.Limits.Application;
 using Skarbnik.Core.Limits.Domain;
 using Skarbnik.Core.Limits.Infrastructure;
@@ -15,6 +16,7 @@ public sealed class LimitEngineTests : IDisposable
     private static readonly Guid Tenant = Guid.NewGuid();
     private readonly string _database = Guid.NewGuid().ToString();
     private readonly FakeMetrics _metrics = new();
+    private readonly RecordingPublisher _events = new();
     private readonly ManualTime _time = new(new DateTimeOffset(2026, 12, 9, 8, 0, 0, TimeSpan.Zero));
     private readonly CoreDbContext _db;
     private readonly LimitRule _share;
@@ -36,7 +38,7 @@ public sealed class LimitEngineTests : IDisposable
     {
         _time.Advance(TimeSpan.FromMinutes(5));
         await using var db = Context(Tenant);
-        return await new LimitEngine(db, _metrics, new FixedTenantContext(Tenant), _time, NullLogger<LimitEngine>.Instance)
+        return await new LimitEngine(db, _metrics, new FixedTenantContext(Tenant), _events, _time, NullLogger<LimitEngine>.Instance)
             .EvaluateAsync(TestContext.Current.CancellationToken);
     }
 
@@ -112,6 +114,19 @@ public sealed class LimitEngineTests : IDisposable
     }
 
     [Fact]
+    public async Task Committed_changes_are_published_for_live_pushes_and_nothing_else()
+    {
+        _metrics.Share("anchor", 4_000);
+        await Evaluate();
+        await Evaluate(); // no change → no event
+
+        var published = Assert.Single(_events.Published.OfType<AlertsChanged>());
+        var alert = Assert.Single(published.Alerts);
+        Assert.Equal((Tenant, "anchor", AlertSeverity.Breach, LimitRuleType.CustomerConcentration, 3_500L),
+            (published.TenantId, alert.ScopeKey, alert.Severity, alert.RuleType, alert.BreachThreshold));
+    }
+
+    [Fact]
     public async Task A_scope_that_is_no_longer_measured_resolves()
     {
         _metrics.Share("anchor", 4_000);
@@ -153,6 +168,18 @@ public sealed class LimitEngineTests : IDisposable
     }
 
     public void Dispose() => _db.Dispose();
+
+    private sealed class RecordingPublisher : IEventPublisher
+    {
+        public List<object> Published { get; } = [];
+
+        public Task PublishAsync<TEvent>(TEvent @event, CancellationToken ct)
+            where TEvent : notnull
+        {
+            Published.Add(@event);
+            return Task.CompletedTask;
+        }
+    }
 
     /// <summary>A clock the test moves by hand (no extra package for one method).</summary>
     private sealed class ManualTime(DateTimeOffset start) : TimeProvider

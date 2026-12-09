@@ -80,6 +80,8 @@ services:
       ConnectionStrings__Redis: redis:6379,password=${REDIS_PASSWORD}
       # This stack has no TLS (the production overlay adds Caddy in step 3.3 and must not set this).
       Auth__AllowInsecureHttp: "true"
+      # SPEC F9: simulated payments and invoices while someone watches live updates; labelled in the UI.
+      Demo__GeneratorEnabled: "true"
     depends_on:
       migrator:
         condition: service_completed_successfully

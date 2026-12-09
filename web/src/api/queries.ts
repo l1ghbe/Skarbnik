@@ -9,6 +9,15 @@ export function useDashboard() {
   })
 }
 
+/** Whether the demo event generator runs, so simulated events can be labelled (SPEC F9). */
+export function useDemoStatus() {
+  return useQuery({
+    queryKey: ['demo-status'],
+    queryFn: async ({ signal }) => unwrap(await api.GET('/api/v1/demo', { signal })),
+    staleTime: Infinity,
+  })
+}
+
 export function useFxExposure() {
   return useQuery({
     queryKey: ['fx-exposure'],
