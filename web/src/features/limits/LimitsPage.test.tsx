@@ -52,13 +52,14 @@ afterEach(() => {
 })
 
 describe('LimitsPage', () => {
+  // Testing Library collapses the non-breaking spaces of the page into plain ones before matching.
   it('shows rules and alerts in their units: basis points as percent', async () => {
     serve(viewer)
 
-    expect(await screen.findByText('above 25,00\u00a0%')).toBeDefined()
-    expect(screen.getByText('above 35,00\u00a0%')).toBeDefined()
+    expect(await screen.findByText('above 25,00 %')).toBeDefined()
+    expect(screen.getByText('above 35,00 %')).toBeDefined()
     expect(screen.getByText('12 customers measured')).toBeDefined()
-    expect(await screen.findByText(/Now 40,12\u00a0%/)).toBeDefined()
+    expect(await screen.findByText(/Now 40,12 %/)).toBeDefined()
   })
 
   it('keeps acknowledging disabled for the demo viewer, with the reason', async () => {
