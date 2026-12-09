@@ -2,7 +2,7 @@ import { HubConnectionBuilder, HubConnectionState, LogLevel } from '@microsoft/s
 import { useQueryClient } from '@tanstack/react-query'
 import { useEffect, useState, type ReactNode } from 'react'
 import type { AlertMessage, Dashboard, InvoicesChangedMessage } from '../api/types'
-import { LiveContext, type LiveState, type LiveStatus } from './context'
+import { createFeed, InvoiceFeedContext, LiveContext, type LiveState, type LiveStatus } from './context'
 import { liveHandlers, type LiveEvent } from './events'
 
 /**
@@ -12,6 +12,7 @@ import { liveHandlers, type LiveEvent } from './events'
 export function LiveProvider({ children }: { children: ReactNode }) {
   const client = useQueryClient()
   const [state, setState] = useState<LiveState>({ status: 'connecting', lastEvent: null })
+  const [invoiceFeed] = useState(() => createFeed<InvoicesChangedMessage>())
 
   useEffect(() => {
     const connection = new HubConnectionBuilder()
@@ -31,6 +32,7 @@ export function LiveProvider({ children }: { children: ReactNode }) {
     })
     connection.on('InvoicesChanged', (m: InvoicesChangedMessage) => {
       remember(liveHandlers.InvoicesChanged(client, m))
+      invoiceFeed.publish(m)
     })
     connection.on('AlertChanged', (a: AlertMessage) => {
       remember(liveHandlers.AlertChanged(client, a))
@@ -65,7 +67,11 @@ export function LiveProvider({ children }: { children: ReactNode }) {
         void connection.stop()
       }
     }
-  }, [client])
+  }, [client, invoiceFeed])
 
-  return <LiveContext value={state}>{children}</LiveContext>
+  return (
+    <LiveContext value={state}>
+      <InvoiceFeedContext value={invoiceFeed}>{children}</InvoiceFeedContext>
+    </LiveContext>
+  )
 }

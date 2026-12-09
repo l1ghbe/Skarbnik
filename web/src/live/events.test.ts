@@ -15,7 +15,7 @@ describe('live handlers', () => {
     expect(client.getQueryData(['dashboard'])).toEqual(dashboard)
   })
 
-  it('refreshes invoices and exposure and remembers what happened', () => {
+  it('marks invoice lists stale without refetching them, refreshes exposure and remembers what happened', () => {
     const client = new QueryClient()
     const invalidate = vi.spyOn(client, 'invalidateQueries')
     const message: InvoicesChangedMessage = {
@@ -24,7 +24,7 @@ describe('live handlers', () => {
 
     const event = liveHandlers.InvoicesChanged(client, message)
 
-    expect(invalidate).toHaveBeenCalledWith({ queryKey: ['invoices'] })
+    expect(invalidate).toHaveBeenCalledWith({ queryKey: ['invoices'], refetchType: 'none' })
     expect(invalidate).toHaveBeenCalledWith({ queryKey: ['fx-exposure'] })
     expect(event).toMatchObject({ description: 'Payment received', source: 'demo-generator' })
   })
