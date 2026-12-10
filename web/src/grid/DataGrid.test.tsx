@@ -11,11 +11,14 @@ interface Row {
 afterEach(() => {
   cleanup()
   vi.restoreAllMocks()
+  vi.unstubAllGlobals()
 })
 
 describe('DataGrid with live changes (real AG Grid)', () => {
   it('applies a pushed row through the grid API without AG Grid errors', async () => {
     const errors = vi.spyOn(console, 'error').mockImplementation(() => undefined)
+    // jsdom has no matchMedia; the grid picks its light or dark theme with it.
+    vi.stubGlobal('matchMedia', () => ({ matches: false, addEventListener: () => undefined, removeEventListener: () => undefined }))
     let push: ((changes: RowChange<Row>[]) => void) | undefined
     const changes: Subscribe<RowChange<Row>[]> = (listener) => {
       push = listener
