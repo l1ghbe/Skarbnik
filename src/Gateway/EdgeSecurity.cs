@@ -89,6 +89,12 @@ public static class EdgeSecurity
             headers["Permissions-Policy"] = PermissionsPolicy;
             headers["Cross-Origin-Opener-Policy"] = "same-origin";
             headers.XFrameOptions = "DENY"; // frame-ancestors for browsers that predate CSP 2
+            // Proxied answers carry the upstream's headers; drop any product banner just before the response starts.
+            http.Response.OnStarting(() =>
+            {
+                http.Response.Headers.Remove("Server");
+                return Task.CompletedTask;
+            });
 
             // Too large: refuse before reading it. Bodies without a length (chunked) are capped by the server feature.
             var max = http.RequestServices.GetRequiredService<IOptions<EdgeOptions>>().Value.MaxRequestBodyBytes;

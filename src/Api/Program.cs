@@ -29,7 +29,11 @@ var allowInsecureHttp = builder.Configuration.GetValue<bool>(IdentityModule.Allo
 builder.Services.AddIdentityModule(postgres, allowInsecureHttp);
 
 // SPEC §11: request bodies are capped at the gateway and here (1 MB; the largest real body is a sign-in or a comment).
-builder.WebHost.ConfigureKestrel(o => o.Limits.MaxRequestBodySize = 1024 * 1024);
+builder.WebHost.ConfigureKestrel(o =>
+{
+    o.Limits.MaxRequestBodySize = 1024 * 1024;
+    o.AddServerHeader = false; // no product banner (the gateway strips it from proxied answers too)
+});
 
 // The API is reachable only through the gateway (never published to the host). Trust X-Forwarded-Proto/For from
 // private networks, so behind Caddy (TLS, ADR-002) and the gateway the API knows the browser used HTTPS.
