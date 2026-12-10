@@ -43,9 +43,6 @@ public static class LimitsEndpoints
     public const int DefaultPageSize = 50;
     public const int MaxPageSize = 200;
 
-    /// <summary>How many scopes per rule are listed, worst first (concentration has one per customer).</summary>
-    public const int WorstScopes = 5;
-
     public static IEndpointRouteBuilder MapLimitsEndpoints(this IEndpointRouteBuilder app)
     {
         var api = app.MapGroup("/api/v1").RequireAuthorization(Policies.RiskRead).WithTags("Limits");
@@ -62,26 +59,8 @@ public static class LimitsEndpoints
         return app;
     }
 
-    internal static async Task<Ok<LimitsResponse>> GetLimits(CoreDbContext db, ILimitMetricSource metrics, CancellationToken ct)
-    {
-        var rules = await db.LimitRules.AsNoTracking().OrderBy(r => r.Type).ThenBy(r => r.Name).ToListAsync(ct);
-        var measured = await metrics.MeasureAsync(ct);
-
-        var dtos = rules.Select(rule =>
-        {
-            var observations = (measured.GetValueOrDefault(rule.Type) ?? [])
-                .Select(o => new LimitObservationDto(o.ScopeKey, o.ScopeLabel, o.Value, LimitEvaluator.Status(rule, o.Value)))
-                .OrderByDescending(o => o.Status)
-                .ThenBy(o => rule.Direction == LimitDirection.AboveIsWorse ? -o.Value : o.Value)
-                .ToList();
-            var status = rule.Enabled && observations.Count > 0 ? observations[0].Status : LimitStatus.Ok;
-            return new LimitRuleDto(
-                rule.Id, rule.Type, rule.Name, rule.Unit, rule.Direction, rule.WarningThreshold, rule.BreachThreshold,
-                rule.Enabled, status, observations.Count, [.. observations.Take(WorstScopes)]);
-        });
-
-        return TypedResults.Ok(new LimitsResponse([.. dtos]));
-    }
+    internal static async Task<Ok<LimitsResponse>> GetLimits(LimitPreview preview, ILimitMetricSource metrics, CancellationToken ct) =>
+        TypedResults.Ok(new LimitsResponse(await preview.EvaluateAsync(await metrics.MeasureAsync(ct), ct)));
 
     /// <param name="status">Open, Acknowledged or Resolved; omitted = every active alert.</param>
     /// <param name="page">1-based page number.</param>

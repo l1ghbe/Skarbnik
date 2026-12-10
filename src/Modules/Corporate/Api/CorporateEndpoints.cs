@@ -112,20 +112,7 @@ public static class CorporateEndpoints
     {
         var (snapshot, rates, today) = (await data.LoadAsync(ct), await fx.GetAsync(ct), clock.Today);
 
-        var rows = FxExposure.Calculate(snapshot.Invoices, snapshot.BankBalances, rates, today)
-            .Select(l => new FxExposureRowDto(
-                l.Currency,
-                MoneyDto.Of(l.OpenReceivablesMinor, l.Currency),
-                MoneyDto.Of(l.OpenPayablesMinor, l.Currency),
-                MoneyDto.Of(l.CashMinor, l.Currency),
-                MoneyDto.Of(l.NetMinor, l.Currency),
-                l.MidRate.ToString(CultureInfo.InvariantCulture),
-                l.TableNo,
-                l.TableDate,
-                MoneyDto.Pln(l.NetPlnMinor)))
-            .ToList();
-
-        return TypedResults.Ok(new FxExposureResponse(today, rows));
+        return TypedResults.Ok(new FxExposureResponse(today, CorporateViews.Exposure(snapshot, rates, today)));
     }
 
     /// <summary>Accepts only the enum's names (case-insensitive) — never numbers like "1" (SPEC §11 input validation).</summary>

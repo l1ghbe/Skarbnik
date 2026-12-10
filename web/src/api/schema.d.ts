@@ -206,6 +206,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/scenarios/fx-shock": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Exposure, forecast and limit status with FX rates moved from today on, next to the baseline. */
+        post: operations["RunFxShock"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -299,6 +316,18 @@ export interface components {
             /** Format: date */
             tableDate: string;
             netPln: components["schemas"]["MoneyDto"];
+        };
+        FxShockRequest: {
+            shocks: null | {
+                [key: string]: number;
+            };
+        };
+        FxShockResponse: {
+            shocks: {
+                [key: string]: number;
+            };
+            baseline: components["schemas"]["ScenarioView"];
+            scenario: components["schemas"]["ScenarioView"];
         };
         HttpValidationProblemDetails: {
             type?: null | string;
@@ -405,6 +434,11 @@ export interface components {
         MoneyDto: {
             amount: string;
             currency: components["schemas"]["Currency"];
+        };
+        ScenarioView: {
+            dashboard: components["schemas"]["DashboardResponse"];
+            exposure: components["schemas"]["FxExposureRowDto"][];
+            limits: components["schemas"]["LimitRuleDto"][];
         };
     };
     responses: never;
@@ -711,6 +745,39 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content?: never;
+            };
+        };
+    };
+    RunFxShock: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["FxShockRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FxShockResponse"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["HttpValidationProblemDetails"];
+                };
             };
         };
     };

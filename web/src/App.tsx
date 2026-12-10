@@ -15,6 +15,8 @@ const InvoicesPage = lazy(() => import('./features/invoices/InvoicesPage').then(
 
 const LimitsPage = lazy(() => import('./features/limits/LimitsPage').then((m) => ({ default: m.LimitsPage })))
 
+const ScenariosPage = lazy(() => import('./features/scenarios/ScenariosPage').then((m) => ({ default: m.ScenariosPage })))
+
 const queryClient = new QueryClient({ defaultOptions: { queries: { staleTime: 30_000, retry: 1 } } })
 
 function UserMenu() {
@@ -50,6 +52,7 @@ function Shell() {
         <NavLink to="/" end>Dashboard</NavLink>
         <NavLink to="/invoices">Receivables &amp; payables</NavLink>
         <AlertsLink />
+        <NavLink to="/scenarios">Scenarios</NavLink>
         <LiveIndicator />
         <UserMenu />
       </nav>
@@ -60,6 +63,7 @@ function Shell() {
             <Route path="/" element={<DashboardPage />} />
             <Route path="/invoices" element={<InvoicesPage />} />
             <Route path="/limits" element={<LimitsPage />} />
+            <Route path="/scenarios" element={<ScenariosPage />} />
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>
         </Suspense>

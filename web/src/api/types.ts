@@ -21,6 +21,8 @@ export type AlertStatus = Schemas['AlertStatus']
 export type LimitRule = Schemas['LimitRuleDto']
 export type LimitUnit = Schemas['LimitUnit']
 export type LimitStatus = Schemas['LimitStatus']
+export type FxShockResult = Schemas['FxShockResponse']
+export type ScenarioView = Schemas['ScenarioView']
 
 // Hub messages (/hubs/risk). They are not REST responses, so OpenAPI does not describe them; these mirror
 // InvoicesChangedMessage in the API (src/Modules/Corporate/Api/Contracts.cs).

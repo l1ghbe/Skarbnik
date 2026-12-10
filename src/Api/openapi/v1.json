@@ -387,6 +387,47 @@
           }
         }
       }
+    },
+    "/api/v1/scenarios/fx-shock": {
+      "post": {
+        "tags": [
+          "Scenarios"
+        ],
+        "summary": "Exposure, forecast and limit status with FX rates moved from today on, next to the baseline.",
+        "operationId": "RunFxShock",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/FxShockRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FxShockResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HttpValidationProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
     }
   },
   "components": {
@@ -703,6 +744,47 @@
           },
           "netPln": {
             "$ref": "#/components/schemas/MoneyDto"
+          }
+        }
+      },
+      "FxShockRequest": {
+        "required": [
+          "shocks"
+        ],
+        "type": "object",
+        "properties": {
+          "shocks": {
+            "type": [
+              "null",
+              "object"
+            ],
+            "additionalProperties": {
+              "type": "number",
+              "format": "double"
+            }
+          }
+        }
+      },
+      "FxShockResponse": {
+        "required": [
+          "shocks",
+          "baseline",
+          "scenario"
+        ],
+        "type": "object",
+        "properties": {
+          "shocks": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "number",
+              "format": "double"
+            }
+          },
+          "baseline": {
+            "$ref": "#/components/schemas/ScenarioView"
+          },
+          "scenario": {
+            "$ref": "#/components/schemas/ScenarioView"
           }
         }
       },
@@ -1072,6 +1154,31 @@
             "$ref": "#/components/schemas/Currency"
           }
         }
+      },
+      "ScenarioView": {
+        "required": [
+          "dashboard",
+          "exposure",
+          "limits"
+        ],
+        "type": "object",
+        "properties": {
+          "dashboard": {
+            "$ref": "#/components/schemas/DashboardResponse"
+          },
+          "exposure": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/FxExposureRowDto"
+            }
+          },
+          "limits": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/LimitRuleDto"
+            }
+          }
+        }
       }
     }
   },
@@ -1084,6 +1191,9 @@
     },
     {
       "name": "Limits"
+    },
+    {
+      "name": "Scenarios"
     }
   ]
 }

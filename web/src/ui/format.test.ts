@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { compareAmounts, formatLimitValue, formatAmount, formatDate, formatMoney, formatRunway } from './format'
+import { amountChange, compareAmounts, formatChange, formatLimitValue, formatAmount, formatDate, formatMoney, formatRunway } from './format'
 
 const nbsp = ' '
 
@@ -60,5 +60,20 @@ describe('formatLimitValue', () => {
   it('shows grosze as PLN', () => {
     expect(formatLimitValue(150_000_000, 'PlnMinor')).toBe(`1${nbsp}500${nbsp}000,00${nbsp}PLN`)
     expect(formatLimitValue(-12_345, 'PlnMinor')).toBe(`-123,45${nbsp}PLN`)
+  })
+})
+
+describe('amountChange', () => {
+  it('subtracts exactly on minor units and signs the result', () => {
+    expect(amountChange('10443.82', '10000.00')).toBe('+443.82')
+    expect(amountChange('-0.10', '0.20')).toBe('-0.30')
+    expect(amountChange('0.30', '0.10')).toBe('+0.20') // 0.3 - 0.1 without floating point
+    expect(amountChange('5.00', '5.00')).toBe('0.00')
+    expect(amountChange('n/a', '5.00')).toBe('')
+  })
+
+  it('formats a change with its sign', () => {
+    expect(formatChange('+1234.50')).toBe(`+1${nbsp}234,50`)
+    expect(formatChange('-5.00')).toBe('-5,00')
   })
 })

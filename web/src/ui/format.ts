@@ -88,3 +88,33 @@ export function formatLimitValue(value: number, unit: 'BasisPoints' | 'PlnMinor'
     ? `${formatAmount(hundredths(value))}${groupSeparator}%`
     : formatMoney({ amount: hundredths(value), currency: 'PLN' })
 }
+
+function toMinor(amount: string): bigint | undefined {
+  const match = amountPattern.exec(amount)
+  if (!match) {
+    return undefined
+  }
+  const [, sign, integer, fraction] = match
+  const minor = BigInt(integer + fraction)
+  return sign === '-' ? -minor : minor
+}
+
+/**
+ * Difference of two API amounts as an amount string ("−523.10" → "-523.10", "+1.00" style sign added for gains):
+ * exact integer maths on minor units, so a scenario's change is never a floating-point artefact.
+ */
+export function amountChange(after: string, before: string): string {
+  const [a, b] = [toMinor(after), toMinor(before)]
+  if (a === undefined || b === undefined) {
+    return ''
+  }
+  const diff = a - b
+  const abs = diff < 0n ? -diff : diff
+  const text = `${(abs / 100n).toString()}.${(abs % 100n).toString().padStart(2, '0')}`
+  return diff < 0n ? `-${text}` : diff > 0n ? `+${text}` : text
+}
+
+/** "+1234.50" or "-5.00" → "+1 234,50" / "-5,00"; the sign is kept so a change reads as one. */
+export function formatChange(change: string): string {
+  return change.startsWith('+') ? `+${formatAmount(change.slice(1))}` : formatAmount(change)
+}
