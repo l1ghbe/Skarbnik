@@ -5,6 +5,7 @@
 using Skarbnik.Gateway;
 
 var builder = WebApplication.CreateBuilder(args);
+builder.AddSkarbnikTelemetry(); // traces, metrics, logs (SPEC §13)
 
 builder.WebHost.ConfigureKestrel(o =>
 {
@@ -18,6 +19,7 @@ builder.Services.AddReverseProxy()
 
 var app = builder.Build();
 
+app.UseTraceResponse();
 app.UseEdgeSecurity();
 app.UseWebSockets();
 app.UseDefaultFiles();

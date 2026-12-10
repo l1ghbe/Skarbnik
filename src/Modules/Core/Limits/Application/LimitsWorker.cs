@@ -3,6 +3,7 @@ using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
+using Skarbnik.Core.Diagnostics;
 using Skarbnik.Core.Tenancy;
 
 namespace Skarbnik.Core.Limits.Application;
@@ -46,6 +47,7 @@ internal sealed partial class LimitsWorker(
 
     private async Task RunAsync(Guid tenantId, CancellationToken ct)
     {
+        using var activity = Tracing.StartJob("limits.evaluate", tenantId);
         try
         {
             await using var scope = scopes.CreateAsyncScope();
@@ -55,10 +57,12 @@ internal sealed partial class LimitsWorker(
         catch (DbUpdateException ex) when (!ct.IsCancellationRequested)
         {
             // A concurrent acknowledgement or evaluation won; the next run starts from the new state.
+            Tracing.Fail(activity, ex);
             LogConflict(ex, tenantId);
         }
         catch (Exception ex) when (!ct.IsCancellationRequested)
         {
+            Tracing.Fail(activity, ex);
             LogRunFailed(ex, tenantId);
         }
     }

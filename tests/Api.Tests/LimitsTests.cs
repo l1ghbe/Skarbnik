@@ -76,6 +76,23 @@ public sealed class LimitsTests(TestApi api) : IClassFixture<TestApi>
     }
 
     [Fact]
+    public async Task The_acknowledgement_is_audited_with_the_trace_id_of_the_request()
+    {
+        // The gateway starts the trace and passes it on in traceparent (SPEC §13); the API joins it.
+        var traceId = System.Diagnostics.ActivityTraceId.CreateRandom().ToHexString();
+        var (_, alert) = await SeedAsync();
+        using var analyst = await api.SignInAsync(Roles.Analyst);
+
+        using var response = await analyst.PostAsync(AcknowledgeUrl(alert.Id), new { comment = "traced" },
+            headers: new Dictionary<string, string> { ["traceparent"] = $"00-{traceId}-00f067aa0ba902b7-01" });
+
+        Assert.Equal(HttpStatusCode.OK, response.StatusCode);
+        var entry = await WithDbAsync(Tenants.Demo, db => db.AuditEvents.AsNoTracking()
+            .SingleAsync(e => e.EntityId == alert.Id.ToString() && e.Action == AlertActions.Acknowledged, Ct));
+        Assert.Equal(traceId, entry.CorrelationId);
+    }
+
+    [Fact]
     public async Task Viewer_and_demo_cannot_acknowledge()
     {
         var (_, alert) = await SeedAsync();

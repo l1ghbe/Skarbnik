@@ -174,7 +174,8 @@ public class TestApi : WebApplicationFactory<Program>
 
         public Task<HttpResponseMessage> GetAsync(string url) => Client.GetAsync(new Uri(url, UriKind.Relative));
 
-        public async Task<HttpResponseMessage> PostAsync(string url, object body, bool withAntiforgery = true)
+        public async Task<HttpResponseMessage> PostAsync(
+            string url, object body, bool withAntiforgery = true, IReadOnlyDictionary<string, string>? headers = null)
         {
             using var request = new HttpRequestMessage(HttpMethod.Post, new Uri(url, UriKind.Relative))
             {
@@ -183,6 +184,10 @@ public class TestApi : WebApplicationFactory<Program>
             if (withAntiforgery && Xsrf is not null)
             {
                 request.Headers.Add(AntiforgeryExtensions.HeaderName, Xsrf);
+            }
+            foreach (var (name, value) in headers ?? new Dictionary<string, string>())
+            {
+                request.Headers.Add(name, value);
             }
 
             var response = await Client.SendAsync(request);

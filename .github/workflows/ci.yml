@@ -296,17 +296,24 @@ jobs:
           curl -fsS -b demo.jar $base/api/v1/alerts -o alerts.json
           id=$(python3 -c 'import json; print(next(a["id"] for a in json.load(open("alerts.json"))["items"] if a["ruleType"] == "CustomerConcentration" and a["status"] == "Open"))')
           echo "open concentration alert: $id"
-          ack() { curl -s -o ack.json -w '%{http_code}' -b "$1" -c "$1" -X POST -H "X-XSRF-TOKEN: $(xsrf "$1")" \
+          # A browser-chosen traceparent: the gateway must ignore it and start its own trace (SPEC §13).
+          browser_trace=4bf92f3577b34da6a3ce929d0e0e4736
+          ack() { curl -s -o ack.json -D ack.headers -w '%{http_code}' -b "$1" -c "$1" -X POST -H "X-XSRF-TOKEN: $(xsrf "$1")" \
+            -H "traceparent: 00-$browser_trace-00f067aa0ba902b7-01" \
             -H 'Content-Type: application/json' -d '{"comment":"CI: checked with the customer"}' "$base/api/v1/alerts/$id/acknowledge"; }
           test "$(ack demo.jar)" = "403"   # the demo Viewer is read-only
           test "$(ack exec.jar)" = "200"
           python3 -c 'import json; a = json.load(open("ack.json")); assert a["status"] == "Acknowledged", a; print("acknowledged:", a["acknowledgementComment"])'
+          trace=$(awk -F- 'tolower($0) ~ /^traceresponse:/ { print $2 }' ack.headers)
+          echo "trace of the acknowledgement: $trace"
+          [[ "$trace" =~ ^[0-9a-f]{32}$ ]]
+          test "$trace" != "$browser_trace"
           test "$(ack exec.jar)" = "409"   # already acknowledged
           audited=$($compose exec -T postgres sh -c \
             'PGPASSWORD="$APP_DB_PASSWORD" psql -h 127.0.0.1 -U skarbnik_app -d skarbnik -v ON_ERROR_STOP=1 -tAc "$1"' sh \
-            "SELECT count(*) FROM core.audit_events WHERE action = 'AlertAcknowledged' AND entity_id = '$id' AND actor_id IS NOT NULL AND after::text LIKE '%checked with the customer%'")
+            "SELECT count(*) FROM core.audit_events WHERE action = 'AlertAcknowledged' AND entity_id = '$id' AND actor_id IS NOT NULL AND after::text LIKE '%checked with the customer%' AND correlation_id = '$trace'")
           test "$audited" = "1"
-          echo "acknowledgement is in the audit log"
+          echo "acknowledgement is in the audit log, tied to the gateway's trace $trace"
 
       - name: FX shock scenario on the real data (EUR -5%), stateless and fast
         run: |

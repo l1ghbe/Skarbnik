@@ -2,6 +2,7 @@
 using System.Text.Json.Serialization;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.HttpOverrides;
+using Skarbnik.Api;
 using Skarbnik.Api.Health;
 using Skarbnik.Api.Live;
 using Skarbnik.Core;
@@ -19,6 +20,7 @@ using Skarbnik.Identity;
 using Skarbnik.Identity.Api;
 
 var builder = WebApplication.CreateBuilder(args);
+builder.AddSkarbnikTelemetry(); // traces, metrics, logs (SPEC §13)
 
 // The one place that decides "today" (SPEC §6.1).
 builder.Services.AddSingleton(TimeProvider.System);

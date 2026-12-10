@@ -266,3 +266,18 @@ Verify:
 - `tests/Gateway.Tests/StaticAssetsTests.cs` (14): br/gzip chosen by Accept-Encoding and decoded back to the original; plain file without an accepted encoding, still with `Vary`; no variant → served as is; cache headers on hashed assets, `/`, `/index.html` and a client route; security headers on compressed answers; API answers not compressed.
 - CI compose: through the real gateway the main bundle comes back as `br`, `text/javascript`, immutable and under half the plain size; `/` is `no-cache`; an API answer has no `Content-Encoding`.
 - Local stack: main bundle 538 837 B plain, 165 304 B gzip, 142 258 B br. Cold load of `/login` (3 runs each): 139 KB JS on the wire; LCP 292–304 ms on 10 Mbit/s, 40 ms (was 652–668 ms). Demo sign-in, dashboard, grid and live updates work; no new console errors.
+
+## 2026-12-10 — OpenTelemetry tracing (SPEC §13)
+What:
+- **Gateway and API** record traces, metrics and logs with OpenTelemetry (`src/Gateway/Telemetry.cs`, `src/Api/Telemetry.cs`; packages `OpenTelemetry.Extensions.Hosting`, `.Instrumentation.AspNetCore`, `.Instrumentation.Http`, `.Exporter.OpenTelemetryProtocol` 1.21.0, approved by the owner). One request is one trace: gateway → YARP → API → every Npgsql command; SignalR and NBP calls too. Health probes are not traced. Console log lines carry `TraceId`/`SpanId`.
+- **Background jobs** (limit evaluation, demo events, FX sync) start their own trace per run (`Skarbnik.Core.Diagnostics.Tracing`).
+- **Audit correlation id = W3C trace id** (32 hex) for acknowledgements and limit evaluations, instead of `ack-…`/`limits-…` random ids; a random id of the same shape when nothing traces.
+- **Trust boundary:** the gateway ignores a browser's `traceparent` (both ASP.NET's propagator and OpenTelemetry's own extraction are disabled for incoming requests; a test caught the second one) and returns its trace id in `traceresponse`. The API joins the gateway's trace.
+- **Export only when asked:** `deploy/docker-compose.observability.yml` adds the Aspire dashboard (UI on `127.0.0.1:18888`, OTLP on the internal network) and sets `OTEL_EXPORTER_OTLP_ENDPOINT`; without it nothing leaves the process.
+Decision (owner, variant A): Aspire dashboard rather than Jaeger (traces, structured logs and metrics in one UI). An overlay file instead of a compose profile: no conditional variables in the main file. Redis is not traced per command: its OpenTelemetry instrumentation is pre-release.
+Why: SPEC §13; closes the "no request tracing" gap in the threat model.
+Verify:
+- Tests: `LimitsTests › The_acknowledgement_is_audited_with_the_trace_id_of_the_request`; `LimitEngineTests › Audit_events_carry_before_after_and_the_trace_id_of_the_run`, `› Without_tracing_the_correlation_id_is_still_a_trace_shaped_id`; `EdgeSecurityTests › Every_request_starts_its_own_trace_and_says_which`.
+- CI compose: the acknowledgement is sent with a fixed browser `traceparent`; the answer's `traceresponse` has a different id, and the audit row's `correlation_id` equals it.
+- Local stack with the overlay: an acknowledgement shows in the dashboard as gateway → proxy → API → 3 SQL spans (29.6 ms), and its trace id is in the audit row; `limits.evaluate` and `fxrates.sync` runs appear as their own traces, the evaluation's id matching its `AlertOpened` audit row.
+

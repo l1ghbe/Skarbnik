@@ -3,6 +3,7 @@ using System.Text.Json.Serialization;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging;
 using Skarbnik.Core.Audit;
+using Skarbnik.Core.Diagnostics;
 using Skarbnik.Core.Events;
 using Skarbnik.Core.Limits.Domain;
 using Skarbnik.Core.Limits.Infrastructure;
@@ -32,7 +33,7 @@ public sealed partial class LimitEngine(
     public async Task<EvaluationSummary> EvaluateAsync(CancellationToken ct)
     {
         var now = time.GetUtcNow();
-        var correlationId = $"limits-{Guid.CreateVersion7():N}";
+        var correlationId = Tracing.CorrelationId(); // the trace of this run (LimitsWorker) or of the request
         var rules = await db.LimitRules.ToListAsync(ct);
         var active = await db.Alerts.Where(a => a.Status != AlertStatus.Resolved).ToListAsync(ct);
         var measured = await metrics.MeasureAsync(ct);

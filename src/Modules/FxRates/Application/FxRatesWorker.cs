@@ -2,6 +2,7 @@ using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
+using Skarbnik.Core.Diagnostics;
 using Skarbnik.Core.Limits.Application;
 
 namespace Skarbnik.FxRates.Application;
@@ -22,6 +23,7 @@ internal sealed partial class FxRatesWorker(
         using var timer = new PeriodicTimer(options.Value.PollInterval, time);
         do
         {
+            using var activity = Tracing.StartJob("fxrates.sync");
             try
             {
                 await using var scope = scopes.CreateAsyncScope();
@@ -33,6 +35,7 @@ internal sealed partial class FxRatesWorker(
             catch (Exception ex) when (!stoppingToken.IsCancellationRequested)
             {
                 // Never let one failed run (e.g. the database restarting) stop the worker.
+                Tracing.Fail(activity, ex);
                 LogRunFailed(ex);
             }
         }

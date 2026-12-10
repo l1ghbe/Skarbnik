@@ -1,6 +1,8 @@
+using System.Diagnostics;
 using System.Text.Json;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging.Abstractions;
+using Skarbnik.Core.Diagnostics;
 using Skarbnik.Core.Events;
 using Skarbnik.Core.Limits.Application;
 using Skarbnik.Core.Limits.Domain;
@@ -98,19 +100,47 @@ public sealed class LimitEngineTests : IDisposable
     }
 
     [Fact]
-    public async Task Audit_events_carry_before_after_and_a_correlation_id()
+    public async Task Audit_events_carry_before_after_and_the_trace_id_of_the_run()
     {
+        using var listener = ListenToSkarbnikSpans();
         _metrics.Share("anchor", 3_000);
         await Evaluate();
         _metrics.Share("anchor", 3_600);
-        await Evaluate();
+        string traceId;
+        using (var run = Tracing.StartJob("limits.evaluate", Tenant)) // what LimitsWorker does for every run
+        {
+            Assert.NotNull(run);
+            traceId = run.TraceId.ToHexString();
+            await Evaluate();
+        }
 
         var escalated = Context(Tenant).AuditEvents.AsNoTracking().Single(e => e.Action == AlertActions.Escalated);
         Assert.Equal((nameof(Alert), Tenant, (Guid?)null), (escalated.EntityType, escalated.TenantId, escalated.ActorId));
-        Assert.StartsWith("limits-", escalated.CorrelationId, StringComparison.Ordinal);
+        Assert.Equal(traceId, escalated.CorrelationId); // the audit event leads to the trace of the run that wrote it
         Assert.Equal("Warning", JsonDocument.Parse(escalated.Before!).RootElement.GetProperty("severity").GetString());
         Assert.Equal("Breach", JsonDocument.Parse(escalated.After!).RootElement.GetProperty("severity").GetString());
         Assert.Equal(_time.GetUtcNow(), escalated.OccurredAt);
+    }
+
+    [Fact]
+    public async Task Without_tracing_the_correlation_id_is_still_a_trace_shaped_id()
+    {
+        _metrics.Share("anchor", 3_000);
+        await Evaluate();
+
+        var opened = Context(Tenant).AuditEvents.AsNoTracking().Single(e => e.Action == AlertActions.Opened);
+        Assert.Matches("^[0-9a-f]{32}$", opened.CorrelationId);
+    }
+
+    private static ActivityListener ListenToSkarbnikSpans()
+    {
+        var listener = new ActivityListener
+        {
+            ShouldListenTo = source => source.Name == Tracing.SourceName,
+            Sample = (ref ActivityCreationOptions<ActivityContext> _) => ActivitySamplingResult.AllDataAndRecorded,
+        };
+        ActivitySource.AddActivityListener(listener);
+        return listener;
     }
 
     [Fact]
