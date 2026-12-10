@@ -2,6 +2,7 @@ using System.Net;
 using System.Security.Claims;
 using System.Text.Json;
 using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc.Testing;
 using Microsoft.Extensions.DependencyInjection;
 using Skarbnik.Core.Security;
 using Xunit;
@@ -154,5 +155,55 @@ public sealed class AuthTests(TestApi api) : IClassFixture<TestApi>
 
         var anonymous = await authorization.AuthorizeAsync(new ClaimsPrincipal(new ClaimsIdentity()), policy);
         Assert.False(anonymous.Succeeded);
+    }
+    /// <summary>
+    /// A session that ends (idle timeout) leaves the old user's XSRF-TOKEN behind, and anti-forgery tokens are bound
+    /// to the user. The login page asks <c>/me</c> first, so its 401 hands out an anonymous token for the next sign-in.
+    /// </summary>
+    [Fact]
+    public async Task After_the_session_expires_me_issues_a_fresh_token_so_signing_in_again_works()
+    {
+        using var demo = await api.DemoAsync();
+        var staleToken = demo.Xsrf!;
+        // The browser after the session cookie is gone: only the anti-forgery cookie and the old readable token remain.
+        var cookies = demo.CookieHeader.Split("; ").Where(c => !c.StartsWith("__Host-skarbnik=", StringComparison.Ordinal)).ToDictionary(
+            c => c[..c.IndexOf('=', StringComparison.Ordinal)], c => c[(c.IndexOf('=', StringComparison.Ordinal) + 1)..], StringComparer.Ordinal);
+        using var browser = api.CreateClient(new WebApplicationFactoryClientOptions { BaseAddress = new Uri("https://localhost"), HandleCookies = false });
+
+        async Task<HttpResponseMessage> Send(HttpMethod method, string url, string? token)
+        {
+            using var request = new HttpRequestMessage(method, new Uri(url, UriKind.Relative));
+            request.Headers.Add("Cookie", string.Join("; ", cookies.Select(c => $"{c.Key}={c.Value}")));
+            if (token is not null)
+            {
+                request.Headers.Add(AntiforgeryExtensions.HeaderName, token);
+                request.Content = System.Net.Http.Json.JsonContent.Create(new { });
+            }
+            var response = await browser.SendAsync(request, TestContext.Current.CancellationToken);
+            foreach (var set in response.Headers.TryGetValues("Set-Cookie", out var all) ? all : [])
+            {
+                var pair = set.Split(';')[0];
+                cookies[pair[..pair.IndexOf('=', StringComparison.Ordinal)]] = pair[(pair.IndexOf('=', StringComparison.Ordinal) + 1)..];
+            }
+            return response;
+        }
+
+        using (var stale = await Send(HttpMethod.Post, "/api/v1/auth/demo", staleToken))
+        {
+            Assert.Equal(HttpStatusCode.BadRequest, stale.StatusCode); // the bug: the old user's token is refused
+        }
+
+        using (var me = await Send(HttpMethod.Get, "/api/v1/auth/me", null))
+        {
+            Assert.Equal(HttpStatusCode.Unauthorized, me.StatusCode);
+            var body = await me.Content.ReadAsStringAsync(TestContext.Current.CancellationToken);
+            Assert.DoesNotContain("email", body, StringComparison.OrdinalIgnoreCase); // still nothing about any user
+            Assert.DoesNotContain("role", body, StringComparison.OrdinalIgnoreCase);
+        }
+        var fresh = Uri.UnescapeDataString(cookies[AntiforgeryExtensions.RequestTokenCookie]);
+        Assert.NotEqual(staleToken, fresh);
+
+        using var signIn = await Send(HttpMethod.Post, "/api/v1/auth/demo", fresh);
+        Assert.Equal(HttpStatusCode.OK, signIn.StatusCode);
     }
 }

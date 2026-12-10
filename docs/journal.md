@@ -214,3 +214,13 @@ Why: part 2 of the redesign agreed with the owner (variant A: frontend only, exi
 Size: first screen JS 167.2 KB gzip + CSS 9.9 KB (budget 300 KB); charts and the grid stay in lazy chunks.
 Verify: every screen in the running stack at 1440, 1280 and 900 px, light and dark; the scenario run with EUR −5%/USD +3% and EUR −20%. Screen tests keep their checks; only selectors changed where the markup did (dashboard exposure value, routed fetch stubs), plus a ResizeObserver stub for the Radix slider in jsdom and a test for the slider position.
 Found, not fixed here: after the session expires, the leftover `XSRF-TOKEN` cookie is bound to the old user, so the next sign-in answers 400 until the browser drops the cookie. A separate fix.
+
+## 2026-12-10 — Fix: signing in again after the session expired
+What: after the idle timeout the session cookie is gone but the readable `XSRF-TOKEN` stays. Anti-forgery tokens are bound to the user, so the next sign-in sent the old user's token as an anonymous caller and got 400 ("Sign-in failed") until the browser dropped the cookie. Found during the redesign check in the running app.
+Fix: `GET /auth/me` is now reachable anonymously only to answer 401 as before, together with a fresh anonymous token pair. The login page always asks `/me` first, so the token is fresh by the time the button is pressed. Signed-in callers are checked against the `RiskRead` policy inside the handler, as the endpoint policy did; nothing about any user is returned to an anonymous caller. No frontend change.
+Why: SPEC §11 sessions; a visitor coming back after a break must be able to sign in.
+Verify:
+- New integration test: demo sign-in, then the session cookie is dropped and the old token kept. A sign-in with it gets 400 (the bug); `/me` answers 401 with a new token and no user data; the sign-in with the new token succeeds.
+- Deny-by-default and anti-forgery architecture tests unchanged and green; 201 backend tests pass.
+- Running app (headless Chrome over CDP): sign in as demo, delete the session cookie, open /login, sign in again → dashboard, no error.
+Learned: a token bound to an identity has to be reissued whenever the identity changes — including when it silently expires, not only on sign-in and sign-out.
