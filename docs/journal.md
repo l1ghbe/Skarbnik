@@ -176,3 +176,14 @@ Verify:
 - CI compose: EUR −5% on the real demo data changes EUR exposure and the forecast minimum; the time of 10 calls is printed, with a generous 1 s check for noisy runners (actual figure below).
 Measured (CI compose, demo data, through the gateway): 10 calls 30–37 ms, p90 36 ms (target p95 < 300 ms). EUR −5%: EUR net exposure 438 609.93 EUR is worth 1 952 384.38 → 1 854 765.16 PLN (rate 4.4513 → 4.228735); cash today 2 535 621.70 → 2 494 447.18 PLN; 13-week minimum 1 298 847.43 → 1 205 145.58 PLN. Both limit statuses stay (Breach, Warning): −5% is not enough to push the forecast minimum below the 1 000 000 PLN breach level.
 Learned: a scenario is cheap when the calculations are pure functions of (data, rates, today) — the what-if is the same code called with a different rate table.
+
+## 2026-12-10 — Fix: invoices grid invisible, live transactions refused
+What: The first look at the running app (Docker now installed locally) showed two bugs that tests and CI had not caught.
+1. **The invoices grid was invisible.** AG Grid 36 wraps its root in `display: contents` elements, so `height: 100%` no longer reached it and the grid collapsed to 2 px. Fixed by stretching it with flex (`.grid` → AgGridReact's div → `.ag-root-wrapper`).
+2. **Live transactions failed.** `applyTransactionAsync`, `flushAsyncTransactions` and `getRowNode` need `ClientSideRowModelApiModule` and `RowApiModule`. Neither was registered, so every pushed change logged "AG Grid error #200" and was dropped; the grid only caught up on reload.
+`ValidationModule` is now registered in development builds only, so such errors are spelled out there; production drops it. The invoices chunk grew by 1.5 KB, the two API modules.
+Why: step 1.5 and 2.4 deliverables ("grid updates live without losing sort/filter"); SPEC §8.1.
+Verify:
+- New `DataGrid.test.tsx` renders the real AG Grid in jsdom, pushes a row and expects it on screen with no AG Grid error. It fails without the modules.
+- In the running app (compose, built-in browser): the grid shows 1440×900 with totals pinned. With status "All" and sorted by Issued, descending, 7 generator events in 25 s brought new rows to the top with the change flash and no console errors.
+Learned: unit tests with a fake grid target proved the stream logic, not the wiring to the real grid. A component test against the real library and one look at the running app would have caught both bugs on day one.

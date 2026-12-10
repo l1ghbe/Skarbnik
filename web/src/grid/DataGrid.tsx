@@ -1,12 +1,15 @@
 import {
   CellStyleModule,
+  ClientSideRowModelApiModule,
   ClientSideRowModelModule,
   ColumnApiModule,
   HighlightChangesModule,
   ModuleRegistry,
   PinnedRowModule,
   QuickFilterModule,
+  RowApiModule,
   RowStyleModule,
+  ValidationModule,
   colorSchemeDark,
   themeQuartz,
   type ColDef,
@@ -29,7 +32,13 @@ ModuleRegistry.registerModules([
   CellStyleModule,
   ColumnApiModule,
   HighlightChangesModule, // flashCells for live changes
+  ClientSideRowModelApiModule, // applyTransactionAsync, flushAsyncTransactions for live changes
+  RowApiModule, // getRowNode for live changes
 ])
+// Full error messages while developing; production builds drop this (import.meta.env.DEV is false there).
+if (import.meta.env.DEV) {
+  ModuleRegistry.registerModules([ValidationModule])
+}
 
 const lightTheme = themeQuartz.withParams({ fontFamily: 'inherit', fontSize: 13 })
 const darkTheme = lightTheme.withPart(colorSchemeDark)

@@ -64,8 +64,11 @@ body {
 .search input { padding: 0.3rem 0.5rem; min-width: 16rem; }
 .note { margin: 0; font-size: 0.85rem; color: var(--muted); }
 
-.grid { flex: 1; min-height: 480px; }
-.grid > div { height: 100%; }
+/* AG Grid 36 wraps its root in display:contents elements, so a percentage height no longer reaches it: stretch it
+   with flex instead (the wrapper div from AgGridReact → the grid root), or the grid collapses to 2px. */
+.grid { flex: 1; min-height: 480px; display: flex; flex-direction: column; }
+.grid > div { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+.grid .ag-root-wrapper { flex: 1; min-height: 0; }
 .cell-number { text-align: right; font-variant-numeric: tabular-nums; }
 .header-number .ag-header-cell-label { justify-content: flex-end; }
 .row-overdue { background: var(--overdue-bg); }
