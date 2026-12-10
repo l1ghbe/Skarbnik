@@ -224,3 +224,16 @@ Verify:
 - Deny-by-default and anti-forgery architecture tests unchanged and green; 201 backend tests pass.
 - Running app (headless Chrome over CDP): sign in as demo, delete the session cookie, open /login, sign in again → dashboard, no error.
 Learned: a token bound to an identity has to be reissued whenever the identity changes — including when it silently expires, not only on sign-in and sign-out.
+
+## 2026-12-10 — Step 3.2: security hardening at the edge
+What:
+- **Security headers on every gateway response** (SPA, proxied API, 404): a strict CSP (`script-src 'self'`, `connect-src 'self'`, `object-src 'none'`, `base-uri 'none'`, `frame-ancestors 'none'`), `X-Content-Type-Options: nosniff`, `Referrer-Policy: no-referrer`, `Permissions-Policy` (sensors, camera, mic, payment off), `Cross-Origin-Opener-Policy: same-origin`, `X-Frame-Options: DENY`. HSTS (1 year) on HTTPS requests only; the local stack runs plain HTTP. No `Server` header.
+- **Rate limits (ASP.NET rate limiter, no new packages):** 600 requests/min per IP and 300/min per session (a hash of the session cookie: sessions are told apart without decrypting the cookie). Sign-in (`POST /auth/login`, `/auth/demo`) has its own YARP route with 10/min per IP. Rejections are 429 with `Retry-After: 60`; the login page says "Too many sign-in attempts". Per account, Identity's lockout after 5 wrong passwords already applies (the gateway cannot see the email).
+- **Request bodies:** 1 MB at the gateway (refused with 413 before the API) and in the API's Kestrel. A CSV import route will get its own limit when it exists.
+- **Forwarded headers in the gateway:** behind Caddy (step 3.3) limits must count the browser's address, not Caddy's; only private-network peers are trusted.
+Decision: `style-src 'self' 'unsafe-inline'`, agreed with the owner (variant A). AG Grid's theming API and Radix inject styles at runtime; injected CSS cannot execute code, and scripts stay strictly `'self'`. A nonce-based style policy would need the gateway to rewrite index.html per request; possible later.
+Why: SPEC §11 (transport & browser, API rate limits, body limits), step 3.2.
+Verify:
+- New `tests/Gateway.Tests` (9): headers on the SPA, a client route, a proxied path and a 404; `script-src` is exactly `'self'`; the 4th sign-in with a limit of 3 gets 429 + Retry-After; pages do not count against sign-in; a session hits its own limit; a body over 1 MB gets 413.
+- CI compose: curl sees the headers through the real gateway, 413 on a 1.1 MB body, and a burst of 12 sign-ins ends in 429 with Retry-After (run last).
+- Running app: every screen, the grid, charts, the ⌘K palette and the live WebSocket work with the CSP; no violations in the console.
