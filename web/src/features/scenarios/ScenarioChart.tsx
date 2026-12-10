@@ -28,8 +28,8 @@ export function ScenarioChart({ baseline, scenario }: { baseline: ForecastWeek[]
         />
         <Legend formatter={(value) => (value === 'baseline' ? 'Baseline' : 'Scenario')} />
         <ReferenceLine y={0} stroke="currentColor" />
-        <Bar dataKey="baseline" fill="var(--muted)" isAnimationActive={false} />
-        <Bar dataKey="scenario" fill="var(--accent)" isAnimationActive={false} />
+        <Bar dataKey="baseline" fill="var(--muted-foreground)" isAnimationActive={false} />
+        <Bar dataKey="scenario" fill="var(--chart-1)" isAnimationActive={false} />
       </BarChart>
     </ResponsiveContainer>
   )

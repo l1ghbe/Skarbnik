@@ -187,3 +187,14 @@ Verify:
 - New `DataGrid.test.tsx` renders the real AG Grid in jsdom, pushes a row and expects it on screen with no AG Grid error. It fails without the modules.
 - In the running app (compose, built-in browser): the grid shows 1440×900 with totals pinned. With status "All" and sorted by Issued, descending, 7 generator events in 25 s brought new rows to the top with the change flash and no console errors.
 Learned: unit tests with a fake grid target proved the stream logic, not the wiring to the real grid. A component test against the real library and one look at the running app would have caught both bugs on day one.
+
+## 2026-12-10 — UI redesign, part 1: design system and app shell
+What:
+- **Design system.** Tailwind CSS v4 with OKLCH design tokens for light and dark. Primitives in the shadcn/ui style are copied into `web/src/components/ui` (button, badge, kbd, tooltip, dialog, dropdown menu, command), on Radix primitives and cmdk. Lucide icons. Geist fonts are served from our own origin (ready for the CSP in step 3.2).
+- **Theme.** `ui/theme.ts`: light, dark or follow the system, remembered in localStorage and applied before the first render. AG Grid and the charts read the same tokens, so one class on `<html>` restyles everything; `usePrefersDark` is gone.
+- **Shell.** A sidebar with icons, an active marker and an open-alerts count; it shows icons only below 1024 px. A top bar with search (⌘K), the live status pill and a theme toggle. A user menu with role, theme and sign-out. A slimmer demo notice whose latest event fades in.
+- **Command palette (⌘K / Ctrl+K).** Go to any screen, switch theme, sign out. Loaded on first open. Matching is by word prefix: cmdk's fuzzy default ranked "Dashboard" first for "dark".
+- **Screens.** The existing screen styles are moved onto the tokens. The screens themselves are redesigned in part 2.
+Why: the project is the owner's main portfolio piece; the UI should look like a current fintech product (decided with the owner: Tailwind + shadcn/ui, two PRs).
+Size: first screen 161.6 KB gzip (was 114.7 KB; budget 300 KB). Most of the growth is Radix (tooltip, dropdown) and Tailwind's CSS (8.5 KB gzip).
+Verify: in the running stack, 1440, 1280 and 900 px wide, light and dark. Checked the theme toggle, the palette (navigate, theme), the user menu, the collapsed sidebar and the alert count; no new console errors. New unit tests: theme store and palette matching.
