@@ -244,3 +244,14 @@ Decision (owner, variant A): documentation only. A threat counts as handled only
 Known gaps found while checking §11 against the code: Data Protection keys unencrypted at rest; no TLS/HSTS in practice and no host hardening (deploy deferred); no CodeQL; gitleaks only in CI (no pre-commit hook); no image scanning (Trivy, P1) and base images pinned by tag; `style-src 'unsafe-inline'`; in-memory rate limits; no tracing (SPEC §13).
 Why: SPEC §11 (documented STRIDE threat model) and step 3.4.
 Verify: a script checked that every path and test named in the document exists (15 paths, 23 tests); claims about 409, audit authorship, the AG Grid policy and FX freshness were read in the code and CI; the Mermaid diagram renders on GitHub.
+
+## 2026-12-10 — Performance measurements (SPEC §12)
+What: `docs/perf.md` with every budget measured on the local stack through the gateway, and the tools to repeat it:
+- `tests/perf/k6/api.js` (k6 via the `grafana/k6` image, nothing installed): 8 demo sessions, 8 req/s, 60 s; reads p95 29 ms (budget 100), FX shock p95 28 ms (budget 300).
+- `tests/perf/push-latency.mjs`: two SignalR clients, generator commit → arrival; p95 26 ms (budget 500).
+- `web/perf/` grid benchmark: the real invoices grid (columns moved to `invoiceColumns.ts` so the page and the benchmark share them) with 10 000 rows and 50 updates/s, production build via its own Vite config, measured in headless Chrome over the DevTools protocol: 60 fps, worst second 59, 0 long tasks, JS heap 11.2 → 12.2 MB over 10 minutes. 179 updates/s still 60 fps.
+- First load: 167 KB gzip JS; LCP 0.66 s on an emulated 10 Mbit/s, 40 ms link.
+Decision (owner, variant A): measure without changing the product and without a CI gate.
+Finding: the gateway serves static files uncompressed (527 KB of JS on the wire instead of 167 KB gzip). Within budget today; fix proposed as a separate step.
+Local environment note: this machine reads files under ~/Desktop slowly (iCloud Drive syncing), which is what stalled `tsc`, vitest and Vite locally. Typecheck, lint and both builds were run in a `node:22-alpine` container on a copy of `web/` instead; CI is unaffected.
+Verify: numbers and commands in `docs/perf.md`; CI runs typecheck and lint over `web/perf` (now in `tsconfig.app.json`).
