@@ -1,5 +1,6 @@
 using System.Security.Claims;
 using Microsoft.AspNetCore.Antiforgery;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Http.HttpResults;
@@ -33,7 +34,9 @@ public static class AuthEndpoints
         auth.MapPost("/demo", DemoLogin).AllowAnonymous().RequireAntiforgeryToken().WithName("DemoLogin")
             .WithSummary("Signs in as the public read-only demo Viewer.");
         auth.MapPost("/logout", Logout).RequireAuthorization().RequireAntiforgeryToken().WithName("Logout");
-        auth.MapGet("/me", Me).RequireAuthorization(Policies.RiskRead).WithName("GetMe");
+        // Anonymous is let through only to answer 401 with a fresh anti-forgery token (see Me); the policy is checked inside.
+        auth.MapGet("/me", Me).AllowAnonymous().WithName("GetMe")
+            .WithSummary("The signed-in user. Anonymous callers get 401 and a fresh XSRF-TOKEN for the next sign-in.");
         return app;
     }
 
@@ -93,10 +96,26 @@ public static class AuthEndpoints
         return TypedResults.NoContent();
     }
 
-    internal static async Task<Results<Ok<MeResponse>, UnauthorizedHttpResult>> Me(
-        ClaimsPrincipal principal, UserManager<SkarbnikUser> users)
+    /// <summary>
+    /// When a session ends (idle timeout) the browser keeps the old user's XSRF-TOKEN, and anti-forgery tokens are bound
+    /// to the user, so the next sign-in would be refused. The login page asks <c>/me</c> first: for an anonymous caller
+    /// this answers 401 as before, together with an anonymous token pair.
+    /// </summary>
+    internal static async Task<Results<Ok<MeResponse>, UnauthorizedHttpResult, ForbidHttpResult>> Me(
+        HttpContext http, IAuthorizationService authorization, UserManager<SkarbnikUser> users, IAntiforgery antiforgery)
     {
-        var user = await users.GetUserAsync(principal);
+        if (http.User.Identity?.IsAuthenticated != true)
+        {
+            IssueTokens(http, antiforgery);
+            return TypedResults.Unauthorized();
+        }
+
+        if (!(await authorization.AuthorizeAsync(http.User, Policies.RiskRead)).Succeeded)
+        {
+            return TypedResults.Forbid();
+        }
+
+        var user = await users.GetUserAsync(http.User);
         return user is null ? TypedResults.Unauthorized() : TypedResults.Ok(await ToMe(users, user));
     }
 

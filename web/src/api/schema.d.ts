@@ -78,6 +78,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
+        /** The signed-in user. Anonymous callers get 401 and a fresh XSRF-TOKEN for the next sign-in. */
         get: operations["GetMe"];
         put?: never;
         post?: never;

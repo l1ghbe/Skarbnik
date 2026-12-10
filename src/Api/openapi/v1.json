@@ -104,6 +104,7 @@
         "tags": [
           "Auth"
         ],
+        "summary": "The signed-in user. Anonymous callers get 401 and a fresh XSRF-TOKEN for the next sign-in.",
         "operationId": "GetMe",
         "responses": {
           "200": {
