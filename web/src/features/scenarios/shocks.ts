@@ -22,3 +22,9 @@ export function toShocks(inputs: ShockInputs): Record<string, number> {
   }
   return shocks
 }
+
+/** Where the slider thumb sits for a typed value: the number clamped to the slider's ±20%, or 0 if unreadable. */
+export function sliderValue(text: string): number {
+  const percent = Number(text.trim().replace(',', '.').replace('−', '-'))
+  return Number.isFinite(percent) ? Math.min(20, Math.max(-20, percent)) : 0
+}

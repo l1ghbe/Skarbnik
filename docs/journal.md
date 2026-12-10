@@ -198,3 +198,19 @@ What:
 Why: the project is the owner's main portfolio piece; the UI should look like a current fintech product (decided with the owner: Tailwind + shadcn/ui, two PRs).
 Size: first screen 161.6 KB gzip (was 114.7 KB; budget 300 KB). Most of the growth is Radix (tooltip, dropdown) and Tailwind's CSS (8.5 KB gzip).
 Verify: in the running stack, 1440, 1280 and 900 px wide, light and dark. Checked the theme toggle, the palette (navigate, theme), the user menu, the collapsed sidebar and the alert count; no new console errors. New unit tests: theme store and palette matching.
+
+## 2026-12-10 — UI redesign, part 2: screens
+What:
+- **New primitives** in `components/ui`: card, skeleton, input/textarea/label, slider (Radix), segmented filter. Shared `PageHeader`, `LimitStatusBadge` (one colour per status everywhere), skeleton loading and error notes; `WriteButton` uses the button variants.
+- **Login.** Split screen: a brand panel with a decorative product preview and three highlights, and the form with a prominent "Enter as demo viewer".
+- **Dashboard.** Four KPI cards with icons; the two cash cards carry a sparkline of the 13-week forecast and the change to week 13 (an honest forecast delta: the API keeps no history, so no "vs last week"). The forecast is an area chart with the minimum-cash breach line from the limit rule and a tooltip with the week's breakdown. FX exposure as bars and the active alerts sit beside it.
+- **Invoices.** Summary cards from the server totals, a segmented toolbar, search with an icon, direction arrows and status badges (open and overdue → "Overdue"), overdue days in amber. Columns flex with minimum widths, so nothing is cut off at 1280 px; a totals row's label spans the text columns.
+- **Limits.** One card per rule with a gauge (value against the warning and breach marks), alert cards with a coloured edge, acknowledgement in a dialog with a character counter.
+- **Scenarios.** Sliders (±20%) next to exact inputs, preset chips, an empty state, comparison cards (scenario value, baseline struck through, coloured change), the limit move "Warning → Breach" per rule, a restyled bar chart.
+- Light entrance animation; the existing reduced-motion rule turns it off.
+- The legacy screen CSS is removed. The grid wrapper class is renamed `.grid` → `.data-grid`: it collided with Tailwind's `grid` utility and stretched any CSS grid on the page.
+- README screenshots and the live-grid GIF are retaken.
+Why: part 2 of the redesign agreed with the owner (variant A: frontend only, existing data).
+Size: first screen JS 167.2 KB gzip + CSS 9.9 KB (budget 300 KB); charts and the grid stay in lazy chunks.
+Verify: every screen in the running stack at 1440, 1280 and 900 px, light and dark; the scenario run with EUR −5%/USD +3% and EUR −20%. Screen tests keep their checks; only selectors changed where the markup did (dashboard exposure value, routed fetch stubs), plus a ResizeObserver stub for the Radix slider in jsdom and a test for the slider position.
+Found, not fixed here: after the session expires, the leftover `XSRF-TOKEN` cookie is bound to the old user, so the next sign-in answers 400 until the browser drops the cookie. A separate fix.

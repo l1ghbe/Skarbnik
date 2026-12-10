@@ -145,119 +145,14 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* Screen styles from steps 1.x–3.1, moved onto the tokens. The screens themselves are redesigned in the next step;
-   until then these keep them coherent with the new shell. */
+/* AG Grid: fill the space left on the page (AG Grid 36 wraps its root in display:contents, so flex goes on the
+   wrapper and its first child), money in tabular figures, overdue rows tinted, totals rows bold. */
 @layer components {
-  .page { display: flex; flex-direction: column; gap: 1.25rem; }
-  .page--fill { flex: 1; }
-  .page__header { display: flex; align-items: baseline; gap: 1rem; flex-wrap: wrap; }
-  .page__header h1 { margin: 0; font-size: 1.5rem; font-weight: 600; letter-spacing: -0.02em; }
-  .page__asof { margin: 0; color: var(--muted-foreground); font-size: 0.875rem; }
-
-  .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; }
-  .tile, .panel {
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    padding: 1rem 1.25rem;
-    box-shadow: 0 1px 2px oklch(0 0 0 / 4%);
-  }
-  .tile__label { margin: 0; font-size: 0.8rem; font-weight: 500; color: var(--muted-foreground); }
-  .tile__value { margin: 0.5rem 0 0; font-size: 1.5rem; font-weight: 600; letter-spacing: -0.02em; text-align: right; font-variant-numeric: tabular-nums; }
-  .tile__line { display: block; font-size: 1.05rem; }
-  .tile__hint { margin: 0.4rem 0 0; font-size: 0.8rem; color: var(--muted-foreground); }
-  .tile--warning .tile__value { color: var(--warning); }
-  .panel h2 { margin: 0 0 0.75rem; font-size: 0.95rem; font-weight: 600; }
-
-  .toolbar { display: flex; flex-wrap: wrap; gap: 1rem; align-items: flex-end; }
-  .segmented { display: flex; border: 0; padding: 0; margin: 0; gap: 0; }
-  .segmented legend { font-size: 0.75rem; color: var(--muted-foreground); padding: 0 0 0.3rem; }
-  .segmented button {
-    border: 1px solid var(--input);
-    background: var(--card);
-    color: var(--foreground);
-    padding: 0.3rem 0.75rem;
-    font-size: 0.85rem;
-    cursor: pointer;
-    transition: background-color 120ms;
-  }
-  .segmented button:first-of-type { border-radius: var(--radius-md) 0 0 var(--radius-md); }
-  .segmented button:last-of-type { border-radius: 0 var(--radius-md) var(--radius-md) 0; }
-  .segmented button + button { border-left: 0; }
-  .segmented button:hover { background: var(--accent); }
-  .segmented button[aria-pressed='true'] { background: var(--primary); border-color: var(--primary); color: var(--primary-foreground); }
-  .search { display: flex; flex-direction: column; font-size: 0.75rem; color: var(--muted-foreground); gap: 0.3rem; }
-  .search input, .toolbar input, .login__form input, .ack textarea {
-    font: inherit;
-    font-size: 0.875rem;
-    color: var(--foreground);
-    background: var(--card);
-    border: 1px solid var(--input);
-    border-radius: var(--radius-md);
-    padding: 0.35rem 0.6rem;
-  }
-  .search input { min-width: 16rem; }
-  .toolbar input { width: 7rem; }
-  .note { margin: 0; font-size: 0.85rem; color: var(--muted-foreground); }
-
-  .status { color: var(--muted-foreground); }
-  .status--error { color: var(--destructive); }
-  .badge { border: 1px solid var(--border); border-radius: 999px; padding: 0 0.5rem; font-size: 0.75rem; }
-  .link { background: none; border: 0; color: var(--primary); cursor: pointer; padding: 0; font: inherit; }
-  .button {
-    border: 1px solid var(--input);
-    background: var(--card);
-    color: var(--foreground);
-    padding: 0.45rem 0.9rem;
-    border-radius: var(--radius-md);
-    cursor: pointer;
-    font: inherit;
-    font-size: 0.875rem;
-    font-weight: 500;
-  }
-  .button:hover:not(:disabled) { background: var(--accent); }
-  .button:disabled { opacity: 0.55; cursor: not-allowed; }
-  .button--primary { background: var(--primary); border-color: var(--primary); color: var(--primary-foreground); }
-  .button--primary:hover:not(:disabled) { background: color-mix(in oklch, var(--primary) 88%, black); }
-
-  .login { max-width: 22rem; margin: 10vh auto; display: flex; flex-direction: column; gap: 0.75rem; padding: 0 1rem; }
-  .login h1 { margin: 0; font-size: 1.75rem; font-weight: 600; }
-  .login__lead, .login__hint { margin: 0; color: var(--muted-foreground); }
-  .login__hint { font-size: 0.85rem; }
-  .login__form { display: flex; flex-direction: column; gap: 0.6rem; margin-top: 1.5rem; border-top: 1px solid var(--border); padding-top: 1rem; }
-  .login__form h2 { margin: 0; font-size: 1rem; font-weight: 600; }
-  .login__form label { display: flex; flex-direction: column; gap: 0.25rem; font-size: 0.85rem; color: var(--muted-foreground); }
-
-  .badge--ok { color: var(--success); border-color: currentcolor; }
-  .badge--warning { color: var(--warning); border-color: currentcolor; }
-  .badge--breach { color: white; background: var(--destructive); border-color: var(--destructive); }
-  .table { width: 100%; border-collapse: collapse; font-size: 0.875rem; }
-  .table th, .table td { text-align: left; padding: 0.55rem 0.6rem; border-top: 1px solid var(--border); vertical-align: top; }
-  .table thead th { border-top: 0; color: var(--muted-foreground); font-weight: 500; font-size: 0.75rem; }
-  .alerts { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.6rem; }
-  .alert { border: 1px solid var(--border); border-left-width: 4px; border-radius: var(--radius-md); padding: 0.7rem 0.9rem; background: var(--background); }
-  .alert--warning { border-left-color: var(--warning); }
-  .alert--breach { border-left-color: var(--destructive); }
-  .alert__head { display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap; }
-  .alert__numbers, .alert__comment { margin: 0.35rem 0 0; }
-  .alert__comment { font-style: italic; }
-  .ack { display: flex; flex-direction: column; gap: 0.4rem; margin-top: 0.5rem; max-width: 36rem; }
-  .ack label { display: flex; flex-direction: column; gap: 0.25rem; font-size: 0.85rem; color: var(--muted-foreground); }
-  .ack__actions { display: flex; gap: 0.75rem; align-items: center; }
-
-  .num { text-align: right; font-variant-numeric: tabular-nums; }
-  .change--down { color: var(--warning); }
-  .change--up { color: var(--success); }
-  .row-changed { background: var(--overdue-bg); }
-  .presets { display: flex; gap: 0.5rem; align-items: flex-end; }
-
-  /* AG Grid 36 wraps its root in display:contents elements, so a percentage height no longer reaches it: stretch it
-     with flex instead (the wrapper div from AgGridReact → the grid root), or the grid collapses to 2px. */
-  .grid { flex: 1; min-height: 480px; display: flex; flex-direction: column; }
-  .grid > div { flex: 1; min-height: 0; display: flex; flex-direction: column; }
-  .grid .ag-root-wrapper { flex: 1; min-height: 0; }
+  .data-grid { flex: 1; min-height: 480px; display: flex; flex-direction: column; }
+  .data-grid > div { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+  .data-grid .ag-root-wrapper { flex: 1; min-height: 0; box-shadow: var(--shadow-xs, 0 1px 2px 0 rgb(0 0 0 / 0.05)); }
   .cell-number { text-align: right; font-variant-numeric: tabular-nums; }
   .header-number .ag-header-cell-label { justify-content: flex-end; }
   .row-overdue { background: var(--overdue-bg); }
-  .row-total { font-weight: 600; }
+  .row-total { font-weight: 600; background: var(--muted); }
 }

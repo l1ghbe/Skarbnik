@@ -1,9 +1,9 @@
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
-import { afterEach, describe, expect, it, vi } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import type { FxShockResult, LimitRule, ScenarioView } from '../../api/types'
 import { ScenariosPage } from './ScenariosPage'
-import { toShocks } from './shocks'
+import { sliderValue, toShocks } from './shocks'
 
 const pln = (amount: string) => ({ amount, currency: 'PLN' as const })
 
@@ -32,6 +32,15 @@ const result: FxShockResult = {
   scenario: view('1150000.00', '980000.00', '421.63', '4.21629', rule('Breach', 98_000_000)),
 }
 
+// jsdom has no ResizeObserver; the Radix slider measures its thumb with one.
+beforeEach(() => {
+  vi.stubGlobal('ResizeObserver', class {
+    observe() { /* nothing to measure in jsdom */ }
+    unobserve() { /* idem */ }
+    disconnect() { /* idem */ }
+  })
+})
+
 afterEach(() => {
   cleanup()
   vi.unstubAllGlobals()
@@ -43,6 +52,16 @@ describe('toShocks', () => {
     expect(toShocks({ EUR: '−2,5', USD: '3' })).toEqual({ EUR: -0.025, USD: 0.03 })
     expect(toShocks({ EUR: '0', USD: 'abc' })).toEqual({})
     expect(toShocks({ EUR: '1.234', USD: '' })).toEqual({ EUR: 0.0123 }) // whole hundredths of a percent
+  })
+})
+
+describe('sliderValue', () => {
+  it('places the thumb at the typed value, clamped to the slider range', () => {
+    expect(sliderValue('-5')).toBe(-5)
+    expect(sliderValue('−2,5')).toBe(-2.5)
+    expect(sliderValue('35')).toBe(20)
+    expect(sliderValue('')).toBe(0)
+    expect(sliderValue('abc')).toBe(0)
   })
 })
 
