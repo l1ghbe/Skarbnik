@@ -356,6 +356,25 @@ jobs:
           grep -q '"source":"demo-generator"' <<<"$received"
           grep -q '"target":"KpisChanged"' <<<"$received"
 
+      - name: Static files compressed and cached
+        run: |
+          set -euo pipefail
+          base=http://localhost:8080
+          bundle=$(curl -fsS "$base/" | grep -o '/assets/index-[^"]*\.js' | head -1)
+          test -n "$bundle"
+          plain=$(curl -fsS -o /dev/null -w '%{size_download}' "$base$bundle")
+          br=$(curl -fsS -o /dev/null -D br.txt -w '%{size_download}' -H 'Accept-Encoding: br, gzip' "$base$bundle")
+          echo "$bundle: $plain bytes plain, $br bytes brotli"
+          grep -qi '^content-encoding: br' br.txt
+          grep -qi '^content-type: text/javascript' br.txt
+          grep -qi '^vary: .*accept-encoding' br.txt
+          grep -qi '^cache-control: public, max-age=31536000, immutable' br.txt
+          test "$br" -lt $((plain / 2))
+          curl -fsS -o /dev/null -D page.txt -H 'Accept-Encoding: br, gzip' "$base/"
+          grep -qi '^cache-control: no-cache' page.txt
+          curl -s -o /dev/null -D api.txt -H 'Accept-Encoding: br, gzip' "$base/api/v1/auth/antiforgery"
+          if grep -qi '^content-encoding:' api.txt; then echo "::error::API answer compressed"; exit 1; fi
+
       - name: Security headers and edge limits (step 3.2)
         run: |
           set -euo pipefail

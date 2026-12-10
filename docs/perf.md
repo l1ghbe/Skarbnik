@@ -15,16 +15,18 @@ goes through the gateway, as a browser's would.
 | Scenario calculation (FX shock) | p95 < 300 ms | **p95 28 ms** | ✅ |
 | Change → visible in another browser | < 500 ms | **p95 26 ms**, max 27 ms (commit → arrival at both clients) | ✅ |
 | Grid: 10 000 rows, 50 updates/s | ≥ 50 fps, no long tasks > 50 ms | **60 fps** on average, worst second 59 fps, **0 long tasks** in 10 min | ✅ |
-| Initial load: JS for the first route | ≤ 300 KB gzip | **167 KB gzip** JS + 10 KB gzip CSS | ✅ |
-| Initial load: LCP | < 2.0 s | **0.66 s** on an emulated 10 Mbit/s, 40 ms link; 0.11 s on localhost | ✅ |
+| Initial load: JS for the first route | ≤ 300 KB gzip | **167 KB gzip** JS + 10 KB gzip CSS; **139 KB** on the wire (Brotli) | ✅ |
+| Initial load: LCP | < 2.0 s | **0.30 s** on an emulated 10 Mbit/s, 40 ms link (0.66 s before compression); 0.11 s on localhost | ✅ |
 | Memory | no growth over 10 min of streaming | JS heap **11.2 → 12.2 MB** after GC, flat from minute 1 (11.7–12.2 MB) | ✅ |
 
 ## Findings
 
-- **The gateway serves JavaScript uncompressed.** The first route is 167 KB gzip, but the browser downloads 527 KB
-  because `UseStaticFiles` sends files as they are. LCP stays within budget (0.66 s on 10 Mbit/s), but on a slow
-  mobile link it would not. Fix: build-time `.br`/`.gz` files served by the gateway, or response compression.
-  Proposed as a separate step.
+- **The gateway served JavaScript uncompressed — fixed.** The first measurement showed 527 KB of JS on the wire
+  for a 167 KB gzip bundle: `UseStaticFiles` sent files as they are. The image build now writes `.br` and `.gz`
+  next to every compressible file (`web/scripts/precompress.mjs`, best levels, Node's zlib) and the gateway serves
+  the best one the browser accepts (`src/Gateway/StaticAssets.cs`). Hashed `/assets/*` are cached for a year
+  (`immutable`), `index.html` is revalidated on every load. JS on the wire: 527 → **139 KB**; LCP on 10 Mbit/s:
+  0.66 → **0.30 s**. API answers are deliberately not compressed (BREACH: they carry the anti-forgery token).
 - **The grid has headroom.** At 179 updates/s (3.6× the budget; `setInterval` cannot go faster) it still renders
   60 fps with no long tasks. Batching changes for 100 ms into one `applyTransactionAsync` is what keeps this flat:
   the cost is per batch, not per update.
@@ -104,8 +106,9 @@ node perf/measure.mjs grid "http://127.0.0.1:5199/perf/grid-bench.html?rows=1000
 The JS size is the build's gzip figure for the first route (`npm run build`: `index-*.js` 167.2 KB gzip; AG Grid,
 recharts and the command palette load only on the screens that need them). LCP comes from `measure.mjs load`: a cold
 load of `/login` through the gateway with the cache disabled, LCP from a `largest-contentful-paint` observer.
-Three runs each: 108–200 ms on localhost; 652–668 ms with the network emulated at 10 Mbit/s and 40 ms round trip
-(Lighthouse's desktop profile). 0 long tasks.
+Three runs each, with precompressed files (139.2 KB JS, 8.6 KB CSS on the wire): 108–228 ms on localhost; 292–304 ms
+with the network emulated at 10 Mbit/s and 40 ms round trip (Lighthouse's desktop profile). 0 long tasks. Before
+compression (527 KB JS on the wire): 108–200 ms and 652–668 ms.
 
 ```bash
 node web/perf/measure.mjs load http://localhost:8080/login
