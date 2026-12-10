@@ -30,6 +30,22 @@ public static class CorporateViews
                 MoneyDto.Pln(w.RecurringOutflowsPlnMinor), MoneyDto.Pln(w.ClosingPlnMinor)))]);
     }
 
+    /// <summary>Net exposure per foreign currency (SPEC F3) and the rate each is valued with.</summary>
+    public static IReadOnlyList<FxExposureRowDto> Exposure(CorporateSnapshot snapshot, FxRateTable rates, DateOnly today) =>
+    [
+        .. FxExposure.Calculate(snapshot.Invoices, snapshot.BankBalances, rates, today)
+            .Select(l => new FxExposureRowDto(
+                l.Currency,
+                MoneyDto.Of(l.OpenReceivablesMinor, l.Currency),
+                MoneyDto.Of(l.OpenPayablesMinor, l.Currency),
+                MoneyDto.Of(l.CashMinor, l.Currency),
+                MoneyDto.Of(l.NetMinor, l.Currency),
+                l.MidRate.ToString(CultureInfo.InvariantCulture),
+                l.TableNo,
+                l.TableDate,
+                MoneyDto.Pln(l.NetPlnMinor))),
+    ];
+
     /// <summary>SPEC §6.1: open items at the latest table; closed ones at the table of their issue date.</summary>
     public static decimal PlnMinor(Invoice i, FxRateTable rates, DateOnly today) =>
         Pln.Minor(i.AmountMinor, i.Currency, rates, i.Status == InvoiceStatus.Open ? today : i.IssueDate);

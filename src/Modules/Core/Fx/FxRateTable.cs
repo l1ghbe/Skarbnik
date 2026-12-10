@@ -12,6 +12,9 @@ public sealed class FxRateTable
 {
     public const string BaseCurrency = "PLN";
 
+    /// <summary>Marks rate points that exist only in a what-if scenario (SPEC F5), never in NBP data.</summary>
+    public const string ScenarioSuffix = " (scenario)";
+
     private readonly Dictionary<string, FxRatePoint[]> _byCurrency;
 
     public FxRateTable(IEnumerable<FxRatePoint> rates)
@@ -54,6 +57,29 @@ public sealed class FxRateTable
         }
 
         return found < 0 ? null : points[found];
+    }
+
+    /// <summary>
+    /// What-if (SPEC F5): from <paramref name="today"/> on, each shocked currency costs its latest rate × (1 + shock),
+    /// e.g. EUR −5% → shock −0.05. Rates before today stay as they were, so history (revenue booked at the rate of
+    /// its day) does not change — only what is valued today or later. Returns a new table; this one is untouched.
+    /// </summary>
+    public FxRateTable WithShock(IReadOnlyDictionary<string, decimal> shocks, DateOnly today)
+    {
+        ArgumentNullException.ThrowIfNull(shocks);
+        var shocked = shocks
+            .Where(s => s.Key != BaseCurrency)
+            .Select(s =>
+            {
+                var latest = Require(s.Key, today);
+                return new FxRatePoint(s.Key, today, latest.MidRate * (1m + s.Value), latest.TableNo + ScenarioSuffix);
+            })
+            .ToList();
+        var replaced = shocked.Select(p => p.Currency).ToHashSet(StringComparer.Ordinal);
+        var kept = _byCurrency.Values
+            .SelectMany(points => points)
+            .Where(p => !(replaced.Contains(p.Currency) && p.EffectiveDate >= today));
+        return new FxRateTable(kept.Concat(shocked));
     }
 
     /// <summary>Like <see cref="OnOrBefore"/>, but a missing rate is a data error, not a silent zero.</summary>

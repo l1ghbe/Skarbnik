@@ -105,6 +105,7 @@ app.MapSkarbnikHealth();
 app.MapAuthEndpoints();
 app.MapCorporateEndpoints();
 app.MapLimitsEndpoints();
+app.MapScenarioEndpoints();
 app.MapHub<RiskHub>(RiskHub.Path).RequireAuthorization(Policies.RiskRead);
 
 app.Run();

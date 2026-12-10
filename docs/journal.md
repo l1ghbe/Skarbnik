@@ -151,3 +151,26 @@ Verify:
   - limits ordered worst first.
 - Web: typecheck, lint, build, `api:check` locally; vitest (page and formatter tests) in CI.
 Learned: SignalR answers the client's handshake before the server's `OnConnectedAsync` finishes, so state set there can lag `StartAsync` a little (fixed a flaky audience test in step 2.4).
+
+## 2026-12-10 — 3.1 FX shock scenario
+What: `POST /api/v1/scenarios/fx-shock { shocks: { EUR: -0.05, USD: 0.03 } }` returns `{ shocks, baseline, scenario }`. Each side holds the dashboard (KPIs and 13-week forecast), FX exposure rows and limit statuses, in the same shapes as `/dashboard`, `/fx/exposure` and `/limits`; the baseline is identical to those endpoints.
+
+Pieces:
+- **Core** (`FxRateTable.WithShock`): a shock adds a rate point dated today — the latest NBP rate × (1 + shock), table number marked "(scenario)". Valuations today and later move; earlier dates do not.
+- **Core** (`LimitPreview`): compares measurements with the rules without touching alerts. `GET /limits` now uses it too, so there is one code path.
+- **Corporate**: `CorporateLimitMetrics.Measure` and `CorporateViews.Exposure` are now pure functions shared by the live endpoints and the scenario.
+
+Access: every role may run a scenario, the demo Viewer included, because it changes nothing. It is a POST, so it carries the anti-forgery token like every other POST. Validation: EUR or USD only, at least one shock, each within ±0.5 with at most 4 decimals.
+
+Web: "Scenarios" screen (lazy, 2.2 KB gzip + 5.5 KB chart):
+- inputs in percent and presets EUR −5% / USD +3%;
+- baseline vs scenario tables for key figures, exposure and limits; changes are computed exactly on minor units with BigInt, and a limit whose status moves is highlighted;
+- 13-week bars for both sides.
+Why: SPEC §16 step 3.1, F5 (stateless what-if, p95 < 300 ms), checkpoint 3 ("runs EUR −5%" as the demo Viewer).
+Decision (owner): option A — the shock moves rates from today on. Revenue already booked keeps the rate of its day, so customer concentration barely changes. The screen says so.
+Verify:
+- `dotnet test --solution Skarbnik.slnx` → 200 passed. New:
+  - shock unit tests: today and later use latest × (1 + shock), history and other currencies stay, a real table published today is replaced;
+  - API: baseline equals `/dashboard` and `/fx/exposure`; EUR −5% gives exactly 0.95 × the rate and net × the new rate rounded once, with USD unchanged; cash today moves; limits on both sides; no alert or audit row written; bad shocks → 400; anonymous → 401; no token → 400.
+- Web: typecheck, lint, build and `api:check` locally; page and formatter tests in CI.
+- CI compose: EUR −5% on the real demo data changes EUR exposure and the forecast minimum; the time of 10 calls is printed, with a generous 1 s check for noisy runners (actual figure below).

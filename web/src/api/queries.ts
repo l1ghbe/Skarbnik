@@ -111,3 +111,11 @@ export function useOpenAlertCount(): number {
   const active = useAlerts()
   return active.data?.items.filter((a) => a.status === 'Open').length ?? 0
 }
+
+/** FX shock what-if (SPEC F5): a stateless calculation, so any role may run it; nothing is cached as server state. */
+export function useFxShock() {
+  return useMutation({
+    mutationFn: async (shocks: Record<string, number>) =>
+      unwrap(await api.POST('/api/v1/scenarios/fx-shock', { body: { shocks } })),
+  })
+}

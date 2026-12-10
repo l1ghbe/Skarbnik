@@ -308,6 +308,33 @@ jobs:
           test "$audited" = "1"
           echo "acknowledgement is in the audit log"
 
+      - name: FX shock scenario on the real data (EUR -5%), stateless and fast
+        run: |
+          set -euo pipefail
+          base=http://localhost:8080
+          xsrf() { awk '$6 == "XSRF-TOKEN" { print $7 }' "$1" | tail -1; }
+          shock() { curl -fsS -o scenario.json -w '%{time_total}' -b demo.jar -c demo.jar -X POST -H "X-XSRF-TOKEN: $(xsrf demo.jar)" \
+            -H 'Content-Type: application/json' -d '{"shocks":{"EUR":-0.05}}' "$base/api/v1/scenarios/fx-shock"; }
+          shock > /dev/null   # warm-up
+          times=$(for _ in $(seq 1 10); do shock; echo; done)
+          echo "fx-shock seconds (10 runs): $(tr '\n' ' ' <<<"$times")"
+          python3 - "$times" <<'PY'
+          import json, sys
+          times = sorted(float(t) for t in sys.argv[1].split())
+          print("p90 %.3f s (SPEC F5 target: p95 < 0.300 s)" % times[8])
+          assert times[8] < 1.0, times   # generous: shared CI runners are noisy; the measured value goes to the journal
+          r = json.load(open("scenario.json"))
+          eur = lambda side: next(x for x in r[side]["exposure"] if x["currency"] == "EUR")
+          b, s = eur("baseline"), eur("scenario")
+          print("EUR net", b["net"]["amount"], "EUR:", b["netPln"]["amount"], "->", s["netPln"]["amount"], "PLN at", b["midRate"], "->", s["midRate"])
+          assert s["tableNo"].endswith("(scenario)") and s["netPln"] != b["netPln"], (b, s)
+          d = lambda side, k: r[side]["dashboard"][k]["amount"]
+          print("cash today", d("baseline", "cashToday"), "->", d("scenario", "cashToday"), "; 13-week minimum", d("baseline", "minimumForecastCash"), "->", d("scenario", "minimumForecastCash"))
+          assert d("baseline", "minimumForecastCash") != d("scenario", "minimumForecastCash")
+          for b, s in zip(r["baseline"]["limits"], r["scenario"]["limits"]):
+              print("limit", b["name"], b["status"], "->", s["status"])
+          PY
+
       - name: Live updates through the gateway (SignalR long polling, demo generator)
         run: |
           set -euo pipefail

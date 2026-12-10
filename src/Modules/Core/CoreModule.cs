@@ -2,6 +2,7 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Skarbnik.Core.Events;
+using Skarbnik.Core.Limits.Api;
 using Skarbnik.Core.Limits.Application;
 using Skarbnik.Core.Limits.Infrastructure;
 using Skarbnik.Core.Tenancy;
@@ -24,6 +25,7 @@ public static class CoreModule
         services.AddScoped<TenantOverride>();
         services.AddScoped<IEventPublisher, ScopedEventPublisher>();
         services.AddScoped<LimitEngine>();
+        services.AddScoped<LimitPreview>();
         services.AddSingleton<LimitEvaluationSignal>();
         services.AddSingleton<ILimitEvaluationTrigger>(sp => sp.GetRequiredService<LimitEvaluationSignal>());
 

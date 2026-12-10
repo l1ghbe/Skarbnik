@@ -15,9 +15,13 @@ namespace Skarbnik.Corporate.Application;
 public sealed class CorporateLimitMetrics(ICorporateReadModel data, IFxRateTableProvider fx, IBusinessClock clock)
     : ILimitMetricSource
 {
-    public async Task<IReadOnlyDictionary<LimitRuleType, IReadOnlyList<MetricObservation>>> MeasureAsync(CancellationToken ct)
+    public async Task<IReadOnlyDictionary<LimitRuleType, IReadOnlyList<MetricObservation>>> MeasureAsync(CancellationToken ct) =>
+        Measure(await data.LoadAsync(ct), await fx.GetAsync(ct), clock.Today);
+
+    /// <summary>The same measurement for any data and rates — the live ones, or a what-if scenario's (SPEC F5).</summary>
+    public static IReadOnlyDictionary<LimitRuleType, IReadOnlyList<MetricObservation>> Measure(
+        CorporateSnapshot snapshot, FxRateTable rates, DateOnly today)
     {
-        var (snapshot, rates, today) = (await data.LoadAsync(ct), await fx.GetAsync(ct), clock.Today);
         var names = snapshot.Counterparties.ToDictionary(c => c.Id, c => c.Name);
 
         var concentration = Concentration.Calculate(snapshot.Invoices, rates, today)

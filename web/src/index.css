@@ -117,3 +117,11 @@ body {
 .ack label { display: flex; flex-direction: column; gap: 0.25rem; font-size: 0.85rem; color: var(--muted); }
 .ack textarea { font: inherit; padding: 0.4rem; border: 1px solid var(--border); border-radius: 6px; background: var(--bg); color: var(--fg); }
 .ack__actions { display: flex; gap: 0.75rem; align-items: center; }
+
+/* Scenarios (step 3.1) */
+.num { text-align: right; font-variant-numeric: tabular-nums; }
+.change--down { color: var(--warning); }
+.change--up { color: #2e9e5b; }
+.row-changed { background: var(--overdue-bg); }
+.presets { display: flex; gap: 0.5rem; align-items: flex-end; }
+.toolbar input { font: inherit; padding: 0.3rem 0.5rem; border: 1px solid var(--border); border-radius: 6px; background: var(--bg); color: var(--fg); width: 7rem; }
