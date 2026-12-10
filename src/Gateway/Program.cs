@@ -1,5 +1,6 @@
 // Skarbnik edge gateway: the single public entrypoint (SPEC §7.1).
-// Routes /api, /hubs and /health to the API through YARP and serves the built SPA from wwwroot. Every response gets
+// Routes /api, /hubs and /health to the API through YARP and serves the built SPA from wwwroot
+// (precompressed, with cache headers: StaticAssets). Every response gets
 // the security headers; requests are rate-limited and size-limited here before they reach the API (step 3.2).
 using Skarbnik.Gateway;
 
@@ -20,12 +21,12 @@ var app = builder.Build();
 app.UseEdgeSecurity();
 app.UseWebSockets();
 app.UseDefaultFiles();
-app.UseStaticFiles();
+app.UsePrecompressedStaticFiles();
 
 app.MapReverseProxy();
 
 // Client-side routes of the SPA (e.g. /invoices) fall back to index.html.
-app.MapFallbackToFile("index.html");
+app.MapFallbackToFile("index.html", StaticAssets.Options());
 
 app.Run();
 

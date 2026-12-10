@@ -255,3 +255,14 @@ Decision (owner, variant A): measure without changing the product and without a 
 Finding: the gateway serves static files uncompressed (527 KB of JS on the wire instead of 167 KB gzip). Within budget today; fix proposed as a separate step.
 Local environment note: this machine reads files under ~/Desktop slowly (iCloud Drive syncing), which is what stalled `tsc`, vitest and Vite locally. Typecheck, lint and both builds were run in a `node:22-alpine` container on a copy of `web/` instead; CI is unaffected.
 Verify: numbers and commands in `docs/perf.md`; CI runs typecheck and lint over `web/perf` (now in `tsconfig.app.json`).
+
+## 2026-12-10 — Precompressed static files and cache headers at the gateway
+What:
+- `web/scripts/precompress.mjs` (Node's built-in zlib, no dependency) runs after `vite build` in the gateway image and writes `.br` (quality 11) and `.gz` (level 9) next to every JS, CSS, HTML, SVG and JSON file over 1 KB; a variant that is not smaller is skipped. Fonts (woff2) are already compressed.
+- `src/Gateway/StaticAssets.cs`: before `UseStaticFiles`, a GET/HEAD for a web-root file with variants is rewritten to the best one the browser accepts (br, then gzip; `q=0` respected), with `Content-Encoding` and `Vary: Accept-Encoding`; the content type is the original file's. Hashed `/assets/*` get `Cache-Control: public, max-age=31536000, immutable`; `index.html` and the SPA fallback get `no-cache`, so a release reaches users on the next load.
+Decision (owner, variant A): compress once at build time, not per request. API and hub answers are not compressed: they carry the anti-forgery token next to request-echoed data (BREACH), and the JSON is small.
+Why: the performance measurement found 527 KB of JS on the wire for a 167 KB gzip bundle (docs/perf.md).
+Verify:
+- `tests/Gateway.Tests/StaticAssetsTests.cs` (14): br/gzip chosen by Accept-Encoding and decoded back to the original; plain file without an accepted encoding, still with `Vary`; no variant → served as is; cache headers on hashed assets, `/`, `/index.html` and a client route; security headers on compressed answers; API answers not compressed.
+- CI compose: through the real gateway the main bundle comes back as `br`, `text/javascript`, immutable and under half the plain size; `/` is `no-cache`; an API answer has no `Content-Encoding`.
+- Local stack: main bundle 538 837 B plain, 165 304 B gzip, 142 258 B br. Cold load of `/login` (3 runs each): 139 KB JS on the wire; LCP 292–304 ms on 10 Mbit/s, 40 ms (was 652–668 ms). Demo sign-in, dashboard, grid and live updates work; no new console errors.
