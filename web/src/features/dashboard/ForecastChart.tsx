@@ -21,7 +21,7 @@ export function ForecastChart({ weeks }: { weeks: ForecastWeek[] }) {
           }}
         />
         <ReferenceLine y={0} stroke="currentColor" />
-        <Bar dataKey="closing" fill="var(--accent)" isAnimationActive={false} />
+        <Bar dataKey="closing" fill="var(--chart-1)" isAnimationActive={false} />
       </BarChart>
     </ResponsiveContainer>
   )

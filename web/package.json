@@ -17,18 +17,27 @@
     "api:check": "openapi-typescript ../src/Api/openapi/v1.json -o node_modules/.tmp/schema.d.ts < /dev/null && diff -u src/api/schema.d.ts node_modules/.tmp/schema.d.ts"
   },
   "dependencies": {
+    "@fontsource-variable/geist": "5.3.1",
+    "@fontsource-variable/geist-mono": "5.3.1",
     "@microsoft/signalr": "11.0.0",
     "@tanstack/react-query": "^5.108.7",
     "ag-grid-community": "^36.3.0",
     "ag-grid-react": "^36.3.0",
+    "class-variance-authority": "0.7.1",
+    "clsx": "2.1.1",
+    "cmdk": "1.1.1",
+    "lucide-react": "1.89.0",
     "openapi-fetch": "^0.17.0",
+    "radix-ui": "1.8.4",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "react-router": "^8.5.3",
-    "recharts": "^3.11.3"
+    "recharts": "^3.11.3",
+    "tailwind-merge": "3.7.3"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
+    "@tailwindcss/vite": "4.3.5",
     "@testing-library/dom": "^10.4.2",
     "@testing-library/react": "^16.3.3",
     "@types/node": "^26.6.6",
@@ -41,6 +50,8 @@
     "globals": "^17.15.0",
     "jsdom": "^31.0.1",
     "openapi-typescript": "^7.13.0",
+    "tailwindcss": "4.3.5",
+    "tw-animate-css": "1.4.0",
     "typescript": "~6.0.3",
     "typescript-eslint": "^8.75.0",
     "vite": "^8.4.0",

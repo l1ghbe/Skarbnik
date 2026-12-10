@@ -10,7 +10,6 @@ import {
   RowApiModule,
   RowStyleModule,
   ValidationModule,
-  colorSchemeDark,
   themeQuartz,
   type ColDef,
   type GetRowIdFunc,
@@ -19,7 +18,6 @@ import {
 } from 'ag-grid-community'
 import { AgGridReact } from 'ag-grid-react'
 import { useEffect, useState } from 'react'
-import { usePrefersDark } from '../ui/usePrefersDark'
 import { columnTypes } from './columnTypes'
 import { GridStream, type RowChange, type Subscribe } from './stream'
 
@@ -40,8 +38,31 @@ if (import.meta.env.DEV) {
   ModuleRegistry.registerModules([ValidationModule])
 }
 
-const lightTheme = themeQuartz.withParams({ fontFamily: 'inherit', fontSize: 13 })
-const darkTheme = lightTheme.withPart(colorSchemeDark)
+// One theme for light and dark: every colour is a design token, so switching the class on <html> restyles the grid.
+const theme = themeQuartz.withParams({
+  fontFamily: 'inherit',
+  fontSize: 13,
+  backgroundColor: 'var(--card)',
+  foregroundColor: 'var(--foreground)',
+  textColor: 'var(--foreground)',
+  subtleTextColor: 'var(--muted-foreground)',
+  accentColor: 'var(--primary)',
+  borderColor: 'var(--border)',
+  chromeBackgroundColor: 'var(--card)',
+  headerBackgroundColor: 'var(--card)',
+  headerTextColor: 'var(--muted-foreground)',
+  headerFontWeight: 500,
+  rowHoverColor: 'var(--accent)',
+  oddRowBackgroundColor: 'var(--card)',
+  wrapperBorderRadius: 'var(--radius)',
+  borderRadius: 'var(--radius-md)',
+  rowBorder: { color: 'var(--border)' },
+  columnBorder: false,
+  headerColumnBorder: false,
+  headerHeight: 40,
+  rowHeight: 40,
+  spacing: 6,
+})
 
 interface DataGridProps<Row> {
   rows: Row[]
@@ -113,13 +134,12 @@ export function DataGrid<Row>({
   changes,
   reload,
 }: DataGridProps<Row>) {
-  const dark = usePrefersDark()
   const [api, setApi] = useState<GridApi<Row> | null>(null)
   useGridStream(api, changes, reload)
   return (
     <div className="grid">
       <AgGridReact<Row>
-        theme={dark ? darkTheme : lightTheme}
+        theme={theme}
         rowData={rows}
         columnDefs={columns}
         columnTypes={columnTypes}

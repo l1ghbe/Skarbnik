@@ -1,130 +1,263 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@import '@fontsource-variable/geist';
+@import '@fontsource-variable/geist-mono';
+
+/* Theme: light by default, dark when <html> has .dark (set from the user's choice or the OS, see ui/theme.ts). */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Design tokens. Every colour in the app (components, AG Grid, charts) comes from these, so a theme switch is
+   one class on <html>. OKLCH keeps the lightness steps even between hues. */
 :root {
-  font-family: system-ui, sans-serif;
-  color-scheme: light dark;
-  --bg: #ffffff;
-  --fg: #1a1d21;
-  --muted: #5f6670;
-  --panel: #f5f6f8;
-  --border: #d9dce1;
-  --accent: #2f6fde;
-  --warning: #b4541a;
-  --overdue-bg: rgb(180 84 26 / 8%);
+  --radius: 0.75rem;
+
+  --background: oklch(0.985 0.003 265);
+  --foreground: oklch(0.2 0.02 268);
+  --card: oklch(1 0 0);
+  --card-foreground: var(--foreground);
+  --popover: oklch(1 0 0);
+  --popover-foreground: var(--foreground);
+  --primary: oklch(0.54 0.2 268);
+  --primary-foreground: oklch(0.985 0.005 268);
+  --secondary: oklch(0.955 0.006 268);
+  --secondary-foreground: var(--foreground);
+  --muted: oklch(0.955 0.006 268);
+  --muted-foreground: oklch(0.5 0.02 268);
+  --accent: oklch(0.95 0.012 268);
+  --accent-foreground: var(--foreground);
+  --destructive: oklch(0.58 0.21 25);
+  --success: oklch(0.6 0.15 155);
+  --warning: oklch(0.66 0.16 60);
+  --border: oklch(0.915 0.008 268);
+  --input: oklch(0.89 0.01 268);
+  --ring: oklch(0.54 0.2 268 / 45%);
+
+  --chart-1: oklch(0.56 0.2 268);
+  --chart-2: oklch(0.7 0.13 195);
+  --chart-3: oklch(0.72 0.15 155);
+  --chart-4: oklch(0.75 0.15 70);
+  --chart-5: oklch(0.65 0.2 330);
+
+  --sidebar: oklch(0.97 0.004 268);
+  --sidebar-foreground: var(--foreground);
+  --sidebar-border: var(--border);
+  --sidebar-accent: oklch(0.93 0.012 268);
+
+  --overdue-bg: oklch(0.66 0.16 60 / 9%);
+  --glow: oklch(0.54 0.2 268 / 10%);
+  color-scheme: light;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #15171a;
-    --fg: #e7e9ec;
-    --muted: #9aa1ab;
-    --panel: #1d2024;
-    --border: #30343a;
-    --accent: #6c9ef8;
-    --warning: #f0a15c;
-    --overdue-bg: rgb(240 161 92 / 10%);
+.dark {
+  --background: oklch(0.135 0.012 268);
+  --foreground: oklch(0.96 0.005 268);
+  --card: oklch(0.175 0.014 268);
+  --popover: oklch(0.195 0.015 268);
+  --primary: oklch(0.7 0.16 268);
+  --primary-foreground: oklch(0.16 0.03 268);
+  --secondary: oklch(0.23 0.016 268);
+  --muted: oklch(0.22 0.014 268);
+  --muted-foreground: oklch(0.7 0.02 268);
+  --accent: oklch(0.25 0.02 268);
+  --destructive: oklch(0.68 0.19 22);
+  --success: oklch(0.74 0.15 155);
+  --warning: oklch(0.8 0.14 72);
+  --border: oklch(1 0 0 / 8%);
+  --input: oklch(1 0 0 / 12%);
+  --ring: oklch(0.7 0.16 268 / 50%);
+
+  --chart-1: oklch(0.7 0.16 268);
+  --chart-2: oklch(0.76 0.12 195);
+  --chart-3: oklch(0.76 0.15 155);
+  --chart-4: oklch(0.8 0.14 72);
+  --chart-5: oklch(0.72 0.18 330);
+
+  --sidebar: oklch(0.155 0.013 268);
+  --sidebar-accent: oklch(0.22 0.018 268);
+
+  --overdue-bg: oklch(0.8 0.14 72 / 8%);
+  --glow: oklch(0.7 0.16 268 / 12%);
+  color-scheme: dark;
+}
+
+@theme inline {
+  --font-sans: 'Geist Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'Geist Mono Variable', ui-monospace, monospace;
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent: var(--sidebar-accent);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    @apply bg-background text-foreground antialiased;
+    font-family: var(--font-sans);
+    font-feature-settings: 'cv11', 'ss01';
+  }
+  body {
+    @apply min-h-screen;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
   }
 }
 
-body {
-  margin: 0;
-  background: var(--bg);
-  color: var(--fg);
+@utility tabular {
+  font-variant-numeric: tabular-nums;
 }
 
-.shell { display: flex; flex-direction: column; min-height: 100vh; }
-.shell__nav { display: flex; gap: 1.25rem; align-items: center; padding: 0.75rem 1.5rem; border-bottom: 1px solid var(--border); }
-.shell__brand { font-weight: 700; margin-right: 1rem; }
-.shell__nav a { color: var(--muted); text-decoration: none; }
-.shell__nav a.active { color: var(--fg); font-weight: 600; }
-.shell__main { flex: 1; display: flex; flex-direction: column; padding: 1.25rem 1.5rem; }
+/* Screen styles from steps 1.x–3.1, moved onto the tokens. The screens themselves are redesigned in the next step;
+   until then these keep them coherent with the new shell. */
+@layer components {
+  .page { display: flex; flex-direction: column; gap: 1.25rem; }
+  .page--fill { flex: 1; }
+  .page__header { display: flex; align-items: baseline; gap: 1rem; flex-wrap: wrap; }
+  .page__header h1 { margin: 0; font-size: 1.5rem; font-weight: 600; letter-spacing: -0.02em; }
+  .page__asof { margin: 0; color: var(--muted-foreground); font-size: 0.875rem; }
 
-.page { display: flex; flex-direction: column; gap: 1rem; }
-.page--fill { flex: 1; }
-.page__header { display: flex; align-items: baseline; gap: 1rem; flex-wrap: wrap; }
-.page__header h1 { margin: 0; font-size: 1.4rem; }
-.page__asof { margin: 0; color: var(--muted); }
+  .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; }
+  .tile, .panel {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1rem 1.25rem;
+    box-shadow: 0 1px 2px oklch(0 0 0 / 4%);
+  }
+  .tile__label { margin: 0; font-size: 0.8rem; font-weight: 500; color: var(--muted-foreground); }
+  .tile__value { margin: 0.5rem 0 0; font-size: 1.5rem; font-weight: 600; letter-spacing: -0.02em; text-align: right; font-variant-numeric: tabular-nums; }
+  .tile__line { display: block; font-size: 1.05rem; }
+  .tile__hint { margin: 0.4rem 0 0; font-size: 0.8rem; color: var(--muted-foreground); }
+  .tile--warning .tile__value { color: var(--warning); }
+  .panel h2 { margin: 0 0 0.75rem; font-size: 0.95rem; font-weight: 600; }
 
-.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0.75rem; }
-.tile { background: var(--panel); border: 1px solid var(--border); border-radius: 8px; padding: 0.9rem 1rem; }
-.tile__label { margin: 0; font-size: 0.85rem; font-weight: 500; color: var(--muted); }
-.tile__value { margin: 0.4rem 0 0; font-size: 1.35rem; font-weight: 600; text-align: right; font-variant-numeric: tabular-nums; }
-.tile__line { display: block; font-size: 1.05rem; }
-.tile__hint { margin: 0.4rem 0 0; font-size: 0.8rem; color: var(--muted); }
-.tile--warning .tile__value { color: var(--warning); }
+  .toolbar { display: flex; flex-wrap: wrap; gap: 1rem; align-items: flex-end; }
+  .segmented { display: flex; border: 0; padding: 0; margin: 0; gap: 0; }
+  .segmented legend { font-size: 0.75rem; color: var(--muted-foreground); padding: 0 0 0.3rem; }
+  .segmented button {
+    border: 1px solid var(--input);
+    background: var(--card);
+    color: var(--foreground);
+    padding: 0.3rem 0.75rem;
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: background-color 120ms;
+  }
+  .segmented button:first-of-type { border-radius: var(--radius-md) 0 0 var(--radius-md); }
+  .segmented button:last-of-type { border-radius: 0 var(--radius-md) var(--radius-md) 0; }
+  .segmented button + button { border-left: 0; }
+  .segmented button:hover { background: var(--accent); }
+  .segmented button[aria-pressed='true'] { background: var(--primary); border-color: var(--primary); color: var(--primary-foreground); }
+  .search { display: flex; flex-direction: column; font-size: 0.75rem; color: var(--muted-foreground); gap: 0.3rem; }
+  .search input, .toolbar input, .login__form input, .ack textarea {
+    font: inherit;
+    font-size: 0.875rem;
+    color: var(--foreground);
+    background: var(--card);
+    border: 1px solid var(--input);
+    border-radius: var(--radius-md);
+    padding: 0.35rem 0.6rem;
+  }
+  .search input { min-width: 16rem; }
+  .toolbar input { width: 7rem; }
+  .note { margin: 0; font-size: 0.85rem; color: var(--muted-foreground); }
 
-.panel { background: var(--panel); border: 1px solid var(--border); border-radius: 8px; padding: 0.9rem 1rem; }
-.panel h2 { margin: 0 0 0.5rem; font-size: 1rem; }
+  .status { color: var(--muted-foreground); }
+  .status--error { color: var(--destructive); }
+  .badge { border: 1px solid var(--border); border-radius: 999px; padding: 0 0.5rem; font-size: 0.75rem; }
+  .link { background: none; border: 0; color: var(--primary); cursor: pointer; padding: 0; font: inherit; }
+  .button {
+    border: 1px solid var(--input);
+    background: var(--card);
+    color: var(--foreground);
+    padding: 0.45rem 0.9rem;
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    font: inherit;
+    font-size: 0.875rem;
+    font-weight: 500;
+  }
+  .button:hover:not(:disabled) { background: var(--accent); }
+  .button:disabled { opacity: 0.55; cursor: not-allowed; }
+  .button--primary { background: var(--primary); border-color: var(--primary); color: var(--primary-foreground); }
+  .button--primary:hover:not(:disabled) { background: color-mix(in oklch, var(--primary) 88%, black); }
 
-.toolbar { display: flex; flex-wrap: wrap; gap: 1rem; align-items: flex-end; }
-.segmented { display: flex; border: 0; padding: 0; margin: 0; gap: 0; }
-.segmented legend { font-size: 0.8rem; color: var(--muted); padding: 0 0 0.25rem; }
-.segmented button { border: 1px solid var(--border); background: var(--bg); color: var(--fg); padding: 0.3rem 0.7rem; cursor: pointer; }
-.segmented button + button { border-left: 0; }
-.segmented button[aria-pressed='true'] { background: var(--accent); border-color: var(--accent); color: #fff; }
-.search { display: flex; flex-direction: column; font-size: 0.8rem; color: var(--muted); gap: 0.25rem; }
-.search input { padding: 0.3rem 0.5rem; min-width: 16rem; }
-.note { margin: 0; font-size: 0.85rem; color: var(--muted); }
+  .login { max-width: 22rem; margin: 10vh auto; display: flex; flex-direction: column; gap: 0.75rem; padding: 0 1rem; }
+  .login h1 { margin: 0; font-size: 1.75rem; font-weight: 600; }
+  .login__lead, .login__hint { margin: 0; color: var(--muted-foreground); }
+  .login__hint { font-size: 0.85rem; }
+  .login__form { display: flex; flex-direction: column; gap: 0.6rem; margin-top: 1.5rem; border-top: 1px solid var(--border); padding-top: 1rem; }
+  .login__form h2 { margin: 0; font-size: 1rem; font-weight: 600; }
+  .login__form label { display: flex; flex-direction: column; gap: 0.25rem; font-size: 0.85rem; color: var(--muted-foreground); }
 
-/* AG Grid 36 wraps its root in display:contents elements, so a percentage height no longer reaches it: stretch it
-   with flex instead (the wrapper div from AgGridReact → the grid root), or the grid collapses to 2px. */
-.grid { flex: 1; min-height: 480px; display: flex; flex-direction: column; }
-.grid > div { flex: 1; min-height: 0; display: flex; flex-direction: column; }
-.grid .ag-root-wrapper { flex: 1; min-height: 0; }
-.cell-number { text-align: right; font-variant-numeric: tabular-nums; }
-.header-number .ag-header-cell-label { justify-content: flex-end; }
-.row-overdue { background: var(--overdue-bg); }
-.row-total { font-weight: 600; }
+  .badge--ok { color: var(--success); border-color: currentcolor; }
+  .badge--warning { color: var(--warning); border-color: currentcolor; }
+  .badge--breach { color: white; background: var(--destructive); border-color: var(--destructive); }
+  .table { width: 100%; border-collapse: collapse; font-size: 0.875rem; }
+  .table th, .table td { text-align: left; padding: 0.55rem 0.6rem; border-top: 1px solid var(--border); vertical-align: top; }
+  .table thead th { border-top: 0; color: var(--muted-foreground); font-weight: 500; font-size: 0.75rem; }
+  .alerts { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.6rem; }
+  .alert { border: 1px solid var(--border); border-left-width: 4px; border-radius: var(--radius-md); padding: 0.7rem 0.9rem; background: var(--background); }
+  .alert--warning { border-left-color: var(--warning); }
+  .alert--breach { border-left-color: var(--destructive); }
+  .alert__head { display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap; }
+  .alert__numbers, .alert__comment { margin: 0.35rem 0 0; }
+  .alert__comment { font-style: italic; }
+  .ack { display: flex; flex-direction: column; gap: 0.4rem; margin-top: 0.5rem; max-width: 36rem; }
+  .ack label { display: flex; flex-direction: column; gap: 0.25rem; font-size: 0.85rem; color: var(--muted-foreground); }
+  .ack__actions { display: flex; gap: 0.75rem; align-items: center; }
 
-.status { color: var(--muted); }
-.status--error { color: var(--warning); }
+  .num { text-align: right; font-variant-numeric: tabular-nums; }
+  .change--down { color: var(--warning); }
+  .change--up { color: var(--success); }
+  .row-changed { background: var(--overdue-bg); }
+  .presets { display: flex; gap: 0.5rem; align-items: flex-end; }
 
-.shell__user { margin-left: auto; display: flex; gap: 0.5rem; align-items: center; color: var(--muted); }
-.badge { border: 1px solid var(--border); border-radius: 999px; padding: 0 0.5rem; font-size: 0.75rem; }
-.link { background: none; border: 0; color: var(--accent); cursor: pointer; padding: 0; font: inherit; }
-.button { border: 1px solid var(--border); background: var(--panel); color: var(--fg); padding: 0.45rem 0.9rem; border-radius: 6px; cursor: pointer; font: inherit; }
-.button:disabled { opacity: 0.55; cursor: not-allowed; }
-.button--primary { background: var(--accent); border-color: var(--accent); color: #fff; }
-
-.login { max-width: 22rem; margin: 10vh auto; display: flex; flex-direction: column; gap: 0.75rem; padding: 0 1rem; }
-.login h1 { margin: 0; }
-.login__lead, .login__hint { margin: 0; color: var(--muted); }
-.login__hint { font-size: 0.85rem; }
-.login__form { display: flex; flex-direction: column; gap: 0.6rem; margin-top: 1.5rem; border-top: 1px solid var(--border); padding-top: 1rem; }
-.login__form h2 { margin: 0; font-size: 1rem; }
-.login__form label { display: flex; flex-direction: column; gap: 0.25rem; font-size: 0.85rem; color: var(--muted); }
-.login__form input { padding: 0.4rem 0.5rem; font: inherit; }
-
-.live { display: inline-flex; align-items: center; gap: 0.35rem; font-size: 0.8rem; color: var(--muted); }
-.live__dot { width: 0.5rem; height: 0.5rem; border-radius: 50%; background: var(--muted); }
-.live--live .live__dot { background: #2e9e5b; }
-.live--reconnecting .live__dot, .live--connecting .live__dot { background: #d49b1f; }
-.live--offline .live__dot { background: #c2413b; }
-.demo-banner { padding: 0.4rem 1.5rem; font-size: 0.85rem; background: color-mix(in srgb, var(--accent) 12%, transparent); border-bottom: 1px solid var(--border); }
-.demo-banner__last { color: var(--muted); }
-
-/* Limits & alerts (step 2.5) */
-.badge--ok { color: #2e9e5b; border-color: currentcolor; }
-.badge--warning { color: var(--warning); border-color: currentcolor; }
-.badge--breach { color: #fff; background: #c4372c; border-color: #c4372c; }
-.shell__nav .badge--breach { margin-left: 0.35rem; }
-.table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
-.table th, .table td { text-align: left; padding: 0.45rem 0.5rem; border-top: 1px solid var(--border); vertical-align: top; }
-.table thead th { border-top: 0; color: var(--muted); font-weight: 500; font-size: 0.8rem; }
-.alerts { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.6rem; }
-.alert { border: 1px solid var(--border); border-left-width: 4px; border-radius: 6px; padding: 0.6rem 0.8rem; background: var(--bg); }
-.alert--warning { border-left-color: var(--warning); }
-.alert--breach { border-left-color: #c4372c; }
-.alert__head { display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap; }
-.alert__numbers, .alert__comment { margin: 0.35rem 0 0; }
-.alert__comment { font-style: italic; }
-.ack { display: flex; flex-direction: column; gap: 0.4rem; margin-top: 0.5rem; max-width: 36rem; }
-.ack label { display: flex; flex-direction: column; gap: 0.25rem; font-size: 0.85rem; color: var(--muted); }
-.ack textarea { font: inherit; padding: 0.4rem; border: 1px solid var(--border); border-radius: 6px; background: var(--bg); color: var(--fg); }
-.ack__actions { display: flex; gap: 0.75rem; align-items: center; }
-
-/* Scenarios (step 3.1) */
-.num { text-align: right; font-variant-numeric: tabular-nums; }
-.change--down { color: var(--warning); }
-.change--up { color: #2e9e5b; }
-.row-changed { background: var(--overdue-bg); }
-.presets { display: flex; gap: 0.5rem; align-items: flex-end; }
-.toolbar input { font: inherit; padding: 0.3rem 0.5rem; border: 1px solid var(--border); border-radius: 6px; background: var(--bg); color: var(--fg); width: 7rem; }
+  /* AG Grid 36 wraps its root in display:contents elements, so a percentage height no longer reaches it: stretch it
+     with flex instead (the wrapper div from AgGridReact → the grid root), or the grid collapses to 2px. */
+  .grid { flex: 1; min-height: 480px; display: flex; flex-direction: column; }
+  .grid > div { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+  .grid .ag-root-wrapper { flex: 1; min-height: 0; }
+  .cell-number { text-align: right; font-variant-numeric: tabular-nums; }
+  .header-number .ag-header-cell-label { justify-content: flex-end; }
+  .row-overdue { background: var(--overdue-bg); }
+  .row-total { font-weight: 600; }
+}
