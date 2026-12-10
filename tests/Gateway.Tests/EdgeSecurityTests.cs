@@ -61,6 +61,23 @@ public sealed class EdgeSecurityTests(GatewayFactory gateway) : IClassFixture<Ga
     }
 
     [Fact]
+    public async Task Every_request_starts_its_own_trace_and_says_which()
+    {
+        const string browserTrace = "4bf92f3577b34da6a3ce929d0e0e4736";
+        using var client = gateway.CreateClient();
+        using var request = new HttpRequestMessage(HttpMethod.Get, new Uri("/", UriKind.Relative));
+        request.Headers.Add("traceparent", $"00-{browserTrace}-00f067aa0ba902b7-01");
+
+        using var response = await client.SendAsync(request, Ct);
+
+        // The trace id becomes the audit correlation id, so a client must not be able to choose it.
+        var parts = Single(response, "traceresponse").Split('-');
+        Assert.Equal(4, parts.Length);
+        Assert.Matches("^[0-9a-f]{32}$", parts[1]);
+        Assert.NotEqual(browserTrace, parts[1]);
+    }
+
+    [Fact]
     public async Task Scripts_are_never_allowed_inline()
     {
         using var client = gateway.CreateClient();

@@ -4,6 +4,7 @@ using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Http.HttpResults;
 using Microsoft.AspNetCore.Routing;
 using Microsoft.EntityFrameworkCore;
+using Skarbnik.Core.Diagnostics;
 using Skarbnik.Core.Events;
 using Skarbnik.Core.Limits.Application;
 using Skarbnik.Core.Limits.Domain;
@@ -148,7 +149,7 @@ public static class LimitsEndpoints
 
         var now = time.GetUtcNow();
         var transition = alert.Acknowledge(userId, comment, now);
-        db.AuditEvents.Add(LimitEngine.ToAudit(transition, tenant.TenantId, now, $"ack-{Guid.CreateVersion7():N}"));
+        db.AuditEvents.Add(LimitEngine.ToAudit(transition, tenant.TenantId, now, Tracing.CorrelationId() /* the trace of this request, from the gateway on */));
         try
         {
             await db.SaveChangesAsync(ct); // the state change and its audit event commit together

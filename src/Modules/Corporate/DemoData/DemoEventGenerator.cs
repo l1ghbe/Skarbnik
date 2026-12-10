@@ -2,6 +2,7 @@ using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
+using Skarbnik.Core.Diagnostics;
 using Skarbnik.Core.Events;
 using Skarbnik.Core.Limits.Application;
 using Skarbnik.Core.Live;
@@ -42,6 +43,7 @@ internal sealed partial class DemoEventGenerator(
 
     private async Task RunAsync(Guid tenantId, CancellationToken ct)
     {
+        using var activity = Tracing.StartJob("demo.event", tenantId);
         try
         {
             await using var scope = scopes.CreateAsyncScope();
@@ -56,6 +58,7 @@ internal sealed partial class DemoEventGenerator(
         }
         catch (Exception ex) when (!ct.IsCancellationRequested)
         {
+            Tracing.Fail(activity, ex);
             LogStepFailed(ex, tenantId);
         }
     }

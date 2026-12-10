@@ -142,11 +142,20 @@ posting payments and new invoices; open the app in a second window to watch both
 To try acknowledging alerts, set `EXECUTIVE_PASSWORD` or `ANALYST_PASSWORD` in `deploy/.env` before starting and sign in
 as `executive@skarbnik.local` or `analyst@skarbnik.local`.
 
+To see traces, logs and metrics (OpenTelemetry), add the observability overlay and open <http://127.0.0.1:18888>:
+
+```bash
+docker compose -f deploy/docker-compose.yml -f deploy/docker-compose.observability.yml up --build
+```
+
+Every request is one trace from the gateway through the API to each SQL command, and its trace id is also the
+`correlation_id` of any audit event it wrote; the browser gets the id back in the `traceresponse` header.
+
 ## Tech stack
 
 **Backend:** C# · .NET 10 · ASP.NET Core (minimal APIs) · EF Core 10 · SignalR · ASP.NET Core Identity · YARP · xUnit v3
 **Frontend:** React 19 · TypeScript (strict) · Vite · TanStack Query · AG Grid Community · Recharts · openapi-fetch · Vitest
-**Data & infrastructure:** PostgreSQL · Redis · Docker Compose · GitHub Actions
+**Data & infrastructure:** PostgreSQL · Redis · Docker Compose · GitHub Actions · OpenTelemetry · Aspire Dashboard
 
 ## How it was built
 
@@ -165,7 +174,8 @@ The result is a codebase whose decisions are written down and checked by machine
 ## Status
 
 Slices 1 and 2 (data and calculations, live system with alerts) are complete. From slice 3, the FX scenario, security
-hardening and the threat model are done; deployment is deferred, and performance measurements and tracing are next. There is no hosted demo yet — the project runs locally with one command (see above).
+hardening, the threat model, [performance measurements](docs/perf.md) and OpenTelemetry tracing are done; deployment
+is deferred. There is no hosted demo yet — the project runs locally with one command (see above).
 
 ## Author
 
