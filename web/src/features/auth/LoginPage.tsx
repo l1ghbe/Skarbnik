@@ -4,16 +4,8 @@ import { Navigate, useLocation, useNavigate } from 'react-router'
 import { Button } from '@/components/ui/button'
 import { Input, Label } from '@/components/ui/input'
 import { Logo } from '@/shell/Logo'
-import { ApiError } from '../../api/client'
 import { ErrorNote } from '../../ui/Status'
-import { useDemoLogin, useLogin, useMe } from './auth'
-
-function errorText(error: unknown): string {
-  if (error instanceof ApiError && error.status === 401) {
-    return 'Invalid email or password.'
-  }
-  return 'Sign-in failed. Please try again in a moment.'
-}
+import { signInErrorText, useDemoLogin, useLogin, useMe } from './auth'
 
 const highlights = [
   { icon: Radio, title: 'Live, not overnight', text: 'Payments and invoices reach every open screen in under a second.' },
@@ -139,7 +131,7 @@ export function LoginPage() {
             </div>
             <Button type="submit" variant="outline" className="w-full" disabled={busy}>Sign in</Button>
           </form>
-          {error ? <ErrorNote>{errorText(error)}</ErrorNote> : null}
+          {error ? <ErrorNote>{signInErrorText(error)}</ErrorNote> : null}
         </div>
       </main>
     </div>

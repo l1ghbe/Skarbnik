@@ -356,6 +356,34 @@ jobs:
           grep -q '"source":"demo-generator"' <<<"$received"
           grep -q '"target":"KpisChanged"' <<<"$received"
 
+      - name: Security headers and edge limits (step 3.2)
+        run: |
+          set -euo pipefail
+          base=http://localhost:8080
+          for path in / /invoices /api/v1/dashboard; do
+            curl -s -o /dev/null -D headers.txt "$base$path"
+            grep -qi "^content-security-policy: default-src 'self'; script-src 'self';" headers.txt
+            grep -qi '^x-content-type-options: nosniff' headers.txt
+            grep -qi '^referrer-policy: no-referrer' headers.txt
+            grep -qi '^permissions-policy: ' headers.txt
+            grep -qi '^x-frame-options: DENY' headers.txt
+            if grep -qi '^server:' headers.txt; then echo "::error::Server header on $path"; exit 1; fi
+          done
+          echo "headers ok"
+          head -c 1100000 /dev/zero > big.bin
+          code=$(curl -s -o /dev/null -w '%{http_code}' -X POST --data-binary @big.bin -H 'Content-Type: application/octet-stream' "$base/api/v1/auth/demo")
+          test "$code" = "413"
+          # Last, because it uses up this runner's sign-in allowance: 10 per minute per address, then 429 with Retry-After.
+          curl -fsS -c burst.jar -b burst.jar "$base/api/v1/auth/antiforgery"
+          codes=""
+          for _ in $(seq 1 12); do
+            codes+=" $(curl -s -o /dev/null -D last.txt -w '%{http_code}' -b burst.jar -X POST -H 'Content-Type: application/json' \
+              -d '{"email":"nobody@skarbnik.local","password":"wrong"}' "$base/api/v1/auth/login")"
+          done
+          echo "sign-in attempts:$codes"
+          grep -q 429 <<<"$codes"
+          grep -qi '^retry-after: 60' last.txt
+
       - name: Logs on failure
         if: failure()
         run: docker compose -f deploy/docker-compose.yml logs --no-color

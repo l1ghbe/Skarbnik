@@ -4,6 +4,8 @@ import type { ReactNode } from 'react'
 import { MemoryRouter, Route, Routes } from 'react-router'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { WriteButton } from '../../ui/WriteButton'
+import { ApiError } from '../../api/client'
+import { signInErrorText } from './auth'
 import { RequireAuth } from './RequireAuth'
 
 afterEach(() => {
@@ -63,5 +65,13 @@ describe('WriteButton', () => {
     await vi.waitFor(() => {
       expect((button as HTMLButtonElement).disabled).toBe(false)
     })
+  })
+})
+
+describe('signInErrorText', () => {
+  it('tells a rate-limited sign-in apart from wrong credentials and other failures', () => {
+    expect(signInErrorText(new ApiError(401, null))).toBe('Invalid email or password.')
+    expect(signInErrorText(new ApiError(429, null))).toBe('Too many sign-in attempts. Wait a minute and try again.')
+    expect(signInErrorText(new ApiError(503, null))).toBe('Sign-in failed. Please try again in a moment.')
   })
 })

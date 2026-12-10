@@ -64,3 +64,14 @@ export function useSignedOut() {
     client.setQueryData(meKey, null)
   }
 }
+
+/** What the login page says when signing in fails; 429 comes from the gateway's sign-in rate limit. */
+export function signInErrorText(error: unknown): string {
+  if (error instanceof ApiError && error.status === 401) {
+    return 'Invalid email or password.'
+  }
+  if (error instanceof ApiError && error.status === 429) {
+    return 'Too many sign-in attempts. Wait a minute and try again.'
+  }
+  return 'Sign-in failed. Please try again in a moment.'
+}
