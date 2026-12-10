@@ -105,8 +105,10 @@ badge updates. The architecture tests fail the build if a module reaches into an
 | **Alerts that don't cry wolf.** Hysteresis of 5% of the threshold, one active alert per rule and scope (enforced by a partial unique index), optimistic concurrency on acknowledgement. | An alert people learn to ignore is worse than none. |
 | **Live data without losing your place.** Changes are routed through the grid's filters on the client, batched into `applyTransactionAsync`, and held while the tab is hidden. | A grid that resets its sort every 4 seconds is unusable. |
 | **AG Grid Community only.** A CI policy check fails the build on any Enterprise import. | The repository stays license-clean. |
+| **Hardened at the edge.** Strict CSP (scripts only from our own origin), security headers on every response, rate limits per IP, per session and on sign-in, 1 MB request bodies. | Defence in depth: the browser and the gateway stop what the API should never see. |
 
-The full reasoning lives in the [specification](SPEC.md), the [architecture decision records](docs/adr) and a
+The full reasoning lives in the [specification](SPEC.md), the [architecture decision records](docs/adr), the
+[threat model](docs/threat-model.md) (STRIDE, with the test that proves each control and an honest list of gaps) and a
 [step-by-step engineering journal](docs/journal.md).
 
 ## Quality gates
@@ -116,7 +118,7 @@ Every pull request must pass, before it can be merged:
 - **Backend:** build with warnings as errors, unit + integration + architecture tests, format check, vulnerable package scan.
 - **Frontend:** ESLint (strict type-aware rules), `tsc` strict, unit tests, production build, `npm audit`, and a check that the TypeScript API types match the committed OpenAPI document.
 - **Policy:** secret scanning of the full history (gitleaks) and the AG Grid Community check.
-- **Compose smoke test:** the whole stack is built and started in CI, then checked through the gateway on the real database — sign-in and roles, an alert raised by the system itself, acknowledgement landing in the audit log, live updates over SignalR, the FX scenario on real data.
+- **Compose smoke test:** the whole stack is built and started in CI, then checked through the gateway on the real database — sign-in and roles, an alert raised by the system itself, acknowledgement landing in the audit log that the app cannot edit, live updates over SignalR, the FX scenario on real data, security headers, and the sign-in rate limit.
 
 ## Run it locally
 
@@ -162,8 +164,8 @@ The result is a codebase whose decisions are written down and checked by machine
 
 ## Status
 
-Slices 1 and 2 (data and calculations, live system with alerts) are complete; slice 3 (scenarios, security hardening,
-documentation) is in progress. There is no hosted demo yet — the project runs locally with one command (see above).
+Slices 1 and 2 (data and calculations, live system with alerts) are complete. From slice 3, the FX scenario, security
+hardening and the threat model are done; deployment is deferred, and performance measurements and tracing are next. There is no hosted demo yet — the project runs locally with one command (see above).
 
 ## Author
 

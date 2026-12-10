@@ -237,3 +237,10 @@ Verify:
 - New `tests/Gateway.Tests` (9): headers on the SPA, a client route, a proxied path and a 404; `script-src` is exactly `'self'`; the 4th sign-in with a limit of 3 gets 429 + Retry-After; pages do not count against sign-in; a session hits its own limit; a body over 1 MB gets 413.
 - CI compose: curl sees the headers through the real gateway, 413 on a 1.1 MB body, and a burst of 12 sign-ins ends in 429 with Retry-After (run last).
 - Running app: every screen, the grid, charts, the ⌘K palette and the live WebSocket work with the CSP; no violations in the console.
+
+## 2026-12-10 — Step 3.4 (part 2): threat model v1
+What: `docs/threat-model.md` — assets, attackers, a data-flow diagram with five trust boundaries (browser → gateway, gateway → API, API → Postgres/Redis, API → NBP, supply chain) and a STRIDE table per boundary: threat → control → evidence → residual risk. README links it and says what the edge hardening and the compose job cover.
+Decision (owner, variant A): documentation only. A threat counts as handled only when a test, a CI check or a file shows it; everything else is a known gap with a plan, not a fix in this PR.
+Known gaps found while checking §11 against the code: Data Protection keys unencrypted at rest; no TLS/HSTS in practice and no host hardening (deploy deferred); no CodeQL; gitleaks only in CI (no pre-commit hook); no image scanning (Trivy, P1) and base images pinned by tag; `style-src 'unsafe-inline'`; in-memory rate limits; no tracing (SPEC §13).
+Why: SPEC §11 (documented STRIDE threat model) and step 3.4.
+Verify: a script checked that every path and test named in the document exists (15 paths, 23 tests); claims about 409, audit authorship, the AG Grid policy and FX freshness were read in the code and CI; the Mermaid diagram renders on GitHub.
