@@ -137,7 +137,7 @@ export function DataGrid<Row>({
   const [api, setApi] = useState<GridApi<Row> | null>(null)
   useGridStream(api, changes, reload)
   return (
-    <div className="grid">
+    <div className="data-grid">
       <AgGridReact<Row>
         theme={theme}
         rowData={rows}
