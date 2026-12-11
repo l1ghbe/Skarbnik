@@ -281,3 +281,8 @@ Verify:
 - CI compose: the acknowledgement is sent with a fixed browser `traceparent`; the answer's `traceresponse` has a different id, and the audit row's `correlation_id` equals it.
 - Local stack with the overlay: an acknowledgement shows in the dashboard as gateway → proxy → API → 3 SQL spans (29.6 ms), and its trace id is in the audit row; `limits.evaluate` and `fxrates.sync` runs appear as their own traces, the evaluation's id matching its `AlertOpened` audit row.
 
+
+## 2026-12-11 — Docs: Skarbnik stands on its own
+What: removed the mentions of a follow-up product and of reusing Core for it (SPEC naming note, decision table, §5.1 heading, ADR-001 split criteria, roadmap Phase 2; AGENTS module rule). The roadmap now goes straight to product validation. The `Core` rule keeps its reason in plain terms: risk logic works on generic measurements and does not depend on the corporate data model.
+Why: owner decision; future plans are not part of this product.
+Verify: no code changes; `grep -i sentinel` finds nothing.
