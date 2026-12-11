@@ -66,6 +66,28 @@ public sealed class DemoLimitRulesTests
         Assert.Equal(LimitStatus.Warning, LimitEvaluator.Status(Rule(LimitRuleType.MinForecastCash), cash.Value));
     }
 
+    [Fact]
+    public void Every_day_of_the_year_the_demo_shows_a_concentration_breach_and_a_cash_warning()
+    {
+        // The demo is generated from the day it starts; on any day a visitor must see both alerts (a CI run once
+        // failed on the 11th: the forecast minimum used to follow the payroll calendar out of the warning band).
+        var misses = new List<string>();
+        for (var day = new DateOnly(2026, 12, 1); day < new DateOnly(2027, 12, 1); day = day.AddDays(1))
+        {
+            var data = DemoDataGenerator.Generate(day, Tenants.Demo);
+            var share = CorporateLimitMetrics.BasisPoints(Concentration.Calculate(data.Invoices, Rates, day)[0].Share);
+            var minimum = CashForecast.Calculate(data.Invoices, data.BankBalances, data.RecurringOutflows, Rates, day).MinimumPlnMinor;
+            var concentration = LimitEvaluator.Status(Rule(LimitRuleType.CustomerConcentration), share);
+            var cash = LimitEvaluator.Status(Rule(LimitRuleType.MinForecastCash), minimum);
+            if (concentration != LimitStatus.Breach || cash != LimitStatus.Warning)
+            {
+                misses.Add($"{day:yyyy-MM-dd}: concentration {concentration} ({share} bp), cash {cash} ({minimum / 100} PLN)");
+            }
+        }
+
+        Assert.Empty(misses);
+    }
+
     [Theory]
     [InlineData("0.40004", 4_000)]
     [InlineData("0.400050", 4_000)] // half to even
