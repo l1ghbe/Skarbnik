@@ -287,3 +287,7 @@ What: the demo generator sets the opening balance of the PLN operating account s
 Why: the demo is generated from the day it starts and the forecast minimum followed the payroll calendar: across Nov 2026–Feb 2027 it was above 1.5 M (no cash alert) on 23 of 120 days, mostly the 11th–20th. CI compose failed on 2026-12-11 for that reason (on every branch), and a visitor on such a day saw one alert instead of two.
 Decision (owner, variant A): calibrate the demo story instead of loosening the check. Like the ~40% anchor customer, the cash warning is a deliberate part of the demo.
 Verify: `DemoLimitRulesTests › Every_day_of_the_year_the_demo_shows_a_concentration_breach_and_a_cash_warning` (365 dates with the real NBP snapshot); Corporate tests 45/45; local stack re-seeded for 2026-12-11: concentration Breach (39.65%), cash Warning (1.29 M PLN), both alerts open.
+## 2026-12-11 — Docs: Skarbnik stands on its own
+What: removed the mentions of a follow-up product and of reusing Core for it (SPEC naming note, decision table, §5.1 heading, ADR-001 split criteria, roadmap Phase 2; AGENTS module rule). The roadmap now goes straight to product validation. The `Core` rule keeps its reason in plain terms: risk logic works on generic measurements and does not depend on the corporate data model.
+Why: owner decision; future plans are not part of this product.
+Verify: no code changes; `grep -i sentinel` finds nothing.

@@ -3,7 +3,7 @@
 > Status: **v1.0 — MVP spec** (vertical slices, explain-every-step protocol)
 > Every agent working on this repo must read `AGENTS.md` first, then this file.
 >
-> **Naming.** *Skarbnik* (Polish: "treasurer", keeper of the treasury) is the corporate product in this repo. *Sentinel* is the planned fund risk product (Phase 2, separate repo) built on the same Core.
+> **Naming.** *Skarbnik* (Polish: "treasurer", keeper of the treasury).
 
 ---
 
@@ -11,7 +11,7 @@
 
 | Topic | Decision | Why |
 |---|---|---|
-| Product | Financial **risk & limits monitoring** for the executive team (C-level) of a small company | Real, everyday pain; same domain logic as fund risk tech |
+| Product | Financial **risk & limits monitoring** for the executive team (C-level) of a small company | Real, everyday pain for small companies that have no treasury team |
 | Architecture | **Modular monolith** + edge gateway. FX ingestion runs as a background worker **inside** the API in the MVP, behind an interface, and is extracted into its own service later | Right size for the target customer (<50 people); clean seams for later extraction (ADR-001) |
 | Backend | **C# / .NET 10 (LTS)**, ASP.NET Core, EF Core | Mature, fast, strongly typed; matches target roles (risk tech in .NET shops) |
 | Frontend | **React 19 + TypeScript (strict) + Vite**, **AG Grid Community** | Data-dense UI; Community only, so the repo stays license-clean |
@@ -146,7 +146,7 @@ Each rule has a **warning** threshold (e.g. 80% of limit) and a **breach** thres
 
 ## 5. Domain model
 
-### 5.1 Core (domain-agnostic — reused by the Fund module later)
+### 5.1 Core (domain-agnostic)
 
 ```
 Exposure        { key, dimension, valueMinor, currency, asOf }
@@ -248,7 +248,7 @@ Every formula above gets a **unit test with hand-computed expected values** befo
 - **Context:** the target customer has ~45 people, one finance team, low write volume.
 - **Decision:** one deployable API with strictly separated modules; only the FX rate ingestion is a separate service (independent schedule, external dependency, failure isolation).
 - **Rules that keep extraction possible:** modules talk via **public interfaces/contracts and in-process events only**; each module owns its own DB schema (`core`, `corporate`, `identity`); no cross-schema joins; architecture tests (NetArchTest) enforce this.
-- **When to split:** independent scaling needs, separate teams, or the Fund module's high-frequency pricing load.
+- **When to split:** independent scaling needs or separate teams.
 
 ### 7.3 Real-time flow
 1. Data changes (import, edit, FX update, demo generator) → domain event.
@@ -464,12 +464,7 @@ CSV import, budgets, payment-delay scenario, audit grid view, NetFxExposure/Over
 
 ## 17. Roadmap
 
-**Phase 2 — Sentinel: fund risk product (separate repo)**
-- Reuses Core (exposures, limits, alerts, scenarios, audit, streaming grid).
-- Adds: instruments, positions per PM/book, simulated market data at high frequency, P&L, exposure by PM/sector/country, gross/net leverage, historical VaR, stress scenarios, pre-trade what-if.
-- This is where the separate-service seams (pricing, risk calc) are actually exercised.
-
-**Phase 3 — product validation (corporate)**
+**Phase 2 — product validation**
 - Show to 5–10 executives of small companies; only continue if 2–3 would pay.
 - KSeF integration (automatic AR/AP from the national e-invoice system), multi-tenancy, bank connectivity via a licensed aggregator, GDPR documentation.
 
