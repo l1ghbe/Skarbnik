@@ -281,3 +281,9 @@ Verify:
 - CI compose: the acknowledgement is sent with a fixed browser `traceparent`; the answer's `traceresponse` has a different id, and the audit row's `correlation_id` equals it.
 - Local stack with the overlay: an acknowledgement shows in the dashboard as gateway → proxy → API → 3 SQL spans (29.6 ms), and its trace id is in the audit row; `limits.evaluate` and `fxrates.sync` runs appear as their own traces, the evaluation's id matching its `AlertOpened` audit row.
 
+
+## 2026-12-11 — Demo: a cash warning on every date
+What: the demo generator sets the opening balance of the PLN operating account so that the lowest week of the 13-week forecast lands at 1.25 M PLN, the middle of the demo rule's warning band (1.0–1.5 M). Opening cash is in every forecast week, so the shift is exact; the generator uses fixed rates close to NBP table A (EUR 4.40, USD 4.05) to stay pure and offline, rounded to whole 1 000 PLN.
+Why: the demo is generated from the day it starts and the forecast minimum followed the payroll calendar: across Nov 2026–Feb 2027 it was above 1.5 M (no cash alert) on 23 of 120 days, mostly the 11th–20th. CI compose failed on 2026-12-11 for that reason (on every branch), and a visitor on such a day saw one alert instead of two.
+Decision (owner, variant A): calibrate the demo story instead of loosening the check. Like the ~40% anchor customer, the cash warning is a deliberate part of the demo.
+Verify: `DemoLimitRulesTests › Every_day_of_the_year_the_demo_shows_a_concentration_breach_and_a_cash_warning` (365 dates with the real NBP snapshot); Corporate tests 45/45; local stack re-seeded for 2026-12-11: concentration Breach (39.65%), cash Warning (1.29 M PLN), both alerts open.
