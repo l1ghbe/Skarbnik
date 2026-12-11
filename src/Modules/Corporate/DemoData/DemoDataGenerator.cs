@@ -1,3 +1,5 @@
+using Skarbnik.Core.Fx;
+using Skarbnik.Corporate.Application.Calculations;
 using Skarbnik.Corporate.Domain;
 
 namespace Skarbnik.Corporate.DemoData;
@@ -15,6 +17,23 @@ namespace Skarbnik.Corporate.DemoData;
 public static class DemoDataGenerator
 {
     public const int DefaultSeed = 20_261_208;
+
+    /// <summary>
+    /// Where the lowest week of the 13-week forecast sits on any date: inside the demo rule's warning band
+    /// (1.0–1.5 M PLN, <see cref="DemoLimitRules"/>), in the middle, so the demo always shows a cash warning next to the
+    /// concentration breach. Without this the minimum follows the payroll calendar and is above the band on about
+    /// one day in five.
+    /// </summary>
+    public const long ForecastMinimumTargetPlnMinor = 125_000_000;
+
+    // Fixed rates for that calibration (close to NBP table A in December 2026), so the generator stays pure and
+    // offline. With real rates the minimum lands near the target, not on it; the ±250 000 PLN margin to either
+    // threshold absorbs that, and DemoLimitRulesTests checks every day of a year against the real NBP snapshot.
+    private static readonly FxRateTable CalibrationRates = new(
+    [
+        new FxRatePoint("EUR", DateOnly.MinValue, 4.40m, "calibration"),
+        new FxRatePoint("USD", DateOnly.MinValue, 4.05m, "calibration"),
+    ]);
     private const int HistoryMonths = 18;
 
     private sealed record CustomerProfile(
@@ -149,6 +168,20 @@ public static class DemoDataGenerator
             Outflow("Social security and payroll taxes (ZUS, PIT)", Currency.PLN, 215_000, dayOfMonth: 15),
             Outflow("Office rent", Currency.PLN, 48_000, dayOfMonth: 1),
             Outflow("Company cars leasing", Currency.PLN, 14_500, dayOfMonth: 20),
+        };
+
+        // Opening cash is in every week of the forecast, so moving it moves the minimum by the same amount.
+        var minimum = CashForecast.Calculate(invoices, bankBalances, recurring, CalibrationRates, today).MinimumPlnMinor;
+        var operating = bankBalances[0];
+        var adjusted = (operating.BalanceMinor + ForecastMinimumTargetPlnMinor - minimum) / 100_000 * 100_000; // whole 1 000 PLN
+        bankBalances[0] = new BankBalance
+        {
+            Id = operating.Id,
+            TenantId = operating.TenantId,
+            AccountId = operating.AccountId,
+            Currency = operating.Currency,
+            BalanceMinor = adjusted,
+            AsOf = operating.AsOf,
         };
 
         return new DemoDataSet(counterparties, invoices, bankBalances, recurring);
